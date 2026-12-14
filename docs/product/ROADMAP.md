@@ -6,16 +6,16 @@
 
 | Mã | Việc | PRD | Ưu tiên |
 |---|---|---|---|
-| FH-000 | v0.1 khởi tạo: khung từ FoxGo Muse (gốc Mind), Kegel, Thở & Thiền, Tập trung, Nhạc thư giãn (âm tự tạo + nhạc trên máy), Nhật ký, Hôm nay + chuỗi ngày — **PRD duyệt 14/12/2026, đang code** (nhánh `feature/FH-000-khoi-tao`) | [PRD-000](prd/000-khoi-tao.md) | 3×3÷3 |
+| FH-000 | v0.1 khởi tạo: khung từ FoxGo Muse (gốc Mind), Kegel, Thở & Thiền, Tập trung, Nhạc thư giãn (âm tự tạo + nhạc trên máy), Nhật ký, Hôm nay + chuỗi ngày — **xong — v0.1.0 (14/12/2026)** | [PRD-000](prd/000-khoi-tao.md) | 3×3÷3 |
 
 ## Next — kế tiếp (v0.2)
 
 | Mã | Việc | PRD | Ưu tiên |
 |---|---|---|---|
-| FH-001 | Vận động: thể dục, cơ bụng, giãn cơ (~24 động tác có hình động tự vẽ, 4 buổi có sẵn) — gộp "Giãn cơ văn phòng" — **anh duyệt 14/12/2026, đang làm (nhánh `feature/FH-001-van-dong`)** | [PRD-001](prd/001-van-dong.md) | 3×3÷2 |
-| FH-002 | Giảm stress: nút "Bình tĩnh" một chạm (thở hộp 2 phút + câu trấn an), thả lỏng cơ tiến dần, quét cơ thể, 5-4-3-2-1, mức căng thẳng trước / sau — gộp FH-007 — **anh duyệt 14/12/2026, đang làm (nhánh `feature/FH-002-giam-stress`)** | [PRD-002](prd/002-giam-stress.md) | 3×3÷2 |
+| FH-001 | Vận động: thể dục, cơ bụng, giãn cơ (~24 động tác có hình động tự vẽ, 4 buổi có sẵn) — gộp "Giãn cơ văn phòng" — **xong — v0.1.0 (14/12/2026)** | [PRD-001](prd/001-van-dong.md) | 3×3÷2 |
+| FH-002 | Giảm stress: nút "Bình tĩnh" một chạm (thở hộp 2 phút + câu trấn an), thả lỏng cơ tiến dần, quét cơ thể, 5-4-3-2-1, mức căng thẳng trước / sau — gộp FH-007 — **xong — v0.1.0 (14/12/2026)** | [PRD-002](prd/002-giam-stress.md) | 3×3÷2 |
 | FH-003 | Nghỉ mắt 20-20-20, gắn vào pha nghỉ của Tập trung | PRD | 2×3÷1 |
-| FH-010 | Check-in cảm xúc: chấm nhanh bất cứ lúc nào (mặt cáo 1–5 + lý do), gợi ý Bình tĩnh khi buồn, đánh giá hôm nay tự điền Nhật ký, trang thống kê theo giờ / thứ / lý do — tách khỏi FH-009 — **PRD nháp, chờ anh duyệt** | [PRD-003](prd/003-cam-xuc.md) | 3×3÷2 |
+| FH-010 | Check-in cảm xúc: chấm nhanh bất cứ lúc nào (mặt cáo 1–5 + lý do), gợi ý Bình tĩnh khi buồn, đánh giá hôm nay tự điền Nhật ký, trang thống kê theo giờ / thứ / lý do — tách khỏi FH-009 — **anh duyệt 14/12/2026, để sau (chưa code)** | [PRD-003](prd/003-cam-xuc.md) | 3×3÷2 |
 | FH-004 | Nhắc đứng dậy / uống nước (Notification API, giờ yên lặng) | PRD | 3×2÷2 |
 
 ## Later — để sau

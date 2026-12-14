@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã | FH-010 (tách "check-in cảm xúc" khỏi FH-009 trong ROADMAP) |
-| Trạng thái | Nháp — chờ anh duyệt |
+| Trạng thái | Đã duyệt 14/12/2026 (mặc định) — **để sau**, chưa code. Lưu ý khi làm: app dùng linh vật chấm, không dùng cáo → 5 mức vẽ "chấm có mặt" thay mặt cáo |
 | Người duyệt | Anh (Product Owner) |
 | Ngày | 2026-12-14 |
 
