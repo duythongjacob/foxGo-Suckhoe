@@ -1,6 +1,9 @@
 /**
  * Đánh giá ngày (PRD-005) — hàm thuần, có test:
  *  - 4 tiêu chí chấm 1–10: Tâm trạng · Năng lượng · Giấc ngủ · Căng thẳng (thang ĐẢO: 10 = rất căng → quy về 1).
+ *  - Chấm bằng chữ (anh chốt 14/12/2026 — "đơn giản hiệu quả"): mỗi tiêu chí 5 lựa chọn xếp tệ → tốt (`choices`), chọn thứ
+ *    i quy ra điểm tốt 2·(i+1) = 2/4/6/8/10 rồi lưu điểm thô 1–10 (`choiceValue`; căng thẳng lưu ngược 9/7/5/3/1).
+ *    Điểm cũ chấm số lẻ vẫn tính đúng, hiện ở lựa chọn gần nhất (`choiceIndex`).
  *  - Điểm ngày = trung bình các tiêu chí đã chấm (sau khi đảo), 1 chữ số thập phân.
  *  - Quy đổi 5 mức: 1–2 Rất tệ · 3–4 Chưa tốt · 5–6 Bình thường · 7–8 Tốt · 9–10 Rất tốt (điểm lẻ làm tròn trước).
  *    Mức này cũng là "tâm trạng 1–5" tự tính của Nhật ký khi anh chưa chọn tay.
@@ -19,15 +22,38 @@ export interface Criterion {
   label: string
   /** Gợi ý hai đầu thang: [1, 10] */
   ends: [string, string]
+  /** 5 lựa chọn bằng chữ, xếp tệ → tốt (cả căng thẳng) */
+  choices: readonly [string, string, string, string, string]
   /** Thang đảo: điểm cao = xấu (căng thẳng) */
   reverse?: true
 }
 
 export const CRITERIA: readonly Criterion[] = [
-  { key: 'dayMood', label: 'Tâm trạng', ends: ['Rất buồn', 'Rất vui'] },
-  { key: 'dayEnergy', label: 'Năng lượng', ends: ['Kiệt sức', 'Tràn đầy'] },
-  { key: 'daySleep', label: 'Giấc ngủ', ends: ['Rất tệ', 'Rất ngon'] },
-  { key: 'dayStress', label: 'Căng thẳng', ends: ['Thư thái', 'Rất căng'], reverse: true },
+  {
+    key: 'dayMood',
+    label: 'Tâm trạng',
+    ends: ['Rất buồn', 'Rất vui'],
+    choices: ['Rất buồn', 'Buồn', 'Bình thường', 'Vui', 'Tuyệt'],
+  },
+  {
+    key: 'dayEnergy',
+    label: 'Năng lượng',
+    ends: ['Kiệt sức', 'Tràn đầy'],
+    choices: ['Kiệt sức', 'Mệt', 'Bình thường', 'Khỏe', 'Tràn đầy'],
+  },
+  {
+    key: 'daySleep',
+    label: 'Giấc ngủ',
+    ends: ['Rất tệ', 'Rất ngon'],
+    choices: ['Rất tệ', 'Chập chờn', 'Tạm được', 'Ngon', 'Rất ngon'],
+  },
+  {
+    key: 'dayStress',
+    label: 'Căng thẳng',
+    ends: ['Thư thái', 'Rất căng'],
+    choices: ['Rất căng', 'Căng', 'Hơi căng', 'Nhẹ nhàng', 'Thư thái'],
+    reverse: true,
+  },
 ]
 
 export const LEVELS = ['Rất tệ', 'Chưa tốt', 'Bình thường', 'Tốt', 'Rất tốt'] as const
@@ -35,6 +61,13 @@ export type Level = 1 | 2 | 3 | 4 | 5
 
 /** Điểm 1–10 đã quy về chiều "cao = tốt" */
 export const goodScore = (c: Criterion, v: number) => (c.reverse ? 11 - v : v)
+
+/** Lựa chọn thứ i (0–4, tệ → tốt) → điểm thô 1–10 để lưu: điểm tốt 2/4/6/8/10, căng thẳng lưu ngược */
+export const choiceValue = (c: Criterion, i: number) => goodScore(c, (Math.min(4, Math.max(0, i)) + 1) * 2)
+
+/** Điểm thô đã lưu → lựa chọn đang hiện (0–4); chưa chấm → null */
+export const choiceIndex = (c: Criterion, v: number | undefined): number | null =>
+  isScore(v) ? toLevel(goodScore(c, v)) - 1 : null
 
 const isScore = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 10
 

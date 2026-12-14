@@ -13,6 +13,15 @@ làm của FoxGo Work (FW-021, `../../../FoxGo_Work/docs/features/suc-khoe.md`).
   tắc, "nhắc lúc HH:mm", menu Tạm tắt 1 giờ / 2 giờ / hết hôm nay hoặc "Bật lại ngay"); bánh răng mở cài đặt; link Nhật ký.
 - **Lời nhắc** (mọi trang, góc dưới phải, 60 giây): "Uống nước thôi" · "Để sau 10 phút" · "Đã uống 1 ly". Tab đang
   ẩn + bật "Thông báo khi đang ở cửa sổ khác" (trình duyệt hỏi quyền) → thêm thông báo hệ điều hành.
+- **Trang Hôm nay** (dưới Mục tiêu, chép FoxGo Work FW-021 — anh yêu cầu 14/12/2026):
+  - **Nước hôm nay**: "3/8 ly · 750 ml / 2 lít", % mục tiêu, hàng ly (khuôn nét đứt = ly trong mục tiêu, tô đặc = đã
+    uống, xanh lá = vượt mục tiêu), câu theo lịch gợi ý, 2 nút **Uống 1 ly (250 ml)** · **Lịch sử**.
+  - **Lịch sử** (hộp thoại): tổng ly / ml + thanh, giờ từng ly, "Bớt ly gần nhất", lịch gợi ý cả ngày (đã uống · tới
+    giờ — viền cam · tiếp theo).
+  - **Nước 7 ngày qua**: cột số ly mỗi ngày (hôm nay đậm), vạch mục tiêu nét đứt, rê / chạm / Tab → "T6, 12/12 · 6 ly ·
+    1,5 lít"; "TB 4,9 ly/ngày · đủ 1/7 ngày".
+  - **Uống nước đúng cách**: 3 ô khuyến nghị có nguồn (bảng dưới) + "Mục tiêu của bạn: 8 ly × 250 ml = 2 lít", 6 mẹo,
+    dòng khi nào gặp bác sĩ + "App chỉ hỗ trợ tạo thói quen, không thay thế tư vấn y khoa".
 - **Nhật ký**: ô "Nước" là cùng số; sửa ở Nhật ký thì nút trên thanh đổi theo.
 
 ## Quy tắc nghiệp vụ
@@ -24,6 +33,17 @@ làm của FoxGo Work (FW-021, `../../../FoxGo_Work/docs/features/suc-khoe.md`).
   Chậm ≥ 2 ly → "Đang chậm N ly — uống từng ngụm, đừng dồn một lúc".
 - Giới hạn: chu kỳ 15–180 phút, ly 50–1000 ml, mục tiêu 1–20 ly, tối đa 30 ly / ngày (khớp rules).
 - "−" bỏ giờ của ly gần nhất; số giờ không bao giờ nhiều hơn số ly (ly nhập tay ở Nhật ký không có giờ).
+
+## Nguồn khuyến nghị
+| Nội dung trong app | Nguồn |
+|---|---|
+| Tổng nước mỗi ngày người lớn: nữ ~2,0 lít, nam ~2,5 lít; ~20–30% đến từ thức ăn | EFSA Panel on Dietetic Products, Nutrition and Allergies (2010), *Scientific Opinion on Dietary Reference Values for water*, EFSA Journal 8(3):1459 |
+| 6–8 ly nước / đồ uống mỗi ngày (nước lọc, sữa ít béo, trà, cà phê đều tính); nước tiểu vàng nhạt = đủ; uống thêm khi nóng, vận động, ốm | NHS (Anh), *Water, drinks and your health* và *Dehydration* (nhs.uk) |
+| Ưu tiên nước lọc, hạn chế đồ uống có đường | WHO (2015), *Guideline: Sugars intake for adults and children* |
+| Bệnh tim, thận, gan / được dặn hạn chế nước → theo bác sĩ; khát dữ dội, chóng mặt, lú lẫn, rất ít đi tiểu → đi khám | NHS *Dehydration* (khi nào cần gặp bác sĩ) |
+
+Mẹo "ly đầu ngày", "bớt trước khi ngủ", "rải đều" là thói quen chung (không phải chỉ định y khoa). Mục tiêu mặc định
+8 ly × 250 ml = 2 lít nằm trong khoảng EFSA / NHS.
 
 ## Dữ liệu
 | Dữ liệu | Lưu ở đâu | Khóa / đường dẫn | Ghi chú |
@@ -40,6 +60,7 @@ làm của FoxGo Work (FW-021, `../../../FoxGo_Work/docs/features/suc-khoe.md`).
 | `src/app/useWater.ts` | uống / bớt ly (lạc quan, gộp Nhật ký) |
 | `src/app/WaterButton.tsx` | nút thanh trên + popup |
 | `src/app/WaterTimer.tsx` | bộ nhắc chạy ngầm (gắn ở `Root.tsx`) |
+| `src/features/home/WaterCards.tsx` | Hôm nay: Nước hôm nay + Lịch sử, Nước 7 ngày qua, Uống nước đúng cách |
 
 ## Kiểm thử
 - `water.test.ts`: cài đặt hỏng, giờ thức qua đêm, uống / bớt giữ ô khác, giới hạn 30, cleanEntry `waterAt`, nhắc (tập
@@ -54,3 +75,4 @@ làm của FoxGo Work (FW-021, `../../../FoxGo_Work/docs/features/suc-khoe.md`).
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
 | 14/12/2026 | 0.2.0 | Bản đầu |
+| 14/12/2026 | 0.2.0 | Trang Hôm nay: Nước hôm nay (hàng ly, Uống 1 ly, Lịch sử), Nước 7 ngày qua, Uống nước đúng cách (khuyến nghị có nguồn) |

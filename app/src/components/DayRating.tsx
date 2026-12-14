@@ -1,13 +1,23 @@
 /**
- * Bộ chấm "Hôm nay thế nào?" (PRD-005): 4 tiêu chí × thang 1–10 (Tâm trạng · Năng lượng · Giấc ngủ · Căng thẳng — thang
- * đảo) + dòng kết quả "Điểm ngày 7,3/10 · Tốt" (quy đổi 5 mức, lib/dayRating.ts). Bấm lại số đang chọn = bỏ chấm.
- * Dùng ở Hôm nay (lưu ngay mỗi chạm, dòng kết quả `DayResult` đặt trên đầu thẻ) và Nhật ký (lưu cùng nút Lưu). Mỗi hàng là radiogroup, phím mũi tên đi qua số
- * (trình duyệt tự xử lý Tab; nút số có aria-label đầy đủ). Tài liệu: docs/features/danh-gia-ngay.md.
+ * Bộ chấm "Hôm nay thế nào?" (PRD-005): 4 tiêu chí (Tâm trạng · Năng lượng · Giấc ngủ · Căng thẳng), mỗi tiêu chí 5 lựa
+ * chọn bằng chữ xếp tệ → tốt (VD "Rất buồn · Buồn · Bình thường · Vui · Tuyệt") — anh chốt 14/12/2026 "dạng text, người
+ * dùng nhấn vào rồi quy đổi thành điểm, đơn giản hiệu quả" (thay 10 nút số / đường chấm). Bấm → lưu điểm 1–10 quy đổi
+ * (`choiceValue`, lib/dayRating.ts); bấm lại lựa chọn đang chọn = bỏ chấm. Dòng kết quả "7,5/10 · Tốt" (`DayResult`).
+ * Dùng ở Hôm nay (lưu ngay mỗi chạm, `DayResult` đặt trên đầu thẻ) và Nhật ký (lưu cùng nút Lưu). Mỗi hàng là
+ * radiogroup, nút có aria-label kèm điểm. Tài liệu: docs/features/danh-gia-ngay.md.
  */
 import type { JournalEntry } from '@/lib/types'
-import { CRITERIA, dayScore, levelLabel, ratedCount, toLevel, vn1, type CriterionKey } from '@/lib/dayRating'
-
-const SCALE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+import {
+  choiceIndex,
+  choiceValue,
+  CRITERIA,
+  dayScore,
+  levelLabel,
+  ratedCount,
+  toLevel,
+  vn1,
+  type CriterionKey,
+} from '@/lib/dayRating'
 
 export default function DayRating({
   value,
@@ -26,31 +36,22 @@ export default function DayRating({
     <div className={`fh-rate${compact ? ' is-compact' : ''}`}>
       <div className="fh-rate-rows">
         {CRITERIA.map((c) => {
-          const cur = value?.[c.key]
+          const cur = choiceIndex(c, value?.[c.key])
           return (
             <div key={c.key} className="fh-rate-row">
-              <div className="fh-rate-head">
-                <b>{c.label}</b>
-                <span className="fh-muted fh-small">
-                  1 {c.ends[0]} · 10 {c.ends[1]}
-                </span>
-              </div>
-              <div
-                className="fh-rate-scale"
-                role="radiogroup"
-                aria-label={`${c.label}, 1 ${c.ends[0]} đến 10 ${c.ends[1]}`}
-              >
-                {SCALE.map((v) => (
+              <b className="fh-rate-label">{c.label}</b>
+              <div className="fh-rate-choices" role="radiogroup" aria-label={c.label}>
+                {c.choices.map((t, i) => (
                   <button
-                    key={v}
+                    key={t}
                     type="button"
                     role="radio"
-                    aria-checked={cur === v}
-                    aria-label={`${c.label} ${v}/10`}
-                    className={`fh-rate-n${cur === v ? ' is-on' : ''}${typeof cur === 'number' && v < cur ? ' is-fill' : ''}`}
-                    onClick={() => onChange({ [c.key]: cur === v ? undefined : v })}
+                    aria-checked={cur === i}
+                    aria-label={`${c.label}: ${t} (${(i + 1) * 2}/10)`}
+                    className={`fh-rate-c${cur === i ? ' is-on' : ''}`}
+                    onClick={() => onChange({ [c.key]: cur === i ? undefined : choiceValue(c, i) })}
                   >
-                    {v}
+                    {t}
                   </button>
                 ))}
               </div>

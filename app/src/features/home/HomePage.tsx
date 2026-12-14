@@ -13,6 +13,7 @@ import { openCalm } from '@/app/calmStore'
 import { openEyes, useEyesLog } from '@/app/eyesStore'
 import { useUser } from '@/app/userContext'
 import DayRating, { DayResult } from '@/components/DayRating'
+import { WaterTips, WaterToday, WaterWeek } from './WaterCards'
 import HealthDot from '@/components/HealthDot'
 import { itemV, listV } from '@/components/motionPresets'
 import { withRating, type CriterionKey } from '@/lib/dayRating'
@@ -272,6 +273,12 @@ export default function HomePage() {
           sub="Pomodoro, nghỉ cho thật"
         />
       </m.div>
+
+      <div className="fh-home-water">
+        <WaterToday />
+        <WaterWeek />
+        <WaterTips />
+      </div>
 
       <div className="fh-home-cols">
         <section className="fh-card">

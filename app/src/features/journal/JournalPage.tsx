@@ -217,7 +217,7 @@ export default function JournalPage() {
           </div>
 
           <div className="fh-field">
-            <span>Hôm nay thế nào? (1–10)</span>
+            <span>Hôm nay thế nào?</span>
             <DayRating value={draft} onChange={(p) => setDraft((d) => withRating(d, d.date, p))} />
           </div>
 

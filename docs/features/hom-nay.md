@@ -15,6 +15,8 @@ Mở app là thấy hôm nay đã tập gì, còn thiếu gì, và vào bài tro
   - phải (cột 300px, nền nhạt): **Nghỉ nhanh** 2 ô một chạm — **Bình tĩnh** 2 phút (PRD-002) và **Nghỉ mắt 20-20-20**
     30 giây + số lần hôm nay ([nghi-mat.md](nghi-mat.md)), thời lượng ở dòng phụ. ≤ 1200px cột này xuống dưới, 2 ô cạnh
     nhau; ≤ 640px xếp dọc.
+- Hàng **uống nước** dưới Mục tiêu: Nước hôm nay · Nước 7 ngày qua, rồi thẻ Uống nước đúng cách rộng hết hàng
+  ([uong-nuoc.md](uong-nuoc.md)); ≤ 860px xếp dọc.
 - "Hôm nay đã tập": danh sách phiên (giờ, thời lượng, "chưa xong"). Thẻ Nhật ký: đã ghi / chưa ghi hôm nay.
 - "Sửa mục tiêu": hộp thoại 4 ô số (giới hạn trong `GOAL_LIMITS`).
 
@@ -48,3 +50,4 @@ Mở app là thấy hôm nay đã tập gì, còn thiếu gì, và vào bài tro
 | 14/12/2026 | 0.2.0 | Thẻ Hôm nay thế nào? (FH-011) |
 | 14/12/2026 | 0.2.0 | Ô Nghỉ nhanh: Bình tĩnh + Nghỉ mắt cạnh nhau, thay 2 thẻ to xếp chồng (FH-003) |
 | 14/12/2026 | 0.2.0 | Gộp Nghỉ nhanh vào thẻ Hôm nay thế nào?, điểm ngày lên đầu thẻ (FH-011) |
+| 14/12/2026 | 0.2.0 | Hàng uống nước: Nước hôm nay, 7 ngày qua, Uống nước đúng cách (FH-004) |

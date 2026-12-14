@@ -7,8 +7,12 @@ Mỗi ngày chấm nhanh 4 tiêu chí, ra một điểm ngày dễ so, và xem x
 
 ## Cách dùng / hành vi
 - **Chấm** (thẻ "Hôm nay thế nào?" ở Hôm nay — lưu ngay mỗi chạm; mục cùng tên trong Nhật ký — lưu với nút Lưu):
-  Tâm trạng · Năng lượng · Giấc ngủ (chất lượng) · Căng thẳng (thang đảo), mỗi tiêu chí 1–10. Bấm lại số đang chọn = bỏ.
-  Dưới bộ chấm: "6,8/10 · Tốt · từ 3/4 tiêu chí".
+  Tâm trạng · Năng lượng · Giấc ngủ (chất lượng) · Căng thẳng, mỗi tiêu chí **5 lựa chọn bằng chữ** xếp tệ → tốt (anh
+  chốt 14/12/2026 "dạng text, nhấn vào rồi quy đổi thành điểm" — thay 10 nút số):
+  Tâm trạng *Rất buồn · Buồn · Bình thường · Vui · Tuyệt* · Năng lượng *Kiệt sức · Mệt · Bình thường · Khỏe · Tràn đầy* ·
+  Giấc ngủ *Rất tệ · Chập chờn · Tạm được · Ngon · Rất ngon* · Căng thẳng *Rất căng · Căng · Hơi căng · Nhẹ nhàng · Thư thái*.
+  Bấm lại lựa chọn đang chọn = bỏ. Kết quả "8/10 · Tốt · từ 1/4 tiêu chí": ở Hôm nay nằm cạnh tiêu đề thẻ, ở Nhật ký
+  dưới bộ chấm. Điện thoại: tên tiêu chí trên, lựa chọn xuống dòng khi thiếu chỗ.
 - **Nhật ký**: ô Tâm trạng 1–5 chưa chọn tay → nút mức quy đổi có viền đứt + chữ "tự tính từ điểm ngày"; biểu đồ
   Tâm trạng ở Xu hướng dùng số tay, thiếu thì số quy đổi.
 - **Báo cáo** `#/danh-gia` (thanh trên "Đánh giá"; điện thoại: menu tài khoản › Đánh giá ngày; link "Báo cáo" ở thẻ
@@ -24,6 +28,9 @@ Mỗi ngày chấm nhanh 4 tiêu chí, ra một điểm ngày dễ so, và xem x
 - Trung bình trượt 7 ngày: cửa sổ 7 ngày kết thúc ở ngày đó, cần ≥ 3 ngày có điểm; đầu kỳ lấy cả 6 ngày trước kỳ.
 - Kỳ trước = N ngày liền trước kỳ đang xem. Cao / thấp nhất bằng điểm → lấy ngày gần nhất.
 - Báo cáo 90 ngày dựa trên dữ liệu UserProvider đang nghe (90 ngày).
+
+- Quy đổi: lựa chọn thứ i (0–4, tệ → tốt) = điểm tốt 2·(i+1) → 2 / 4 / 6 / 8 / 10, lưu điểm thô 1–10 (căng thẳng lưu
+  ngược 9 / 7 / 5 / 3 / 1) — `choiceValue`. Điểm cũ chấm số lẻ (VD 7) vẫn tính đúng, hiện ở lựa chọn cùng mức (`choiceIndex`).
 
 ## Dữ liệu
 | Dữ liệu | Lưu ở đâu | Khóa / đường dẫn | Ghi chú |
@@ -55,3 +62,4 @@ Mỗi ngày chấm nhanh 4 tiêu chí, ra một điểm ngày dễ so, và xem x
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
 | 14/12/2026 | 0.2.0 | Bản đầu |
+| 14/12/2026 | 0.2.0 | Chấm bằng chữ 5 lựa chọn / tiêu chí thay 10 nút số; thẻ Hôm nay gộp Nghỉ nhanh |

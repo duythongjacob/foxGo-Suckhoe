@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { addDays } from './dates'
 import {
+  choiceIndex,
+  choiceValue,
+  CRITERIA,
   dayScore,
   journalMood,
   levelLabel,
@@ -27,6 +30,17 @@ describe('điểm ngày', () => {
     expect(dayScore(entry(T, {}))).toBeNull()
     expect(dayScore(entry(T, { dayMood: 0, dayEnergy: 11 }))).toBeNull()
     expect(ratedCount(entry(T, { dayMood: 6, dayEnergy: 7 }))).toBe(2)
+  })
+
+  it('chấm bằng chữ: lựa chọn tệ → tốt quy ra 2/4/6/8/10, căng thẳng lưu ngược; điểm cũ hiện ở lựa chọn gần nhất', () => {
+    const [mood, , , stress] = CRITERIA
+    expect([0, 1, 2, 3, 4].map((i) => choiceValue(mood, i))).toEqual([2, 4, 6, 8, 10])
+    expect([0, 1, 2, 3, 4].map((i) => choiceValue(stress, i))).toEqual([9, 7, 5, 3, 1])
+    expect(dayScore({ dayMood: choiceValue(mood, 4), dayStress: choiceValue(stress, 4) })).toBe(10)
+    expect(choiceIndex(mood, 7)).toBe(3) // 7 → Tốt → "Vui"
+    expect(choiceIndex(stress, 9)).toBe(0) // rất căng
+    expect(choiceIndex(mood, undefined)).toBeNull()
+    for (const c of CRITERIA) for (let i = 0; i < 5; i++) expect(choiceIndex(c, choiceValue(c, i))).toBe(i)
   })
 
   it('quy đổi 5 mức: 1–2 · 3–4 · 5–6 · 7–8 · 9–10, điểm lẻ làm tròn trước', () => {
