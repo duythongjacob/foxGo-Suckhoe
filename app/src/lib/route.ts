@@ -1,9 +1,9 @@
 /**
  * Đọc / dựng hash route (PRD-000 mục 3): `#/` Hôm nay · `#/kegel` · `#/tho` Thở & Thiền · `#/tap-trung` · `#/nhat-ky`
- * · `#/van-dong` (PRD-001) · `#/lich-su`. Hash route vì Firebase Hosting tĩnh + PWA mở offline không cần cấu hình máy chủ.
+ * · `#/van-dong` (PRD-001) · `#/danh-gia` báo cáo đánh giá ngày (PRD-005) · `#/lich-su`. Hash route vì Firebase Hosting tĩnh + PWA mở offline không cần cấu hình máy chủ.
  * Tài liệu: docs/features/khung-app.md.
  */
-export type RouteName = 'home' | 'kegel' | 'breath' | 'move' | 'focus' | 'journal' | 'history'
+export type RouteName = 'home' | 'kegel' | 'breath' | 'move' | 'focus' | 'journal' | 'report' | 'history'
 
 export interface Route {
   name: RouteName
@@ -17,6 +17,7 @@ export const PATHS: Record<RouteName, string> = {
   move: 'van-dong',
   focus: 'tap-trung',
   journal: 'nhat-ky',
+  report: 'danh-gia',
   history: 'lich-su',
 }
 
@@ -44,4 +45,5 @@ export const NAV: { name: RouteName; label: string; mobile?: false }[] = [
   { name: 'move', label: 'Vận động' },
   { name: 'focus', label: 'Tập trung' },
   { name: 'journal', label: 'Nhật ký', mobile: false },
+  { name: 'report', label: 'Đánh giá', mobile: false },
 ]

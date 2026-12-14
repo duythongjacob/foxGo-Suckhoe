@@ -11,6 +11,7 @@ Mở app là thấy hôm nay đã tập gì, còn thiếu gì, và vào bài tro
   vào là tới trang bài. Máy tính 4 cột, ≤ 860px 2 cột, ≤ 640px 1 cột.
 - **Nghỉ nhanh**: 2 ô cạnh nhau (điện thoại ≤ 640px xếp dọc), một chạm mở bài: **Bình tĩnh** 2 phút (PRD-002) và
   **Nghỉ mắt 20-20-20** 30 giây + số lần hôm nay ([nghi-mat.md](nghi-mat.md)). Mỗi ô một màu dịu (xanh ngọc / xanh trời).
+- Thẻ **Hôm nay thế nào?**: chấm 4 tiêu chí 1–10, lưu ngay vào Nhật ký của ngày, link Báo cáo ([danh-gia-ngay.md](danh-gia-ngay.md)).
 - "Hôm nay đã tập": danh sách phiên (giờ, thời lượng, "chưa xong"). Thẻ Nhật ký: đã ghi / chưa ghi hôm nay.
 - "Sửa mục tiêu": hộp thoại 4 ô số (giới hạn trong `GOAL_LIMITS`).
 
@@ -41,4 +42,5 @@ Mở app là thấy hôm nay đã tập gì, còn thiếu gì, và vào bài tro
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
 | 14/12/2026 | 0.1.0 | Bản đầu |
+| 14/12/2026 | 0.2.0 | Thẻ Hôm nay thế nào? (FH-011) |
 | 14/12/2026 | 0.2.0 | Ô Nghỉ nhanh: Bình tĩnh + Nghỉ mắt cạnh nhau, thay 2 thẻ to xếp chồng (FH-003) |

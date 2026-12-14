@@ -1,7 +1,8 @@
 /**
  * Hôm nay `#/` (PRD-000 mục 3.1): lời chào + chuỗi ngày, 4 vòng mục tiêu (Kegel hiệp, thở & thiền phút, vận động
  * phút — PRD-001, tập trung phút) bấm vào là tới bài, nhắc ghi nhật ký, danh sách phiên hôm nay, sửa mục tiêu. Hai thẻ một chạm: Bình
- * tĩnh 2 phút (PRD-002) và Nghỉ mắt 20 giây + số lần hôm nay (PRD-004). Từ trang chủ bắt đầu một bài
+ * tĩnh 2 phút (PRD-002) và Nghỉ mắt 20 giây + số lần hôm nay (PRD-004). Thẻ "Hôm nay thế nào?" chấm 4 tiêu chí 1–10,
+ * lưu ngay vào Nhật ký của ngày (PRD-005, components/DayRating.tsx) + link báo cáo. Từ trang chủ bắt đầu một bài
  * trong ≤ 2 chạm (chỉ số thành công PRD-000 mục 2). Tài liệu: docs/features/hom-nay.md.
  */
 import {
@@ -14,17 +15,19 @@ import {
 } from '@ant-design/icons'
 import { Button, InputNumber, Modal } from 'antd'
 import { m } from 'motion/react'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { openCalm } from '@/app/calmStore'
 import { openEyes, useEyesLog } from '@/app/eyesStore'
 import { useUser } from '@/app/userContext'
+import DayRating from '@/components/DayRating'
 import HealthDot from '@/components/HealthDot'
 import { itemV, listV } from '@/components/motionPresets'
+import { withRating, type CriterionKey } from '@/lib/dayRating'
 import { exerciseName } from '@/lib/exercises'
-import { hasData } from '@/lib/journal'
+import { cleanEntry, hasData } from '@/lib/journal'
 import { href, type RouteName } from '@/lib/route'
 import { GOAL_LIMITS, goalProgress, emptyTotals, minutesText } from '@/lib/sessions'
-import type { Goals } from '@/lib/types'
+import type { Goals, JournalEntry } from '@/lib/types'
 
 /** "Chào buổi sáng" theo giờ máy */
 function greeting(h: number) {
@@ -104,6 +107,45 @@ function QuickTile({
         <CaretRightFilled aria-hidden /> {time}
       </span>
     </button>
+  )
+}
+
+/**
+ * Thẻ "Hôm nay thế nào?" — mỗi chạm lưu ngay (gộp vào Nhật ký của ngày, giữ các ô khác). Hiện số mới ngay trên máy
+ * (lạc quan) trong lúc chờ Firestore báo về; lưu lỗi / chưa đăng nhập → trả lại số đã lưu.
+ */
+function TodayRating() {
+  const { today, journal, saveJournal } = useUser()
+  const saved = journal.get(today)
+  const [local, setLocal] = useState<Partial<JournalEntry> | null>(null)
+  /** bản mới nhất, để chạm liên tiếp nhanh không ghi đè nhau */
+  const latest = useRef<Partial<JournalEntry> | undefined>(saved)
+  useEffect(() => {
+    latest.current = saved
+    setLocal(null)
+  }, [saved])
+  const rate = async (patch: Partial<Record<CriterionKey, number | undefined>>) => {
+    const next = withRating(latest.current, today, patch)
+    latest.current = next
+    setLocal(next)
+    const ok = await saveJournal(cleanEntry(next, Date.now()))
+    if (!ok) {
+      latest.current = saved
+      setLocal(null)
+    }
+  }
+  return (
+    <section className="fh-card fh-today-rate" aria-labelledby="today-rate">
+      <div className="fh-card-head">
+        <h3 id="today-rate" className="fh-h3">
+          Hôm nay thế nào?
+        </h3>
+        <a className="fh-link" href={href('report')}>
+          Báo cáo <RightOutlined />
+        </a>
+      </div>
+      <DayRating value={local ?? saved} onChange={(p) => void rate(p)} compact />
+    </section>
   )
 }
 
@@ -236,6 +278,8 @@ export default function HomePage() {
           sub="Pomodoro, nghỉ cho thật"
         />
       </m.div>
+
+      <TodayRating />
 
       <div className="fh-home-cols">
         <section className="fh-card">

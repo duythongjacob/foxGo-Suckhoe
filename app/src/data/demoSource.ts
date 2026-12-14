@@ -49,6 +49,8 @@ function seed(): DemoState {
       waterCups: 4 + (i % 5),
       weightKg: Math.round((68.4 - i * 0.05) * 10) / 10,
       mood: 2 + (i % 4),
+      // đánh giá ngày mẫu (PRD-005) — số giả, dao động để báo cáo xu hướng có hình
+      ...(i % 7 === 3 ? {} : { dayMood: 4 + ((i * 3) % 6), dayEnergy: 3 + ((i * 5) % 7), daySleep: i % 2 ? 6 : 8, dayStress: 2 + ((i * 4) % 7) }),
       updatedAt: t0,
     }
   }

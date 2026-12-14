@@ -38,6 +38,11 @@ export function cleanEntry(e: Partial<JournalEntry> & { date: IsoDate }, now: nu
   if (kg !== undefined) out.weightKg = kg
   const mood = num(e.mood, 1, 5)
   if (mood !== undefined) out.mood = mood
+  // đánh giá ngày (PRD-005): số nguyên 1–10, khớp optInt trong firestore.rules
+  for (const k of ['dayMood', 'dayEnergy', 'daySleep', 'dayStress'] as const) {
+    const v = e[k]
+    if (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 10) out[k] = v
+  }
   const note = typeof e.note === 'string' ? e.note.trim().slice(0, 1000) : ''
   if (note) out.note = note
   return out

@@ -9,6 +9,7 @@ import {
   CoffeeOutlined,
   HeartOutlined,
   HomeOutlined,
+  LineChartOutlined,
   RocketOutlined,
   ThunderboltOutlined,
 } from '@ant-design/icons'
@@ -37,6 +38,7 @@ const MovePage = lazy(() => import('@/features/move/MovePage'))
 const FocusPage = lazy(() => import('@/features/focus/FocusPage'))
 const JournalPage = lazy(() => import('@/features/journal/JournalPage'))
 const HistoryPage = lazy(() => import('@/features/history/HistoryPage'))
+const ReportPage = lazy(() => import('@/features/report/ReportPage'))
 const CalmOverlay = lazy(() => import('@/features/calm/CalmOverlay'))
 const EyeBreakOverlay = lazy(() => import('@/features/eyes/EyeBreakOverlay'))
 
@@ -157,6 +159,7 @@ const NAV_ICON: Record<string, ReactNode> = {
   move: <RocketOutlined />,
   focus: <ThunderboltOutlined />,
   journal: <BookOutlined />,
+  report: <LineChartOutlined />,
 }
 
 /** Thanh dưới trên điện thoại: 5 trang chính (Nhật ký vào từ menu tài khoản), ngón cái với tới. ≤ 400px chỉ còn icon (aria-label giữ tên). */
@@ -191,6 +194,8 @@ function Page({ name }: { name: RouteName }) {
       return <FocusPage />
     case 'journal':
       return <JournalPage />
+    case 'report':
+      return <ReportPage />
     case 'history':
       return <HistoryPage />
     default:

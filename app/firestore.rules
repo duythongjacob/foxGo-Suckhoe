@@ -48,6 +48,11 @@ service cloud.firestore {
         && optNum(request.resource.data, 'waterCups', 0, 30)
         && optNum(request.resource.data, 'weightKg', 20, 300)
         && optNum(request.resource.data, 'mood', 1, 5)
+        // đánh giá ngày 1–10 (PRD-005)
+        && optInt(request.resource.data, 'dayMood', 1, 10)
+        && optInt(request.resource.data, 'dayEnergy', 1, 10)
+        && optInt(request.resource.data, 'daySleep', 1, 10)
+        && optInt(request.resource.data, 'dayStress', 1, 10)
         && optStr(request.resource.data, 'note', 1000);
     }
 
