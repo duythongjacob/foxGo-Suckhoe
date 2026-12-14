@@ -45,7 +45,7 @@ export default function TopBar({ mobile, current }: { mobile: boolean; current: 
         <div className="fh-top-actions">
           <FocusClock />
           <AmbientButton />
-          <AppSwitcher self="FH" icon={<AppstoreOutlined />} mobile={mobile} />
+          <AppSwitcher self="FH" icon={<AppstoreOutlined />} mobile={mobile} buttonClassName="fh-icon-btn" />
           <Tooltip title="Cài đặt">
             <Button
               type="text"
