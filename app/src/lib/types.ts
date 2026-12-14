@@ -39,6 +39,11 @@ export interface JournalEntry {
   weightKg?: number
   /** Tâm trạng 1 (tệ) – 5 (rất tốt) */
   mood?: number
+  /** Đánh giá ngày 1–10 (PRD-005, lib/dayRating.ts): tâm trạng, năng lượng, giấc ngủ, căng thẳng (10 = rất căng) */
+  dayMood?: number
+  dayEnergy?: number
+  daySleep?: number
+  dayStress?: number
   note?: string
   updatedAt: number
 }

@@ -9,6 +9,7 @@ import {
   HeartOutlined,
   GoogleOutlined,
   HistoryOutlined,
+  LineChartOutlined,
   LogoutOutlined,
   SettingOutlined,
 } from '@ant-design/icons'
@@ -54,7 +55,12 @@ export default function TopBar({ mobile, current }: { mobile: boolean; current: 
         <div className="fh-top-actions">
           <FocusClock />
           <Tooltip title="Bình tĩnh — thở 2 phút (phím B)">
-            <button type="button" className="fh-icon-btn fh-calm-btn" aria-label="Bình tĩnh — thở 2 phút" onClick={openCalm}>
+            <button
+              type="button"
+              className="fh-icon-btn fh-calm-btn"
+              aria-label="Bình tĩnh — thở 2 phút"
+              onClick={openCalm}
+            >
               <HeartOutlined />
             </button>
           </Tooltip>
@@ -93,6 +99,12 @@ export default function TopBar({ mobile, current }: { mobile: boolean; current: 
                           label: 'Nhật ký',
                           onClick: () => navigate({ name: 'journal' }),
                         },
+                        {
+                          key: 'report',
+                          icon: <LineChartOutlined />,
+                          label: 'Đánh giá ngày',
+                          onClick: () => navigate({ name: 'report' }),
+                        },
                       ]
                     : []),
                   {
@@ -113,7 +125,13 @@ export default function TopBar({ mobile, current }: { mobile: boolean; current: 
             </Dropdown>
           ) : user === null ? (
             mobile ? (
-              <Button type="primary" shape="circle" icon={<GoogleOutlined />} aria-label="Đăng nhập" onClick={() => void signIn()} />
+              <Button
+                type="primary"
+                shape="circle"
+                icon={<GoogleOutlined />}
+                aria-label="Đăng nhập"
+                onClick={() => void signIn()}
+              />
             ) : (
               <Button type="primary" icon={<GoogleOutlined />} onClick={() => void signIn()}>
                 Đăng nhập
