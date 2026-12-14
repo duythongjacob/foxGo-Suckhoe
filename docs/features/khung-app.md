@@ -19,7 +19,8 @@ Vỏ chung của mọi trang: thanh trên, điều hướng, màn tải, linh v�
 - Trang ngoài Hôm nay nạp lười; vào trang mờ → rõ 0,32 giây.
 
 ## Quy tắc nghiệp vụ
-- Hash route (`lib/route.ts`), đường lạ → Hôm nay. Thứ tự trang = `NAV`. Tên tab / manifest vẫn "Fox.SứcKhỏe".
+- Hash route (`lib/route.ts`), đường lạ → Hôm nay. Thứ tự trang = `NAV`. Tên tab / manifest / điều khiển nhạc = "Sức khỏe" (anh đổi 14/12/2026, bỏ "Fox."); nút chuyển ứng dụng FoxGo vẫn theo
+  tên chung của hệ sinh thái.
 
 ## Dữ liệu
 | Dữ liệu | Lưu ở đâu | Khóa / đường dẫn | Ghi chú |

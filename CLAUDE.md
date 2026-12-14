@@ -1,7 +1,8 @@
 # Fox.SứcKhỏe — huấn luyện viên đồng hành (mã FH)
 
 > Thư mục `FoxGo_Health/`; Firebase project `foxgo-suckhoe` (anh tạo 14/12/2026); GitHub
-> https://github.com/duythongjacob/foxGo-Suckhoe (anh duyệt 14/12/2026). Tên hiển thị "Fox.SứcKhỏe", logo chỉ "SứcKhỏe".
+> https://github.com/duythongjacob/foxGo-Suckhoe (anh duyệt 14/12/2026). Tên hiển thị "Fox.SứcKhỏe", logo chỉ "SứcKhỏe", tab trình duyệt
+> "Sức khỏe" (anh đổi 14/12/2026).
 
 Quy tắc chung (quy trình, DoD, design system, quy ước code): `../CLAUDE.md` và `../docs/`. File này chỉ nói về app này.
 Phác thảo: `../docs/apps/fox-suckhoe.md`.
