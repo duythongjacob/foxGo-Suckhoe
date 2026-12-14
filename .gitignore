@@ -1,0 +1,15 @@
+# ===== FoxGo Health (Fox.SứcKhỏe) — repo git CHỈ TRÊN MÁY, chứa dữ liệu sức khỏe (không thêm remote công khai khi chưa được anh duyệt) =====
+# bí mật / cấu hình máy
+**/secrets/
+*.local
+.env*
+!.env*.example
+!app/.env.test
+app/.firebase/
+firebase-debug.log
+firestore-debug.log
+# build & phụ thuộc
+node_modules/
+app/dist/
+# Claude: cấu hình cá nhân
+.claude/settings.local.json
