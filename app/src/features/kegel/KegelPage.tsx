@@ -2,7 +2,7 @@
  * Trang Kegel `#/kegel` (PRD-000 mục 3.2) — chuyển GIỮ NGUYÊN nội dung artifact "Tập kiểm soát" của anh sang phong
  * cách Fox: 6 bài, đồng hồ siết / thả có vòng tiến độ + quả cầu, âm báo (siết 660 Hz + rung, thả 440 Hz, xong 880 /
  * 990 Hz), mục tiêu 3 hiệp / ngày (đổi được ở Hôm nay), chuỗi ngày, biểu đồ 7 ngày, lộ trình 8 tuần, kỹ thuật kiểm
- * soát, tập đúng cách, khi nào gặp bác sĩ, phím tắt (Space, R, M, 1–6, ←→, ?, Esc).
+ * soát, tập đúng cách, khi nào gặp bác sĩ, sơ đồ cơ sàn chậu chạy theo nhịp (components/PelvicDiagram.tsx), phím tắt (Space, R, M, 1–6, ←→, ?, Esc).
  * Khác artifact: dữ liệu lưu theo tài khoản (đồng bộ máy), font từ máy (không Google Fonts), dừng giữa chừng ≥ 30
  * giây vẫn ghi phiên "chưa xong". Bài + nội dung: lib/exercises.ts. Tài liệu: docs/features/kegel.md.
  */
@@ -26,6 +26,7 @@ import { useSettings } from '@/app/settingsStore'
 import { useRhythm, useSaveOnLeave } from '@/app/useRhythm'
 import { useUser } from '@/app/userContext'
 import PageHeader from '@/components/PageHeader'
+import PelvicDiagram from '@/components/PelvicDiagram'
 import RhythmStage from '@/components/RhythmStage'
 import WeekBars from '@/components/WeekBars'
 import { lastNDays } from '@/lib/dates'
@@ -244,6 +245,15 @@ export default function KegelPage() {
               </p>
             </div>
             {todaySets >= goal && <CheckOutlined className="fh-goal-ok" aria-label="Đạt mục tiêu" />}
+          </div>
+          <div className="fh-card fh-pelvis-card">
+            <h3 className="fh-h3">Cơ đang làm gì</h3>
+            <PelvicDiagram lift={!idle && !done && st.phase.kind === 'squeeze'} transitionSec={Math.min(st.phase.sec, 1.2)} />
+            <p className="fh-muted fh-small">
+              {!idle && !done && st.phase.kind === 'squeeze'
+                ? 'Siết: kéo cơ sàn chậu lên và vào trong, như nhịn tiểu — bụng, mông, đùi vẫn thả lỏng.'
+                : 'Thả: cơ hạ xuống, mềm hẳn ra. Thả lỏng quan trọng ngang với siết.'}
+            </p>
           </div>
           <div className="fh-nums">
             <div>

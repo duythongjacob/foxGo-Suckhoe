@@ -1,4 +1,4 @@
-// BẢN CHÉP từ shared/foxgo-apps — sửa ở gốc rồi chạy: node tools/sync-foxgo-shared.mjs · sha256:94e3788fe9fb4b72066d649612131ca37ca6201262777926a31ffb2b07659697
+// BẢN CHÉP từ shared/foxgo-apps — sửa ở gốc rồi chạy: node tools/sync-foxgo-shared.mjs · sha256:2b0a42cd1f53c1246a395a8cf9cd21bdba694bafa66bc5956681ae0cfa041329
 /**
  * Danh sách app FoxGo + hàm thuần cho nút chuyển ứng dụng (FD-017, PRD-002 `docs/product/prd/002-thanh-chuyen-app.md`).
  * NGUỒN DUY NHẤT cho tên / link / cổng / màu của app trong code: sửa ở `shared/foxgo-apps/` rồi
@@ -93,7 +93,7 @@ export const FOXGO_APPS: FoxGoApp[] = [
   {
     code: 'FH',
     name: 'Sức khỏe',
-    tagline: 'Kegel · thở · vận động',
+    tagline: 'Sức khỏe vàng',
     accent: '#e11d48',
     accentDark: '#fb7185',
     status: 'building',

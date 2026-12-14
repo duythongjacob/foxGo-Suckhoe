@@ -1,4 +1,4 @@
-// BẢN CHÉP từ shared/foxgo-apps — sửa ở gốc rồi chạy: node tools/sync-foxgo-shared.mjs · sha256:6acfd288c1b6477d3fa691033b63677385c45bd0a52d75ae4286610c419753b8
+// BẢN CHÉP từ shared/foxgo-apps — sửa ở gốc rồi chạy: node tools/sync-foxgo-shared.mjs · sha256:e3f295b0e4eaa3b61cfe429c11a5fc60eed93693ca8897abc1e9b5e78ef14419
 /**
  * Nút chuyển ứng dụng FoxGo (FD-017, PRD-002 mục 5.1–5.2): nút lưới trên thanh trên → bảng các app FoxGo, mỗi app một
  * chấm màu như favicon. Máy tính: Popover kính mờ; điện thoại: Drawer dưới, lưới 2 cột. App đang mở không bấm được
@@ -54,7 +54,12 @@ export default function AppSwitcher({ self, icon, mobile, buttonClassName }: App
   /** Mở: focus mục đầu tiên có link; đóng có chủ đích: trả focus về nút (người dùng bàn phím không bị lạc) */
   const afterOpenChange = (o: boolean) => {
     if (o) links()[0]?.focus()
-    else if (refocus.current) btn.current?.focus()
+    else if (refocus.current) {
+      // Vì sao kiểm tra: Popover / Tooltip của antd bọc nút có lúc ghi đè ref bằng đối tượng không phải phần tử DOM
+      // (gặp ở nút `buttonClassName`) — gọi thẳng .focus() làm sập cả app khi bấm Esc đóng bảng.
+      const el: unknown = btn.current
+      if (el instanceof HTMLElement) el.focus()
+    }
     if (!o) refocus.current = false
   }
 

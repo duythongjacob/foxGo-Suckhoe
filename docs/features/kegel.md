@@ -9,7 +9,9 @@
 - 6 bài: Cơ bản 3/3s ×10 · Trung bình 5/5s ×10 · Nâng cao 10/10s ×10 · Nhanh 1/1s ×20 · Thả lỏng hít 5 / thở ra 5 ×8 ·
   Thở 4/6s ×8. Mô tả từng bài dưới quả cầu.
 - Âm báo: siết 660 Hz + rung, thả 440 Hz; xong "ting ting". Nút loa (phím M) bật / tắt âm.
-- Bên phải: vòng x/3 hiệp hôm nay, ngày liên tiếp, số hiệp 90 ngày, biểu đồ 7 ngày.
+- Bên phải: **sơ đồ cơ sàn chậu** (anh yêu cầu 14/12/2026) — xương chậu, xương mu, xương cụt kiểu biểu tượng, cơ
+  sàn chậu là "võng" màu nhấn: Siết → võng nâng thành vòm + mũi tên lên, Thả → võng hạ; chữ dưới hình đổi theo pha.
+  Chỉ minh họa vị trí & chiều chuyển động, không vẽ chi tiết giải phẫu nhạy cảm. Tiếp theo: vòng x/3 hiệp hôm nay, ngày liên tiếp, số hiệp 90 ngày, biểu đồ 7 ngày.
 - Dưới: Lộ trình 8 tuần · Kỹ thuật kiểm soát (Dừng – bắt đầu, Ép tay, Tập trung tâm trí) · Tập đúng cách · Khi nào nên
   gặp bác sĩ.
 - Phím tắt: Space bắt đầu / tạm dừng · R làm lại · M âm báo · 1–6 chọn bài · ← → bài trước / sau · ? bảng phím · Esc
@@ -29,6 +31,7 @@
 | File | Vai trò |
 |---|---|
 | `src/features/kegel/KegelPage.tsx` | trang, phím tắt |
+| `src/components/PelvicDiagram.tsx` | sơ đồ cơ sàn chậu chạy theo nhịp |
 | `src/lib/exercises.ts` | KEGEL, KEGEL_PATH, KEGEL_TECHNIQUES, KEGEL_HOW, KEGEL_DOCTOR |
 
 ## Kiểm thử
@@ -41,3 +44,4 @@
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
 | 14/12/2026 | 0.1.0 | Bản đầu |
+| 14/12/2026 | 0.2.0 | Sơ đồ cơ sàn chậu theo nhịp |

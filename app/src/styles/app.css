@@ -1955,6 +1955,71 @@ kbd {
   }
 }
 
+/* ---------- sơ đồ cơ sàn chậu (Kegel) ---------- */
+.fh-pelvis {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 4px auto 6px;
+}
+.fh-pelvis path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fh-pelvis .bone {
+  stroke: var(--muted);
+  stroke-width: 3;
+  opacity: 0.75;
+}
+.fh-pelvis .bone.thin {
+  stroke-width: 2;
+  opacity: 0.45;
+}
+.fh-pelvis .bone.back {
+  stroke-dasharray: 3 4;
+  opacity: 0.6;
+}
+.fh-pelvis .sling {
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+}
+.fh-pelvis .sling path {
+  stroke: var(--app-accent);
+  stroke-width: 6;
+}
+.fh-pelvis.is-lift .sling {
+  /* lật võng thành vòm hướng lên = cơ nâng lên */
+  transform: scaleY(-0.35);
+}
+.fh-pelvis .arrow {
+  opacity: 0;
+  transition-property: opacity;
+}
+.fh-pelvis .arrow path {
+  stroke: var(--app-accent);
+  stroke-width: 2.5;
+}
+.fh-pelvis.is-lift .arrow {
+  opacity: 1;
+}
+.fh-pelvis .lbl {
+  font: 600 9px var(--body-font);
+  fill: var(--muted);
+  text-anchor: middle;
+}
+.fh-pelvis .lbl.sm {
+  font-size: 8px;
+  font-weight: 500;
+}
+.fh-pelvis .lbl.acc {
+  fill: var(--app-accent);
+}
+.fh-pelvis-card p {
+  margin: 0;
+  min-height: 3em;
+}
+
 @media (max-width: 860px) {
   .fh-train-grid,
   .fh-home-cols {
