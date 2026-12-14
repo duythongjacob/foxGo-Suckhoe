@@ -4,6 +4,10 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer. Mã vi
 
 ## [Chưa phát hành]
 
+_(chưa có thay đổi)_
+
+## [0.2.0] - 2026-12-14
+
 ### Thêm
 - FH-003 Nghỉ mắt 20-20-20 (PRD-004): bài 30 giây / 2 phút (nhìn xa, chớp mắt, nhắm mắt, đảo mắt) phủ toàn màn; thẻ
   trong pha nghỉ của Tập trung và ô Nghỉ nhanh ở Hôm nay; nhắc giữa phiên tập trung mỗi 20 phút (tùy chọn); đếm số
