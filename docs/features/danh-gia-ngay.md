@@ -35,7 +35,7 @@ Mỗi ngày chấm nhanh 4 tiêu chí, ra một điểm ngày dễ so, và xem x
 |---|---|
 | `src/lib/dayRating.ts` (+ `dayRating.test.ts`) | tiêu chí, điểm ngày, quy đổi mức, `journalMood`, `withRating`, `trend`, `summarize` |
 | `src/components/DayRating.tsx` | bộ chấm 4 × 10 + dòng kết quả |
-| `src/components/TrendChart.tsx` | biểu đồ xu hướng SVG có tooltip |
+| `src/components/TrendChart.tsx` | biểu đồ xu hướng SVG có tooltip; khung = bề ngang thật của thẻ (ResizeObserver), cao 260px → chữ trục luôn 11px |
 | `src/features/report/ReportPage.tsx` | trang báo cáo |
 | `src/features/home/HomePage.tsx` (`TodayRating`), `src/features/journal/JournalPage.tsx` | lối chấm |
 | `firestore.rules`, `src/lib/journal.ts` (`cleanEntry`) | kiểm / dọn trường mới |

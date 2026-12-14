@@ -2,20 +2,33 @@
  * Biểu đồ xu hướng điểm ngày (PRD-005): trục y 1–10 (một trục), chấm = điểm từng ngày, đường = trung bình trượt 7
  * ngày, ngày chưa chấm để trống (không nối qua). Một màu (--rest) — chấm nhạt, đường đậm; lưới mờ. Rê chuột / chạm →
  * đường dọc + hộp số của ngày gần nhất; phím ← → đi qua từng ngày khi biểu đồ được chọn (Tab).
- * Vẽ SVG tay, không thư viện biểu đồ (không thêm phụ thuộc). Tài liệu: docs/features/danh-gia-ngay.md.
+ * Vẽ SVG tay, không thư viện biểu đồ (không thêm phụ thuộc). Khung SVG = bề ngang thật của thẻ (ResizeObserver), cao
+ * cố định — để chữ trục luôn 11px, không phóng to theo màn rộng như khi dùng viewBox cố định. Tài liệu: docs/features/danh-gia-ngay.md.
  */
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { dayMonth, weekdayShort } from '@/lib/dates'
 import { levelLabel, vn1, type DayPoint } from '@/lib/dayRating'
 
-const W = 960
-const H = 280
+/** Bề ngang trước khi đo được (lần vẽ đầu) */
+const W0 = 720
+const H = 260
 const PAD = { l: 28, r: 12, t: 12, b: 26 }
 const TICKS = [2, 4, 6, 8, 10]
 
 export default function TrendChart({ points }: { points: DayPoint[] }) {
   const [hover, setHover] = useState<number | null>(null)
   const svg = useRef<SVGSVGElement>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const [W, setW] = useState(W0)
+  useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    const fit = () => setW(Math.max(240, Math.round(el.clientWidth)))
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   const n = points.length
   const iw = W - PAD.l - PAD.r
   const ih = H - PAD.t - PAD.b
@@ -35,8 +48,9 @@ export default function TrendChart({ points }: { points: DayPoint[] }) {
   })
   if (cur) segs.push(cur)
 
-  // nhãn trục x: ~6 mốc đều nhau, luôn có ngày cuối
-  const step = Math.max(1, Math.ceil(n / 6))
+  // nhãn trục x: mỗi nhãn ~90px, tối đa 8 mốc, luôn có ngày cuối
+  const slots = Math.min(8, Math.max(2, Math.floor(iw / 90)))
+  const step = Math.max(1, Math.ceil(n / slots))
   const xLabels = points.map((_, i) => i).filter((i) => (n - 1 - i) % step === 0)
 
   const pick = (e: PointerEvent<SVGSVGElement>) => {
@@ -55,10 +69,12 @@ export default function TrendChart({ points }: { points: DayPoint[] }) {
   const h = hover !== null ? points[hover] : null
   const r = n > 45 ? 3 : 4.5
   return (
-    <div className="fh-dtrend">
+    <div className="fh-dtrend" ref={box}>
       <svg
         ref={svg}
         viewBox={`0 0 ${W} ${H}`}
+        width={W}
+        height={H}
         className="fh-dtrend-svg"
         role="img"
         aria-label="Điểm ngày theo thời gian, thang 1 đến 10"

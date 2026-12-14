@@ -58,11 +58,11 @@ html body {
 }
 :root {
   /* lề hai bên trang + thanh trên — cùng một biến để logo thẳng hàng nội dung */
-  --page-pad: clamp(16px, 2vw, 32px);
+  --page-pad: clamp(16px, 3vw, 56px);
 }
 .fh-page {
   /* như .fw-page FoxGo Mind / .app-content Fox.TàiChính (FF-050): rộng tới 1680px, màn lớn hơn mới căn giữa;
-     lề trên 24px, hai bên 16–32px theo bề rộng màn (như .fw-main Mind) */
+     lề trên 24px, hai bên 16–56px theo bề rộng màn (Mind 16–32px; anh muốn thêm lề 14/12/2026) */
   max-width: 1680px;
   margin: 0 auto;
   padding: 24px var(--page-pad);
