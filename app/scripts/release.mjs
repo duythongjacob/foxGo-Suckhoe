@@ -96,4 +96,4 @@ if (!deploy) {
 }
 // 6. (ship) deploy — guard-deploy.mjs kiểm lại main sạch + tag
 run('npm run deploy')
-console.log(`\n✔ Đã phát hành và deploy v${version} → https://foxgo-health.web.app`)
+console.log(`\n✔ Đã phát hành và deploy v${version} → https://foxgo-suckhoe.web.app`)

@@ -99,11 +99,11 @@ Thư mục nhạc nhớ trong IndexedDB (chỉ *handle* thư mục, không chép
 v0.1.0 trên nhánh `feature/FH-000-khoi-tao` → thử trên môi trường test (5178) rồi bản thật (5177) → gộp `main` → deploy
 lần đầu để anh nghiệm thu trên điện thoại. Hoàn tác: Firebase Hosting Rollback. Sau đó đăng ký vào hệ sinh thái
 (`shared/foxgo-apps/foxApps.ts`, `check:shared`, sync, `apps.ts` của Manager, `MA_APP.md`).
-Trước khi chạy bản thật anh cần: tạo project `foxgo-health`, bật Google trong Authentication, tạo Firestore (vùng
+Trước khi chạy bản thật anh cần: tạo project `foxgo-suckhoe`, bật Google trong Authentication, tạo Firestore (vùng
 `asia-southeast1`), dán config web cho mình.
 
 ## Câu hỏi mở (mặc định nếu anh không đổi)
-1. Firebase project `foxgo-health` — anh tạo và dán config? *(bắt buộc trước khi chạy bản thật; code v0.1 vẫn làm được
+1. Firebase project `foxgo-suckhoe` — anh tạo và dán config? *(bắt buộc trước khi chạy bản thật; code v0.1 vẫn làm được
    trên môi trường test)*
 2. Tên hiển thị — *mặc định "Fox.SứcKhỏe"*; hay "FoxGo Health" / "Fox. Health" như Muse?
 3. Linh vật — *mặc định chấm màu đỏ như Mind/Muse* (phong cách Mind); hay cáo bác sĩ `fox-suckhoe.svg`?

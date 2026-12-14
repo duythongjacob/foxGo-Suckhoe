@@ -16,8 +16,8 @@
     "check": "npm run typecheck && npm run lint && npm run test && npm run check:tree && npm run check:shared",
     "check:tree": "node scripts/check-tree.mjs",
     "check:shared": "node src/shared/foxgo/check-shared.mjs",
-    "deploy": "node scripts/guard-deploy.mjs && npm run build && npx firebase-tools deploy --only hosting,firestore --project foxgo-health",
-    "deploy:rules": "npx firebase-tools deploy --only firestore:rules --project foxgo-health",
+    "deploy": "node scripts/guard-deploy.mjs && npm run build && npx firebase-tools deploy --only hosting,firestore --project foxgo-suckhoe",
+    "deploy:rules": "npx firebase-tools deploy --only firestore:rules --project foxgo-suckhoe",
     "release": "node scripts/release.mjs"
   },
   "dependencies": {

@@ -3,8 +3,8 @@
 Tập vài phút mỗi ngày có hướng dẫn: Kegel, thở & thiền, tập trung (Pomodoro), nhạc thư giãn (âm tự tạo hoặc nhạc trên
 máy), nhật ký sức khỏe. Thuộc hệ sinh thái FoxGo (mã `FH`). App chỉ hỗ trợ tập luyện, không thay thế tư vấn y khoa.
 
-- Đăng nhập Google, lưu phiên tập + nhật ký: Firebase project `foxgo-health` (Auth + Firestore) — chờ tạo.
-- Bản web: Firebase Hosting → https://foxgo-health.web.app (sau khi deploy lần đầu).
+- Đăng nhập Google, lưu phiên tập + nhật ký: Firebase project `foxgo-suckhoe` (Auth + Firestore) (anh tạo 14/12/2026).
+- Bản web: Firebase Hosting → https://foxgo-suckhoe.web.app (sau khi deploy lần đầu).
 
 **Trạng thái:** đang code v0.1 (PRD-000 duyệt 14/12/2026) — xem `docs/product/prd/000-khoi-tao.md`.
 

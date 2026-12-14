@@ -1,7 +1,7 @@
 # Bảo trì — Fox.SứcKhỏe
 
-## Cấu hình Firebase lần đầu (anh làm — chưa có, 14/12/2026)
-1. Firebase Console: tạo project `foxgo-health`; Authentication → Google → Enable; Firestore → Create database
+## Cấu hình Firebase lần đầu (project `foxgo-suckhoe` anh tạo 14/12/2026, config đã ở `.env.firebase.local`)
+1. Firebase Console, project `foxgo-suckhoe`: Authentication → Google → Enable; Firestore → Create database
    (`asia-southeast1`, production).
 2. `app/.env.firebase.local` — chép `app/.env.firebase.example`, điền config web (Project settings → Your apps).
    File này không commit. Thiếu → nút Đăng nhập báo "Chưa cấu hình Firebase".

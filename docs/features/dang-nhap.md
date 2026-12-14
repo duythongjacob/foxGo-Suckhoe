@@ -30,7 +30,7 @@ Tập trên điện thoại, máy tính vẫn thấy đúng — dữ liệu theo
 - Tay (bản thật, sau khi có Firebase): đăng nhập 2 máy, tập trên một máy → máy kia cập nhật.
 
 ## Giới hạn & việc còn lại
-- **Chưa có project Firebase `foxgo-health`** — anh tạo và dán config (BAO_TRI.md).
+- Project `foxgo-suckhoe` anh tạo 14/12/2026. Cần bật Google trong Authentication + tạo Firestore + `npm run deploy:rules` (BAO_TRI.md) thì đăng nhập / lưu mới chạy.
 
 ## Lịch sử
 | Ngày | Phiên bản | Thay đổi |

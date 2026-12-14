@@ -1,5 +1,5 @@
 /**
- * Nguồn dữ liệu Firebase (project `foxgo-health` — PRD-000, anh tạo): đăng nhập Google + Firestore
+ * Nguồn dữ liệu Firebase (project `foxgo-suckhoe` — PRD-000, anh tạo): đăng nhập Google + Firestore
  * `users/{uid}/sessions/{id}`, `users/{uid}/journal/{YYYY-MM-DD}`, `users/{uid}/settings/main`. Có cache offline
  * (IndexedDB) — tập lúc mất mạng vẫn ghi, có mạng tự gửi. Không dùng Analytics. Luật bảo mật: app/firestore.rules.
  * Dữ liệu sức khỏe nhạy cảm: không log nội dung, không gửi đi đâu khác. Tài liệu: docs/features/dang-nhap.md.

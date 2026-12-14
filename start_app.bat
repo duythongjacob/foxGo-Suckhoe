@@ -1,5 +1,5 @@
 @echo off
-REM Fox.SuKhoe - ban THAT tren may (Firebase foxgo-health, dang nhap Google): http://localhost:5177
+REM Fox.SuKhoe - ban THAT tren may (Firebase foxgo-suckhoe, dang nhap Google): http://localhost:5177
 cd /d "%~dp0app"
 if not exist node_modules (
   echo Cai thu vien lan dau...
