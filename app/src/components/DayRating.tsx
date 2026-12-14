@@ -1,11 +1,17 @@
 /**
- * Bộ chấm "Hôm nay thế nào?" (PRD-005): 4 tiêu chí (Tâm trạng · Năng lượng · Giấc ngủ · Căng thẳng), mỗi tiêu chí 5 lựa
- * chọn bằng chữ xếp tệ → tốt (VD "Rất buồn · Buồn · Bình thường · Vui · Tuyệt") — anh chốt 14/12/2026 "dạng text, người
- * dùng nhấn vào rồi quy đổi thành điểm, đơn giản hiệu quả" (thay 10 nút số / đường chấm). Bấm → lưu điểm 1–10 quy đổi
- * (`choiceValue`, lib/dayRating.ts); bấm lại lựa chọn đang chọn = bỏ chấm. Dòng kết quả "7,5/10 · Tốt" (`DayResult`).
- * Dùng ở Hôm nay (lưu ngay mỗi chạm, `DayResult` đặt trên đầu thẻ) và Nhật ký (lưu cùng nút Lưu). Mỗi hàng là
- * radiogroup, nút có aria-label kèm điểm. Tài liệu: docs/features/danh-gia-ngay.md.
+ * Bộ chấm "Hôm nay thế nào?" (PRD-005): 4 tiêu chí (Tâm trạng · Năng lượng · Giấc ngủ · Căng thẳng), mỗi tiêu chí một
+ * **thanh kéo 5 nấc chữ** xếp tệ → tốt (VD "Rất buồn · Buồn · Bình thường · Vui · Tuyệt") — anh chốt 14/12/2026: "dạng
+ * kéo cho đẹp, mỗi lần kéo sẽ tới khoảng text" (trước đó là nút chữ, trước nữa 10 nút số). Nấc thứ i → lưu điểm 1–10
+ * quy đổi (`choiceValue`, lib/dayRating.ts). Dòng kết quả "7,5/10 · Tốt" (`DayResult`).
+ *
+ * Thanh = `<input type="range">` 0–4 (kéo chuột / chạm / phím mũi tên, trình đọc màn hình đọc `aria-valuetext` = chữ).
+ * Kéo chỉ đổi hình trên máy, **thả tay mới lưu** (sự kiện "change" gốc — Hôm nay ghi Firestore mỗi lần lưu, không ghi
+ * liên tục khi kéo); phím mũi tên lưu từng nấc. Chưa chấm: ẩn núm, chạm / kéo đâu thì chấm nấc đó. Bấm chữ dưới thanh = chọn nấc;
+ * nút × = bỏ chấm. Dùng ở Hôm nay (`DayResult` đặt trên đầu thẻ) và Nhật ký (lưu cùng nút Lưu).
+ * Tài liệu: docs/features/danh-gia-ngay.md.
  */
+import { CloseOutlined } from '@ant-design/icons'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { JournalEntry } from '@/lib/types'
 import {
   choiceIndex,
@@ -16,8 +22,103 @@ import {
   ratedCount,
   toLevel,
   vn1,
+  type Criterion,
   type CriterionKey,
 } from '@/lib/dayRating'
+
+function RateSlider({
+  c,
+  cur,
+  onPick,
+}: {
+  c: Criterion
+  /** nấc đã lưu 0–4, null = chưa chấm */
+  cur: number | null
+  onPick: (i: number | null) => void
+}) {
+  /** nấc đang kéo (chưa lưu) */
+  const [drag, setDrag] = useState<number | null>(null)
+  const shown = drag ?? cur
+  /** nấc vừa gửi lưu — "change" và pointerup có thể cùng bắn, không ghi hai lần */
+  const sent = useRef<number | null>(null)
+  useEffect(() => {
+    sent.current = null
+  }, [cur])
+  const commit = (i: number) => {
+    setDrag(null)
+    if (i === cur || i === sent.current) return
+    sent.current = i
+    onPick(i)
+  }
+  // sự kiện "change" gốc của range chỉ bắn khi thả tay (React onChange = mỗi bước kéo) — chắc chắn lưu cả khi chạm
+  // trên điện thoại mà pointerup bị trình duyệt nuốt
+  const input = useRef<HTMLInputElement>(null)
+  const commitRef = useRef(commit)
+  commitRef.current = commit
+  useEffect(() => {
+    const el = input.current
+    if (!el) return
+    const onDone = () => commitRef.current(Number(el.value))
+    el.addEventListener('change', onDone)
+    return () => el.removeEventListener('change', onDone)
+  }, [])
+  return (
+    <div
+      className={`fh-slide${shown === null ? ' is-empty' : ''}`}
+      style={{ '--pos': (shown ?? 0) / 4 } as CSSProperties}
+    >
+      <div className="fh-slide-track">
+        <i className="fh-slide-fill" aria-hidden />
+        {c.choices.map((t, i) => (
+          <i key={t} className={`fh-slide-stop${shown !== null && i <= shown ? ' on' : ''}`} aria-hidden />
+        ))}
+        <input
+          ref={input}
+          type="range"
+          min={0}
+          max={4}
+          step={1}
+          value={shown ?? 2}
+          aria-label={c.label}
+          aria-valuetext={shown === null ? 'chưa chấm' : c.choices[shown]}
+          onChange={(e) => setDrag(Number(e.target.value))}
+          // chưa chấm mà chạm đúng nấc giữa (giá trị sẵn 2) → không có "change" → lưu ở đây
+          onPointerUp={(e) => cur === null && commit(Number(e.currentTarget.value))}
+          onBlur={() => drag !== null && commit(drag)}
+        />
+      </div>
+      <div className="fh-slide-labels">
+        {c.choices.map((t, i) => (
+          <button
+            key={t}
+            type="button"
+            tabIndex={-1}
+            aria-hidden
+            className={shown === i ? 'on' : undefined}
+            style={{ '--i': i / 4 } as CSSProperties}
+            onClick={() => commit(i)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      {cur !== null && (
+        <button
+          type="button"
+          className="fh-slide-clear"
+          aria-label={`Bỏ chấm ${c.label}`}
+          title="Bỏ chấm"
+          onClick={() => {
+            setDrag(null)
+            onPick(null)
+          }}
+        >
+          <CloseOutlined />
+        </button>
+      )}
+    </div>
+  )
+}
 
 export default function DayRating({
   value,
@@ -35,29 +136,16 @@ export default function DayRating({
   return (
     <div className={`fh-rate${compact ? ' is-compact' : ''}`}>
       <div className="fh-rate-rows">
-        {CRITERIA.map((c) => {
-          const cur = choiceIndex(c, value?.[c.key])
-          return (
-            <div key={c.key} className="fh-rate-row">
-              <b className="fh-rate-label">{c.label}</b>
-              <div className="fh-rate-choices" role="radiogroup" aria-label={c.label}>
-                {c.choices.map((t, i) => (
-                  <button
-                    key={t}
-                    type="button"
-                    role="radio"
-                    aria-checked={cur === i}
-                    aria-label={`${c.label}: ${t} (${(i + 1) * 2}/10)`}
-                    className={`fh-rate-c${cur === i ? ' is-on' : ''}`}
-                    onClick={() => onChange({ [c.key]: cur === i ? undefined : choiceValue(c, i) })}
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )
-        })}
+        {CRITERIA.map((c) => (
+          <div key={c.key} className="fh-rate-row">
+            <b className="fh-rate-label">{c.label}</b>
+            <RateSlider
+              c={c}
+              cur={choiceIndex(c, value?.[c.key])}
+              onPick={(i) => onChange({ [c.key]: i === null ? undefined : choiceValue(c, i) })}
+            />
+          </div>
+        ))}
       </div>
       {result && <DayResult value={value} />}
     </div>

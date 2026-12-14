@@ -19,7 +19,7 @@ nghiệp". Nhật ký chỉ có tâm trạng 1–5, không tách được "mệt
 ## 3. Phạm vi
 1. **Chấm 4 tiêu chí 1–10**: Tâm trạng (1 Rất buồn – 10 Rất vui) · Năng lượng (Kiệt sức – Tràn đầy) · Giấc ngủ (chất
    lượng: Rất tệ – Rất ngon) · Căng thẳng (Thư thái – Rất căng, **thang đảo**). Bấm lại số đang chọn = bỏ chấm.
-   *Đổi 14/12/2026 (anh chốt):* chấm bằng chữ — 5 lựa chọn / tiêu chí, quy đổi 2/4/6/8/10; vẫn lưu 1–10.
+   *Đổi 14/12/2026 (anh chốt):* chấm bằng thanh kéo 5 nấc chữ / tiêu chí, quy đổi 2/4/6/8/10; vẫn lưu 1–10.
 2. **Điểm ngày** = trung bình các tiêu chí đã chấm (căng thẳng quy về 11 − điểm), 1 số lẻ. **Quy đổi 5 mức** (làm tròn
    điểm trước): 1–2 Rất tệ · 3–4 Chưa tốt · 5–6 Bình thường · 7–8 Tốt · 9–10 Rất tốt.
 3. **Lối chấm**: thẻ "Hôm nay thế nào?" ở Hôm nay (mỗi chạm lưu ngay) + mục trong Nhật ký (lưu cùng nút Lưu, chấm
