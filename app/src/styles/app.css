@@ -2152,47 +2152,6 @@ kbd {
 .fh-calm-btn {
   color: var(--rest);
 }
-.fh-calm-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  margin: 0 0 20px;
-  padding: 14px 18px;
-  border: 1px solid color-mix(in srgb, var(--rest) 35%, transparent);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--rest) 9%, var(--surface));
-  color: var(--text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.fh-calm-card:hover {
-  border-color: var(--rest);
-}
-.fh-calm-card > span:nth-child(2) {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.fh-calm-card > span:nth-child(2) span {
-  font-size: 13.5px;
-  color: var(--muted);
-}
-.fh-calm-card-ic {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  font-size: 18px;
-  color: #fff;
-  background: var(--rest);
-}
-
 /* màn Bình tĩnh */
 .fh-calm {
   position: fixed;
@@ -2457,5 +2416,241 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .fh-orb {
     transition: none !important;
+  }
+}
+
+/* ---------- Nghỉ mắt 20-20-20 (PRD-004) — màu dịu --rest, không dùng đỏ nhấn ---------- */
+.fh-eye {
+  display: block;
+  overflow: visible;
+  color: var(--rest);
+}
+.fh-eye .lid,
+.fh-eye .lash {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fh-eye .iris circle {
+  fill: color-mix(in srgb, currentColor 22%, transparent);
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+.fh-eye .iris .pupil {
+  fill: currentColor;
+  stroke: none;
+}
+.fh-eye .iris .glint {
+  fill: #fff;
+  stroke: none;
+}
+.fh-eye .iris {
+  transition: transform 0.6s ease;
+}
+.fh-eye .open {
+  transform-origin: 60px 36px;
+}
+.fh-eye.is-blink .open {
+  animation: fh-blink var(--blink, 1s) ease-in-out infinite;
+}
+@keyframes fh-blink {
+  0%,
+  55%,
+  100% {
+    transform: scaleY(1);
+  }
+  75% {
+    transform: scaleY(0.08);
+  }
+}
+.fh-eyes .fh-eye {
+  color: #5eead4;
+}
+.fh-eyes-tag {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: #98a2b3;
+}
+.fh-eyes-read {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.fh-eyes-read b {
+  font-size: 26px;
+  font-weight: 600;
+}
+.fh-eyes-sec {
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #5eead4;
+}
+.fh-eyes-bar {
+  width: 100%;
+  max-width: 320px;
+  height: 4px;
+  border-radius: 2px;
+  background: #2a3448;
+  overflow: hidden;
+}
+.fh-eyes-bar span {
+  display: block;
+  height: 100%;
+  background: #5eead4;
+  transition: width 0.2s linear;
+}
+/* thẻ trong pha nghỉ của Tập trung */
+.fh-eye-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--rest) 35%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rest) 6%, transparent);
+}
+.fh-eye-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+}
+.fh-eye-card-text > span:not(.fh-muted) {
+  color: var(--muted);
+}
+.fh-eye-card-ctl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fh-fc-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.fh-fc-set-note {
+  display: block;
+  font-size: 12px;
+}
+@media (max-width: 520px) {
+  .fh-eye-card {
+    flex-wrap: wrap;
+  }
+  .fh-eye-card-ctl {
+    flex-direction: row;
+    width: 100%;
+  }
+  .fh-eye-card-ctl .fh-pill {
+    flex: 1;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fh-eye.is-blink .open {
+    animation: none;
+  }
+  .fh-eye .iris {
+    transition: none;
+  }
+}
+/* ---------- Hôm nay: "Nghỉ nhanh" — 2 ô một chạm (Bình tĩnh, Nghỉ mắt) ---------- */
+.fh-quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
+.fh-quick-tile {
+  --tone: var(--rest);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    transform 0.2s var(--ease-out);
+}
+.fh-quick-tile.is-eyes {
+  --tone: #0369a1;
+}
+:root[data-theme='dark'] .fh-quick-tile.is-eyes {
+  --tone: #38bdf8;
+}
+.fh-quick-tile:hover {
+  border-color: color-mix(in srgb, var(--tone) 45%, var(--border));
+  transform: translateY(-1px);
+}
+.fh-quick-tile:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+.fh-quick-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 17px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.fh-quick-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.fh-quick-text b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.fh-quick-text span {
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fh-quick-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+}
+.fh-quick-time .anticon {
+  font-size: 10px;
+}
+@media (max-width: 640px) {
+  .fh-quick {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }

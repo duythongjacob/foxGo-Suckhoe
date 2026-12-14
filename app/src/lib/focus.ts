@@ -26,6 +26,8 @@ export interface FocusSettings {
   dailyCap: number
   /** Âm báo khi hết giờ */
   sound: boolean
+  /** Nhắc nghỉ mắt mỗi 20 phút trong pha tập trung ≥ 30 phút (PRD-004, mặc định tắt) — lib/eyes.ts eyeNudge */
+  eyeNudge: boolean
 }
 
 export const DEFAULT_FOCUS: FocusSettings = {
@@ -35,6 +37,7 @@ export const DEFAULT_FOCUS: FocusSettings = {
   rounds: 4,
   dailyCap: 240,
   sound: true,
+  eyeNudge: false,
 }
 
 /**
@@ -209,6 +212,7 @@ export function cleanSettings(v: unknown): FocusSettings {
     rounds: n(o.rounds, DEFAULT_FOCUS.rounds, 2, 8),
     dailyCap: n(o.dailyCap, DEFAULT_FOCUS.dailyCap, 30, 600),
     sound: o.sound !== false,
+    eyeNudge: o.eyeNudge === true,
   }
 }
 

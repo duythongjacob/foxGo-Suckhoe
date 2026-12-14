@@ -14,7 +14,7 @@
 |---|---|---|---|
 | FH-001 | Vận động: thể dục, cơ bụng, giãn cơ (~24 động tác có hình động tự vẽ, 4 buổi có sẵn) — gộp "Giãn cơ văn phòng" — **xong — v0.1.0 (14/12/2026)** | [PRD-001](prd/001-van-dong.md) | 3×3÷2 |
 | FH-002 | Giảm stress: nút "Bình tĩnh" một chạm (thở hộp 2 phút + câu trấn an), thả lỏng cơ tiến dần, quét cơ thể, 5-4-3-2-1, mức căng thẳng trước / sau — gộp FH-007 — **xong — v0.1.0 (14/12/2026)** | [PRD-002](prd/002-giam-stress.md) | 3×3÷2 |
-| FH-003 | Nghỉ mắt 20-20-20, gắn vào pha nghỉ của Tập trung | PRD | 2×3÷1 |
+| FH-003 | Nghỉ mắt 20-20-20, gắn vào pha nghỉ của Tập trung (bài 30 giây / 2 phút, nhắc giữa phiên tùy chọn, đếm số lần) — **anh duyệt 14/12/2026, đã code (chờ nghiệm thu)** | [PRD-004](prd/004-nghi-mat.md) | 2×3÷1 |
 | FH-010 | Check-in cảm xúc: chấm nhanh bất cứ lúc nào (mặt cáo 1–5 + lý do), gợi ý Bình tĩnh khi buồn, đánh giá hôm nay tự điền Nhật ký, trang thống kê theo giờ / thứ / lý do — tách khỏi FH-009 — **anh duyệt 14/12/2026, để sau (chưa code)** | [PRD-003](prd/003-cam-xuc.md) | 3×3÷2 |
 | FH-004 | Nhắc đứng dậy / uống nước (Notification API, giờ yên lặng) | PRD | 3×2÷2 |
 

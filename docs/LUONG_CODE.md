@@ -13,7 +13,11 @@ SettingsProvider (cài đặt + sáng/tối) → ConfigProvider (màu, vi_VN)
 └─ AntApp (message / modal theo theme) → MotionRoot
    └─ UserProvider   đăng nhập + nghe trực tiếp sessions / journal / goals 90 ngày (api.watch*)
       └─ Shell: TopBar · trang theo hash (useRoute, nạp lười) · BottomNav (điện thoại) · SettingsDrawer · FocusTimer
+         · CalmHost / EyesHost — màn phủ Bình tĩnh (calmStore) / Nghỉ mắt (eyesStore, PRD-004)
 ```
+
+Nghỉ mắt: `openEyes()` (thẻ Hôm nay, thẻ pha nghỉ Tập trung, lời nhắc của FocusTimer) → `EyesHost` nạp lười
+`EyeBreakOverlay` → máy nhịp chạy `EYE_QUICK` / `EYE_LONG` → ≥ 15 giây `logEyeBreak()` vào `fh.eyes.log` (chỉ trên máy).
 
 ## Nguồn dữ liệu
 - `src/data/index.ts` chọn `api` theo `VITE_BACKEND`: `firebase` (`.env.firebase.local`, `npm run dev` / build) hoặc

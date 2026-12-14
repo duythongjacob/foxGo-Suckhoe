@@ -1,7 +1,7 @@
 /**
  * Gốc app (khung chép từ FoxGo Muse): SettingsProvider (cài đặt + sáng/tối) → ConfigProvider AntD (phong cách
  * Cognitive Minimalism như FoxGo Mind, tiếng Việt) → MotionRoot → UserProvider (đăng nhập + phiên tập + nhật ký) →
- * thanh trên + trang theo hash (vào trang có hiệu ứng) + thanh dưới (điện thoại) + ngăn Cài đặt + FocusTimer chạy ngầm.
+ * thanh trên + trang theo hash (vào trang có hiệu ứng) + thanh dưới (điện thoại) + ngăn Cài đặt + FocusTimer chạy ngầm + màn Bình tĩnh / Nghỉ mắt.
  * Trang ngoài Hôm nay nạp lười. Luồng: docs/LUONG_CODE.md.
  */
 import {
@@ -28,6 +28,7 @@ import SettingsProvider from './SettingsProvider'
 import { useSettings } from './settingsStore'
 import TopBar from './TopBar'
 import { openCalm, useCalmOpen } from './calmStore'
+import { useEyesOpen } from './eyesStore'
 import UserProvider from './UserProvider'
 
 const KegelPage = lazy(() => import('@/features/kegel/KegelPage'))
@@ -37,6 +38,17 @@ const FocusPage = lazy(() => import('@/features/focus/FocusPage'))
 const JournalPage = lazy(() => import('@/features/journal/JournalPage'))
 const HistoryPage = lazy(() => import('@/features/history/HistoryPage'))
 const CalmOverlay = lazy(() => import('@/features/calm/CalmOverlay'))
+const EyeBreakOverlay = lazy(() => import('@/features/eyes/EyeBreakOverlay'))
+
+/** Màn nghỉ mắt 20-20-20 (PRD-004) — mở bằng app/eyesStore.ts openEyes() */
+function EyesHost() {
+  const kind = useEyesOpen()
+  return kind ? (
+    <Suspense fallback={null}>
+      <EyeBreakOverlay kind={kind} />
+    </Suspense>
+  ) : null
+}
 
 /** Màn Bình tĩnh + phím tắt `B` (PRD-002) — bỏ qua khi đang gõ chữ hoặc giữ phím bổ trợ */
 function CalmHost() {
@@ -46,7 +58,8 @@ function CalmHost() {
       if (e.key !== 'b' && e.key !== 'B') return
       if (e.ctrlKey || e.metaKey || e.altKey) return
       const t = e.target
-      if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
+      if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))
+        return
       openCalm()
     }
     window.addEventListener('keydown', on)
@@ -203,6 +216,7 @@ function Shell() {
       <SettingsDrawer mobile={mobile} />
       <FocusTimer />
       <CalmHost />
+      <EyesHost />
     </div>
   )
 }
