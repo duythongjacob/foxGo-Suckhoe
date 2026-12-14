@@ -1,0 +1,12 @@
+{
+  "name": "Fox.SứcKhỏe",
+  "short_name": "SứcKhỏe",
+  "description": "Tập vài phút mỗi ngày: Kegel, thở & thiền, tập trung, nhạc thư giãn, nhật ký sức khỏe",
+  "start_url": "/#/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e11d48",
+  "lang": "vi",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

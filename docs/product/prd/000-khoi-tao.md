@@ -49,11 +49,12 @@ thách, quét cơ thể, xuất CSV (v0.3); thiền có giọng đọc; Google F
 - Là người theo dõi sức khỏe, tôi muốn ghi giờ ngủ, nước, tâm trạng trong ≤ 30 giây mỗi tối.
 
 ## 5. Yêu cầu chi tiết & thiết kế
-**Khởi tạo code:** chép `../FoxGo_Mind/app` (bỏ `node_modules`, `test-results`, `playwright-report`, `dist`,
-`.env*.local`) → đổi tên gói `foxgo-health`, cổng 5177/5178, tiền tố khóa `fh.*`, màu nhấn `#e11d48`, favicon chấm đỏ;
-**xóa** các tính năng riêng của Mind (problems, decisions, ideas, critical, explore, glossary, goals, grow, habits,
-journal, memory, sketch…) cùng test / e2e của chúng; **giữ** khung (`app/`), đăng nhập, cài đặt, `focus/`, nhạc nền,
+**Khởi tạo code:** dự định chép `../FoxGo_Mind/app`; khi làm (14/12/2026) đổi sang chép khung **FoxGo Muse**
+(`../FoxGo_Muse/app` — Muse vốn là khung Mind đã rút gọn, cùng phong cách) vì Mind 1,7 MB mã nguồn, AppShell gắn chặt
+tính năng riêng; phần **Tập trung**, **nhạc nền**, **âm báo** chép thẳng từ Mind. Bỏ code podcast của Muse; đổi tên gói
+`foxgo-health`, cổng 5177/5178, tiền tố khóa `fh.*`, màu nhấn `#e11d48`, favicon chấm đỏ; giữ đăng nhập, cài đặt,
 `shared/foxgo/`, `motion`, scripts release/deploy. CHANGELOG mới bắt đầu từ 0.1.0.
+Logo chỉ có chấm + "SứcKhỏe" (anh bỏ "Fox." 14/12/2026).
 
 **Máy nhịp dùng chung** (`src/lib/rhythm.ts`, hàm thuần + test): đầu vào danh sách pha `{ nhãn, giây, kiểu }` × số lần
 → trạng thái theo thời gian (pha hiện tại, giây còn lại, lần thứ mấy, % tiến độ). Kegel, bài thở và các bài v0.2 chỉ
@@ -63,10 +64,10 @@ là dữ liệu cấu hình. Đếm theo `performance.now()` (không cộng dồ
 ```
 users/{uid}/sessions/{id}         { kind: 'kegel'|'breath'|'meditate'|'focus', exercise, startedAt, durationSec, reps?, done }
 users/{uid}/journal/{yyyy-mm-dd}  { sleepFrom?, sleepTo?, waterCups?, weightKg?, mood?, note?, updatedAt }
-users/{uid}/settings/main         { goals: { kegelSets, breathMin, meditateMin, focusMin }, sound, vibrate }
+users/{uid}/settings/main         { goals: { kegelSets, calmMin, focusMin }, updatedAt }   // calm = thở + thiền
 ```
 Ghi một lần khi xong / dừng một phiên (phiên < 30 giây không lưu). App đọc phiên 90 ngày gần nhất.
-**Trên máy (localStorage):** `fh.theme`, `fh.ambient`, `fh.pending` (phiên tập khi chưa đăng nhập), `fh.demo` (test).
+**Trên máy (localStorage):** `fh.theme`, `fh.settings` (giao diện + âm báo + rung), `fh.ambient`, `fh.focus.*`, `fh.pending` (phiên tập khi chưa đăng nhập), `fh.demo` (test).
 Thư mục nhạc nhớ trong IndexedDB (chỉ *handle* thư mục, không chép file).
 
 ## 6. Tiêu chí nghiệm thu
@@ -79,7 +80,8 @@ Thư mục nhạc nhớ trong IndexedDB (chỉ *handle* thư mục, không chép
 - [ ] Tập trên điện thoại, mở máy tính cùng tài khoản → số hiệp hôm nay và chuỗi ngày giống nhau.
 - [ ] Chưa đăng nhập: tập được, đăng nhập xong phiên tập được đẩy lên.
 - [ ] Nhật ký: ghi giờ ngủ, nước, tâm trạng → biểu đồ 7 ngày cập nhật.
-- [ ] Mỗi trang bài tập có dòng "không thay thế tư vấn y khoa"; Kegel có mục "Khi nào nên gặp bác sĩ".
+- [ ] Kegel có mục "Khi nào nên gặp bác sĩ"; Thở & Thiền, Nhật ký có dòng lưu ý an toàn riêng (dòng chung
+      "không thay thế tư vấn y khoa" anh bỏ 14/12/2026).
 - [ ] 375px không tràn ngang; sáng/tối đều đọc rõ; tài khoản khác không đọc được dữ liệu (rules).
 - [ ] `npm run check` sạch.
 
@@ -97,11 +99,11 @@ Thư mục nhạc nhớ trong IndexedDB (chỉ *handle* thư mục, không chép
 v0.1.0 trên nhánh `feature/FH-000-khoi-tao` → thử trên môi trường test (5178) rồi bản thật (5177) → gộp `main` → deploy
 lần đầu để anh nghiệm thu trên điện thoại. Hoàn tác: Firebase Hosting Rollback. Sau đó đăng ký vào hệ sinh thái
 (`shared/foxgo-apps/foxApps.ts`, `check:shared`, sync, `apps.ts` của Manager, `MA_APP.md`).
-Trước khi chạy bản thật anh cần: tạo project `foxgo-health`, bật Google trong Authentication, tạo Firestore (vùng
+Trước khi chạy bản thật anh cần: tạo project `foxgo-suckhoe`, bật Google trong Authentication, tạo Firestore (vùng
 `asia-southeast1`), dán config web cho mình.
 
 ## Câu hỏi mở (mặc định nếu anh không đổi)
-1. Firebase project `foxgo-health` — anh tạo và dán config? *(bắt buộc trước khi chạy bản thật; code v0.1 vẫn làm được
+1. Firebase project `foxgo-suckhoe` — anh tạo và dán config? *(bắt buộc trước khi chạy bản thật; code v0.1 vẫn làm được
    trên môi trường test)*
 2. Tên hiển thị — *mặc định "Fox.SứcKhỏe"*; hay "FoxGo Health" / "Fox. Health" như Muse?
 3. Linh vật — *mặc định chấm màu đỏ như Mind/Muse* (phong cách Mind); hay cáo bác sĩ `fox-suckhoe.svg`?

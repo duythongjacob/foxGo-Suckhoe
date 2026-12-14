@@ -1,7 +1,7 @@
 # Fox.SứcKhỏe — huấn luyện viên đồng hành (mã FH)
 
-> Thư mục / repo / Firebase dùng tên **FoxGo Health** (`FoxGo_Health/`, project `foxgo-health`). Tên hiển thị tạm
-> "Fox.SứcKhỏe" — chờ anh chốt (xem PRD-000 mục Câu hỏi mở).
+> Thư mục `FoxGo_Health/`; Firebase project `foxgo-suckhoe` (anh tạo 14/12/2026); GitHub
+> https://github.com/duythongjacob/foxGo-Suckhoe (anh duyệt 14/12/2026). Tên hiển thị "Fox.SứcKhỏe", logo chỉ "SứcKhỏe".
 
 Quy tắc chung (quy trình, DoD, design system, quy ước code): `../CLAUDE.md` và `../docs/`. File này chỉ nói về app này.
 Phác thảo: `../docs/apps/fox-suckhoe.md`.
@@ -25,7 +25,7 @@ Bạn là **kỹ sư kiêm huấn luyện viên đồng hành** của chủ dự
 ```
 FoxGo_Health/
   CLAUDE.md, README.md        file này + giới thiệu, cách chạy
-  start_app.bat               bản thật trên máy (Firebase foxgo-health) — http://localhost:5177   (tạo cùng code v0.1)
+  start_app.bat               bản thật trên máy (Firebase foxgo-suckhoe) — http://localhost:5177   (tạo cùng code v0.1)
   start_test.bat              môi trường test (người dùng giả, localStorage) — http://localhost:5178
   docs/                       features/, product/ (ROADMAP, prd/); LUONG_CODE, CAU_TRUC_THU_MUC, BAO_TRI tạo cùng code
   app/                        Vite + React + AntD + Firebase — chép khung từ ../FoxGo_Mind/app (PRD-000 mục 5)
@@ -38,7 +38,7 @@ npm run dev:test     # http://localhost:5178 — người dùng giả
 npm run check        # tsc + eslint + vitest + check:tree + check:shared — phải sạch
 npm run build
 npm run release -- <patch|minor|major>   # trên main, cây sạch → version, CHANGELOG, tag vX.Y.Z
-npm run deploy       # chốt chặn (main + tag) → build → Hosting + Firestore rules (project foxgo-health)
+npm run deploy       # chốt chặn (main + tag) → build → Hosting + Firestore rules (project foxgo-suckhoe)
 ```
 
 ## Quy trình
@@ -58,9 +58,10 @@ npm run deploy       # chốt chặn (main + tag) → build → Hosting + Firest
 - **Dữ liệu sức khỏe là nhạy cảm nhất hệ sinh thái**: chỉ chủ tài khoản đọc/ghi (`app/firestore.rules`), không
   analytics, không log nội dung, không đưa vào bundle, không commit `.env*.local` hay dữ liệu thật.
 - **Nhạc từ máy**: file chỉ đọc trong trình duyệt — không tải lên Firebase, không lưu tên bài lên Firestore.
-- **Dịch vụ ngoài:** Firebase project **`foxgo-health`** — Auth (Google), Firestore, Hosting — *chờ anh tạo project và
-  duyệt trong PRD-000*. Không `getAnalytics`. Không CDN font/âm thanh (âm tự tạo bằng Web Audio).
-- Không remote GitHub cho tới khi anh duyệt. Thêm dịch vụ khác → hỏi anh trước, ghi ngày duyệt ở đây.
+- **Dịch vụ ngoài:** Firebase project **`foxgo-suckhoe`** — Auth (Google), Firestore, Hosting — anh tạo và gửi config
+  14/12/2026 (config ở `app/.env.firebase.local`, không commit). Không `getAnalytics`. Không CDN font/âm thanh (âm tự tạo bằng Web Audio).
+- GitHub `origin` = https://github.com/duythongjacob/foxGo-Suckhoe (anh duyệt 14/12/2026) — không đẩy `.env*.local`,
+  dữ liệu thật. Thêm dịch vụ khác → hỏi anh trước, ghi ngày duyệt ở đây.
 
 ## Giao diện
 Phong cách FoxGo Mind ("Cognitive Minimalism": nền trắng + giấy chấm, thẻ phẳng viền mảnh) + thư viện `motion`; màu

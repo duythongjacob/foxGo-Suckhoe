@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Xem thử hình động — PRD-001 Vận động</title>
+<!--
+  Bản xem thử kiểu hình cho PRD-001 (chưa phải code app). Mỗi động tác = 2 tư thế (tọa độ khớp, cùng độ dài xương:
+  thân 30, đùi 22, cẳng chân 20, cánh tay 16 + 14) → SVG nội tuyến, chuyển qua lại bằng SMIL <animate>. Màu đọc biến
+  CSS như app (--ink, --muted, --accent) nên tự theo sáng / tối. Khi code thật: dữ liệu tư thế chuyển sang
+  src/lib/moves.ts, component MoveFigure vẽ y như hàm draw() dưới đây. Không dùng ảnh ngoài.
+-->
+<style>
+  :root {
+    --bg: #ffffff; --surface: #ffffff; --surface-2: #f5f7fa; --border: #e8ecf2; --ink: #172033; --muted: #667085;
+    --accent: #e11d48; --accent-soft: color-mix(in srgb, #e11d48 12%, transparent);
+    color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    --bg: #0d111a; --surface: #131926; --surface-2: #182032; --border: #232c3d; --ink: #e6eaf2; --muted: #98a2b3;
+    --accent: #fb7185; --accent-soft: rgba(251, 113, 133, 0.12);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 'Inter', 'Be Vietnam Pro', system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: -0.02em; }
+  .lead { color: var(--muted); margin: 4px 0 20px; max-width: 640px; }
+  button.theme { border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
+  .stage { background: var(--surface-2); aspect-ratio: 3 / 2; display: grid; place-items: center; }
+  .stage svg { width: 100%; height: 100%; }
+  .body { padding: 14px 16px 16px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  h2 { font-size: 16px; margin: 0; }
+  .tag { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  .dose { color: var(--muted); font-size: 12.5px; margin: 2px 0 8px; }
+  h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 10px 0 4px; }
+  ol, ul { margin: 0; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .note { margin-top: 24px; color: var(--muted); font-size: 12.5px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+  .legend i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Xem thử hình động — Vận động</h1>
+      <p class="lead">3 động tác mẫu cho PRD-001. Hình người nét mảnh, chuyển chậm giữa 2 tư thế, nhóm cơ đang làm việc tô màu
+        nhấn. Tự vẽ (không ảnh ngoài), nhẹ, chạy khi mất mạng, tự đổi màu sáng / tối.</p>
+    </div>
+    <button class="theme" type="button" onclick="toggleTheme()">Đổi sáng / tối</button>
+  </header>
+  <div class="legend">
+    <span><i style="background:var(--ink)"></i>tay / chân phía gần</span>
+    <span><i style="background:var(--muted);opacity:.45"></i>tay / chân phía xa</span>
+    <span><i style="background:var(--accent)"></i>nhóm cơ đang làm việc</span>
+    <span><i style="background:var(--muted);opacity:.6;height:2px"></i>đường gióng (giữ thẳng)</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Hình minh họa kiểu biểu tượng, không thay cho hướng dẫn của huấn luyện viên. Đau lưng, đau ngực,
+    chóng mặt → dừng lại.</p>
+</main>
+<script>
+  /**
+   * Một động tác: 2 tư thế A ↔ B. Mỗi "nét" = danh sách điểm cho A và B (cùng số điểm).
+   * layer: near (mực) · far (xám nhạt, lệch 4px như tay / chân bên kia) · accent (cơ đang làm việc) · guide (nét đứt).
+   */
+  const MOVES = [
+    {
+      id: 'plank', name: 'Plank cẳng tay', tag: 'Bụng', dose: 'Giữ 20–40 giây × 3 hiệp, nghỉ 20 giây',
+      dur: 4, // giữ yên — chỉ "thở" nhẹ: hông nhích 2px
+      head: { a: [48, 76], b: [48, 76], r: 7 },
+      lines: [
+        { layer: 'guide', a: [[60, 82], [134, 92]], b: [[60, 82], [134, 92]] },
+        { layer: 'far', a: [[60, 82], [64, 104], [48, 104]], b: [[60, 82], [64, 104], [48, 104]] },
+        { layer: 'far', a: [[90, 86], [112, 89], [132, 92], [136, 104]], b: [[90, 84], [112, 88], [132, 92], [136, 104]] },
+        { layer: 'accent', a: [[60, 82], [90, 86]], b: [[60, 82], [90, 84]] },
+        { layer: 'near', a: [[90, 86], [112, 89], [132, 92], [134, 104]], b: [[90, 84], [112, 88], [132, 92], [134, 104]] },
+        { layer: 'near', a: [[60, 82], [60, 104], [44, 104]], b: [[60, 82], [60, 104], [44, 104]] },
+      ],
+      how: ['Khuỷu tay ngay dưới vai, cẳng tay đặt sàn.', 'Siết bụng, mông — đầu, lưng, gót một đường thẳng.', 'Thở đều, không nín thở.'],
+      wrong: ['Võng lưng, hông chùng xuống.', 'Đẩy mông quá cao.'],
+    },
+    {
+      id: 'crunch', name: 'Gập bụng', tag: 'Bụng', dose: '10–15 lần × 3 hiệp, nghỉ 30 giây',
+      dur: 2.4,
+      head: { a: [48, 97], b: [52, 84], r: 7 },
+      lines: [
+        { layer: 'far', a: [[90, 99], [108, 84], [122, 99], [132, 104]], b: [[90, 99], [108, 84], [122, 99], [132, 104]] },
+        { layer: 'far', a: [[60, 99], [74, 101], [88, 101]], b: [[62, 90], [76, 89], [92, 87]] },
+        { layer: 'near', a: [[78, 99], [90, 99]], b: [[78, 99], [90, 99]] },
+        { layer: 'accent', a: [[60, 99], [78, 99]], b: [[62, 90], [78, 99]] },
+        { layer: 'near', a: [[90, 99], [106, 84], [120, 99], [130, 104]], b: [[90, 99], [106, 84], [120, 99], [130, 104]] },
+        { layer: 'near', a: [[60, 99], [74, 100], [88, 100]], b: [[62, 90], [76, 88], [90, 86]] },
+      ],
+      how: ['Nằm ngửa, gối co, bàn chân đặt sàn.', 'Thở ra, cuộn vai khỏi sàn bằng cơ bụng — lưng dưới vẫn chạm sàn.', 'Hít vào, hạ chậm về.'],
+      wrong: ['Kéo cổ bằng tay.', 'Bật người lên bằng đà.'],
+    },
+    {
+      id: 'squat', name: 'Squat', tag: 'Chân · mông', dose: '10–15 lần × 3 hiệp, nghỉ 30 giây',
+      dur: 3,
+      head: { a: [101, 26], b: [90, 55], r: 8 },
+      lines: [
+        { layer: 'far', a: [[102, 62], [105, 84], [106, 104], [92, 104]], b: [[112, 86], [94, 88], [106, 104], [92, 104]] },
+        { layer: 'far', a: [[101, 36], [85, 37], [71, 38]], b: [[97, 65], [81, 64], [67, 63]] },
+        { layer: 'near', a: [[101, 36], [102, 62]], b: [[97, 65], [112, 86]] },
+        { layer: 'accent', a: [[102, 62], [101, 84]], b: [[112, 86], [90, 88]] },
+        { layer: 'near', a: [[101, 84], [102, 104], [88, 104]], b: [[90, 88], [102, 104], [88, 104]] },
+        { layer: 'near', a: [[101, 36], [85, 38], [70, 40]], b: [[97, 65], [81, 66], [66, 66]] },
+      ],
+      how: ['Đứng rộng bằng vai, mũi chân hơi mở.', 'Đẩy hông ra sau như ngồi ghế, gối theo hướng mũi chân.', 'Đạp gót đứng lên, siết mông.'],
+      wrong: ['Gối chụm vào trong.', 'Nhấc gót, dồn lên mũi chân.'],
+    },
+  ]
+
+  const STROKE = { near: 'var(--ink)', far: 'var(--muted)', accent: 'var(--accent)', guide: 'var(--muted)' }
+  const pts = (p) => p.map(([x, y]) => `${x},${y}`).join(' ')
+
+  /** Vẽ một động tác thành SVG. Đường cong thời gian: dừng ở mỗi tư thế 20% rồi chuyển êm (keySplines ease-in-out). */
+  function draw(m) {
+    const t = `dur="${m.dur}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2;0.5;0.7;1" keySplines="0 0 1 1;.45 0 .55 1;0 0 1 1;.45 0 .55 1"`
+    const anim = (attr, a, b) => (a === b ? '' : `<animate attributeName="${attr}" values="${a};${a};${b};${b};${a}" ${t}/>`)
+    const lines = m.lines
+      .map((l) => {
+        const a = pts(l.a), b = pts(l.b)
+        const dash = l.layer === 'guide' ? ' stroke-dasharray="3 4" stroke-width="1.5" opacity=".6"' : ` stroke-width="${l.layer === 'far' ? 4 : 4.5}"`
+        const op = l.layer === 'far' ? ' opacity=".45"' : ''
+        return `<polyline points="${a}" fill="none" stroke="${STROKE[l.layer]}" stroke-linecap="round" stroke-linejoin="round"${dash}${op}>${anim('points', a, b)}</polyline>`
+      })
+      .join('')
+    const h = m.head
+    const head = `<circle cx="${h.a[0]}" cy="${h.a[1]}" r="${h.r}" fill="var(--ink)">${anim('cx', h.a[0], h.b[0])}${anim('cy', h.a[1], h.b[1])}</circle>`
+    return `<svg viewBox="20 10 140 100" role="img" aria-label="Hình động ${m.name}">
+      <line x1="24" y1="105" x2="156" y2="105" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/>
+      ${lines}${head}</svg>`
+  }
+
+  document.getElementById('grid').innerHTML = MOVES.map(
+    (m) => `<article class="card">
+      <div class="stage">${draw(m)}</div>
+      <div class="body">
+        <div class="top"><h2>${m.name}</h2><span class="tag">${m.tag}</span></div>
+        <div class="dose">${m.dose}</div>
+        <h3>Làm đúng</h3><ol>${m.how.map((s) => `<li>${s}</li>`).join('')}</ol>
+        <h3>Lỗi hay gặp</h3><ul>${m.wrong.map((s) => `<li>${s}</li>`).join('')}</ul>
+      </div></article>`,
+  ).join('')
+
+  function toggleTheme() {
+    const r = document.documentElement
+    r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+/* ===== Token Fox.SứcKhỏe — chép FoxGo Muse (phong cách "Cognitive Minimalism" của FoxGo Mind, nguồn
+   FoxGo_Mind/app/src/styles/space.css). Chữ là trung tâm: nền trắng phẳng + giấy chấm mờ, chữ mực.
+   Thẻ phẳng viền mảnh, không bóng. Màu nhấn đỏ hồng CHỈ dùng cho linh vật chấm, vòng tiến độ, quả cầu nhịp
+   (--app-accent) — link, nút chính, mục đang chọn dùng màu mực (--primary).
+   Component dùng biến, không mã màu cứng. Bộ quy tắc đầy đủ: docs/PHONG_CACH.md. ===== */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f5f7fa;
+  --border: #e8ecf2;
+  /* viền khi rê chuột / nhấn mạnh — phong cách A không dùng bóng, chỉ đậm viền */
+  --border-strong: #cfd6e2;
+  --text: #172033;
+  --muted: #667085;
+  /* "chủ đạo" = mực: link, nút chính, focus */
+  --primary: #172033;
+  --primary-soft: #eef1f6;
+  /* màu nhấn của app: chấm, vòng tiến độ, quả cầu (#e11d48 — docs/MA_APP.md) */
+  --app-accent: #e11d48;
+  --app-accent-soft: color-mix(in srgb, #e11d48 12%, transparent);
+  --pos: #15803d;
+  --neg: #b91c1c;
+  --warn: #b45309;
+  --shadow: 0 1px 2px rgba(23, 32, 51, 0.04);
+  /* giấy chấm: thưa 28px, mực nhạt — chỉ gợi cảm giác bàn phác thảo, không tranh chỗ với chữ (bài học Mind 18/11) */
+  --paper-ink: rgba(23, 32, 51, 0.1);
+  --radius: 14px;
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --heading-font: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
+  --body-font: 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0d111a;
+  --surface: #131926;
+  --surface-2: #182032;
+  --border: #232c3d;
+  --border-strong: #36425a;
+  --text: #e6eaf2;
+  --muted: #98a2b3;
+  --primary: #e6eaf2;
+  --primary-soft: rgba(230, 234, 242, 0.08);
+  --app-accent: #fb7185;
+  --app-accent-soft: rgba(251, 113, 133, 0.12);
+  --pos: #4ade80;
+  --neg: #f87171;
+  --warn: #fbbf24;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --paper-ink: rgba(230, 234, 242, 0.08);
+  --glass-bg: rgba(13, 17, 26, 0.88);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  font-family: var(--body-font);
+  font-size: 14px;
+  line-height: 1.6;
+  font-feature-settings: 'cv11', 'ss01';
+  overflow-x: hidden;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
+}
+/* không gạch chân link, kể cả khi rê / nhấn (anh góp ý 23/11/2026); điện thoại bỏ ô sáng khi chạm */
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+a:hover,
+a:active {
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

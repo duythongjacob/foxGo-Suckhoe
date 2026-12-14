@@ -1,0 +1,66 @@
+rules_version = '2';
+// Fox.SứcKhỏe (PRD-000 mục 5): mỗi người chỉ đọc/ghi nhánh users/{uid} của chính mình. Dữ liệu sức khỏe nhạy cảm →
+// kiểm kiểu + giới hạn giá trị để lỗi code không ghi rác, chặn mọi đường dẫn khác. Deploy: npm run deploy:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function optNum(d, k, lo, hi) {
+      return !(k in d) || (d[k] is number && d[k] >= lo && d[k] <= hi);
+    }
+    // số nguyên trong khoảng (mức căng thẳng 1–5, PRD-002)
+    function optInt(d, k, lo, hi) {
+      return !(k in d) || (d[k] is int && d[k] >= lo && d[k] <= hi);
+    }
+    function optStr(d, k, max) {
+      return !(k in d) || (d[k] is string && d[k].size() <= max);
+    }
+
+    // Phiên tập: Kegel / thở / thiền / tập trung / vận động (PRD-001). Chỉ thêm hoặc xóa — không sửa (phiên đã xong là sự thật).
+    match /users/{uid}/sessions/{id} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.kind in ['kegel', 'breath', 'meditate', 'focus', 'move']
+        && request.resource.data.exercise is string
+        && request.resource.data.exercise.size() <= 40
+        && request.resource.data.date is string
+        && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.startedAt is number
+        && request.resource.data.durationSec is number
+        && request.resource.data.durationSec >= 0
+        && request.resource.data.durationSec <= 14400
+        && request.resource.data.done is bool
+        && optNum(request.resource.data, 'reps', 0, 1000)
+        && optInt(request.resource.data, 'stressBefore', 1, 5)
+        && optInt(request.resource.data, 'stressAfter', 1, 5);
+    }
+
+    // Nhật ký sức khỏe: một tài liệu mỗi ngày (tên = YYYY-MM-DD).
+    match /users/{uid}/journal/{date} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.date == date
+        && request.resource.data.updatedAt is number
+        && optStr(request.resource.data, 'sleepFrom', 5)
+        && optStr(request.resource.data, 'sleepTo', 5)
+        && optNum(request.resource.data, 'waterCups', 0, 30)
+        && optNum(request.resource.data, 'weightKg', 20, 300)
+        && optNum(request.resource.data, 'mood', 1, 5)
+        && optStr(request.resource.data, 'note', 1000);
+    }
+
+    // Mục tiêu mỗi ngày (một tài liệu).
+    match /users/{uid}/settings/main {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.goals is map
+        && request.resource.data.updatedAt is number;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
