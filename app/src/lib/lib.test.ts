@@ -121,8 +121,8 @@ describe('sessions', () => {
       s('2026-12-14', 'meditate', false, 300),
       s('2026-12-14', 'focus', true, 1500),
     ]).get('2026-12-14')!
-    expect(t).toEqual({ kegelSets: 1, calmSec: 420, focusSec: 1500, sessions: 5, active: true })
-    expect(goalProgress(t, DEFAULT_GOALS)).toEqual({ kegelSets: 1 / 3, calmMin: 0.7, focusMin: 0.5 })
+    expect(t).toEqual({ kegelSets: 1, calmSec: 420, focusSec: 1500, moveSec: 0, sessions: 5, active: true })
+    expect(goalProgress(t, DEFAULT_GOALS)).toEqual({ kegelSets: 1 / 3, calmMin: 0.7, focusMin: 0.5, moveMin: 0 })
   })
 
   it('chuỗi ngày: cần ≥ 1 bài hoàn thành; hôm nay chưa tập chưa đứt chuỗi', () => {
@@ -147,6 +147,7 @@ describe('sessions', () => {
       kegelSets: 10,
       calmMin: 10,
       focusMin: 30,
+      moveMin: 10,
     })
     expect(normalizeGoals(null)).toEqual(DEFAULT_GOALS)
     expect(minutesText(0)).toBe('0 phút')

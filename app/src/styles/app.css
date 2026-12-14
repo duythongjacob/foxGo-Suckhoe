@@ -585,6 +585,10 @@ kbd {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 14px;
 }
+.fh-nums-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 14px;
+}
 .fh-nums > div {
   display: flex;
   flex-direction: column;
@@ -626,6 +630,18 @@ kbd {
   justify-content: center;
   gap: 2px;
   min-width: 0;
+  /* dự phòng: thiếu chỗ thì cuộn ngang, không đè lên logo / nút */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fh-nav::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 1080px) {
+  .fh-nav a {
+    padding: 6px 8px;
+    font-size: 13.5px;
+  }
 }
 .fh-nav a {
   padding: 6px 12px;
@@ -711,7 +727,7 @@ kbd {
 }
 .fh-goals {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 .fh-goal-card {
@@ -812,6 +828,9 @@ kbd {
 .fh-kind.is-breath,
 .fh-kind.is-meditate {
   background: var(--rest);
+}
+.fh-kind.is-move {
+  background: #7c3aed;
 }
 .fh-kind.is-focus {
   background: var(--warn);
@@ -1663,12 +1682,286 @@ kbd {
 }
 
 /* ---------- máy tính bảng / điện thoại ---------- */
+/* ---------- Vận động (PRD-001): hình động, buổi tập, thư viện, màn tập ---------- */
+.fh-fig {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+}
+.fh-fig polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fh-fig .far {
+  stroke-width: 4;
+  opacity: 0.38;
+}
+.fh-fig .acc {
+  stroke: var(--app-accent);
+}
+.fh-fig .far-acc {
+  opacity: 0.55;
+}
+.fh-fig .head {
+  fill: currentColor;
+}
+.fh-fig .floor {
+  stroke: var(--border-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.fh-fig .guide {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  opacity: 0.6;
+}
+.fh-routines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fh-routines .fh-card-head {
+  margin: 0;
+}
+.fh-routine {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px 10px 10px;
+}
+.fh-routine-fig {
+  width: 84px;
+  aspect-ratio: 3 / 2;
+  flex: none;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.fh-routine-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fh-routine-go,
+.fh-move-try {
+  border: 0;
+  cursor: pointer;
+  font: 600 14px var(--body-font);
+}
+.fh-routine-go {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--app-accent);
+  color: #fff;
+  font-size: 18px;
+}
+.fh-routine-go:hover,
+.fh-move-try:hover {
+  filter: brightness(1.08);
+}
+.fh-moves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.fh-move {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.fh-move-stage {
+  aspect-ratio: 3 / 2;
+  background: var(--surface-2);
+}
+.fh-move-body {
+  padding: 12px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.fh-move-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.fh-move-top .fh-h3 {
+  margin: 0;
+}
+.fh-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-accent);
+  background: color-mix(in srgb, var(--app-accent) 12%, transparent);
+  border-radius: 999px;
+  padding: 1px 10px;
+  white-space: nowrap;
+}
+.fh-move-h {
+  margin: 10px 0 2px;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.fh-move ol,
+.fh-move ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+.fh-move-easy {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.fh-move-try {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  margin-block-start: 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--app-accent) 14%, transparent);
+  color: var(--app-accent);
+}
+/* màn tập: thẻ tối như Kegel, hình trên nền tối → nét màu sáng */
+.fh-player {
+  align-items: stretch;
+}
+.fh-player .fh-fig {
+  color: #e6eaf2;
+}
+.fh-player .fh-fig .floor {
+  stroke: #3b4762;
+}
+.fh-player-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.fh-player-bar {
+  margin: -8px 0 0;
+}
+.fh-player-bar .ant-progress-inner {
+  background: rgba(255, 255, 255, 0.1);
+}
+.fh-player-bar .ant-progress-bg {
+  background: #fb7185;
+}
+.fh-player-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.fh-player-fig {
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.fh-player.is-rest .fh-player-fig,
+.fh-player.is-ready .fh-player-fig {
+  opacity: 0.7;
+}
+.fh-player-read {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.fh-player-kind {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fda4af;
+}
+.fh-player-kind.is-rest,
+.fh-player-kind.is-ready {
+  color: #5eead4;
+}
+.fh-player-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 22px;
+  line-height: 1.25;
+}
+.fh-player-time {
+  font-family: var(--heading-font);
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.fh-player-time.is-reps {
+  font-size: 30px;
+}
+.fh-player-tips {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.fh-player .fh-trainer-ctl {
+  justify-content: center;
+}
+.fh-player .fh-go {
+  white-space: nowrap;
+}
+.fh-player .fh-round:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.fh-player.is-done {
+  align-items: center;
+  text-align: center;
+  padding: 36px 16px;
+}
+.fh-player-ok {
+  font-size: 40px;
+  color: #5eead4;
+}
+@media (max-width: 640px) {
+  .fh-player-body {
+    grid-template-columns: 1fr;
+  }
+  .fh-player-time {
+    font-size: 44px;
+  }
+  .fh-player .fh-trainer-ctl {
+    gap: 10px;
+  }
+  .fh-player .fh-go {
+    padding: 0 20px;
+  }
+  .fh-player-keys {
+    display: none;
+  }
+  .fh-player-fig {
+    aspect-ratio: 2 / 1;
+  }
+}
+
 @media (max-width: 860px) {
   .fh-train-grid,
   .fh-home-cols {
     grid-template-columns: 1fr;
   }
-  .fh-path {
+  .fh-path,
+  .fh-goals {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1696,8 +1989,12 @@ kbd {
   .fh-tips {
     grid-template-columns: 1fr;
   }
-  .fh-nums-4 {
+  .fh-nums-4,
+  .fh-nums-5 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fh-nums-5 > div:first-child {
+    grid-column: span 2;
   }
   .fh-hero {
     gap: 12px;
@@ -1712,6 +2009,13 @@ kbd {
 @media (max-width: 400px) {
   .fh-brand-name {
     display: none;
+  }
+  /* màn hẹp nhất: thanh dưới chỉ icon (anh yêu cầu 14/12/2026) */
+  .fh-bottom a span:not(.anticon) {
+    display: none;
+  }
+  .fh-bottom a .anticon {
+    font-size: 22px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

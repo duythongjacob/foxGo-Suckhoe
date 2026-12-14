@@ -3,7 +3,7 @@
  * Thở & Thiền và Lịch sử. Tài liệu: docs/features/hom-nay.md.
  *
  * Chuỗi ngày (PRD-000 câu hỏi 4, mặc định anh duyệt 14/12/2026): ngày có ≥ 1 bài HOÀN THÀNH bất kỳ (Kegel đủ hiệp,
- * bài thở đủ vòng, thiền hết giờ, phiên tập trung đủ giờ). Hôm nay chưa tập thì chuỗi vẫn tính tới hôm qua — chưa đứt.
+ * bài thở đủ vòng, thiền hết giờ, phiên tập trung đủ giờ, buổi vận động chạy hết). Hôm nay chưa tập thì chuỗi vẫn tính tới hôm qua — chưa đứt.
  */
 import { addDays } from './dates'
 import type { Goals, IsoDate, Session, SessionKind } from './types'
@@ -13,13 +13,14 @@ export const MIN_SESSION_SEC = 30
 
 export const shouldSave = (durationSec: number, done: boolean) => done || durationSec >= MIN_SESSION_SEC
 
-export const DEFAULT_GOALS: Goals = { kegelSets: 3, calmMin: 10, focusMin: 50 }
+export const DEFAULT_GOALS: Goals = { kegelSets: 3, calmMin: 10, focusMin: 50, moveMin: 10 }
 
 /** Giới hạn mục tiêu (ô nhập + đọc dữ liệu cũ) */
 export const GOAL_LIMITS: Record<keyof Goals, { min: number; max: number; step: number }> = {
   kegelSets: { min: 1, max: 10, step: 1 },
   calmMin: { min: 2, max: 120, step: 1 },
   focusMin: { min: 10, max: 480, step: 5 },
+  moveMin: { min: 2, max: 120, step: 1 },
 }
 
 /** Mục tiêu đọc từ nơi lưu (thiếu / hỏng → mặc định từng mục, kẹp trong giới hạn). */
@@ -30,7 +31,7 @@ export function normalizeGoals(raw: unknown): Goals {
     const { min, max } = GOAL_LIMITS[k]
     return typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : DEFAULT_GOALS[k]
   }
-  return { kegelSets: pick('kegelSets'), calmMin: pick('calmMin'), focusMin: pick('focusMin') }
+  return { kegelSets: pick('kegelSets'), calmMin: pick('calmMin'), focusMin: pick('focusMin'), moveMin: pick('moveMin') }
 }
 
 /** Tổng của một ngày */
@@ -41,6 +42,8 @@ export interface DayTotals {
   calmSec: number
   /** Giây tập trung */
   focusSec: number
+  /** Giây vận động */
+  moveSec: number
   /** Số phiên (mọi loại) */
   sessions: number
   /** Có ≥ 1 bài hoàn thành → tính vào chuỗi ngày */
@@ -51,6 +54,7 @@ export const emptyTotals = (): DayTotals => ({
   kegelSets: 0,
   calmSec: 0,
   focusSec: 0,
+  moveSec: 0,
   sessions: 0,
   active: false,
 })
@@ -65,6 +69,7 @@ export function totalsByDay(sessions: readonly Session[]): Map<IsoDate, DayTotal
     if (s.kind === 'kegel') {
       if (s.done) t.kegelSets++
     } else if (s.kind === 'focus') t.focusSec += s.durationSec
+    else if (s.kind === 'move') t.moveSec += s.durationSec
     else t.calmSec += s.durationSec
     out.set(s.date, t)
   }
@@ -89,6 +94,7 @@ export function goalProgress(t: DayTotals, g: Goals): Record<keyof Goals, number
     kegelSets: f(t.kegelSets, g.kegelSets),
     calmMin: f(t.calmSec / 60, g.calmMin),
     focusMin: f(t.focusSec / 60, g.focusMin),
+    moveMin: f(t.moveSec / 60, g.moveMin),
   }
 }
 
@@ -100,6 +106,11 @@ export function kegelSeries(byDay: Map<IsoDate, DayTotals>, days: IsoDate[]): nu
 /** Phút thở + thiền theo ngày */
 export function calmSeries(byDay: Map<IsoDate, DayTotals>, days: IsoDate[]): number[] {
   return days.map((d) => Math.round((byDay.get(d)?.calmSec ?? 0) / 60))
+}
+
+/** Phút vận động theo ngày */
+export function moveSeries(byDay: Map<IsoDate, DayTotals>, days: IsoDate[]): number[] {
+  return days.map((d) => Math.round((byDay.get(d)?.moveSec ?? 0) / 60))
 }
 
 /** Tổng số phiên đủ bài của một loại */

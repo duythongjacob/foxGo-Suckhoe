@@ -1,6 +1,6 @@
 /**
- * Hôm nay `#/` (PRD-000 mục 3.1): lời chào + chuỗi ngày, 3 vòng mục tiêu (Kegel hiệp, thở & thiền phút, tập trung
- * phút) bấm vào là tới bài, nhắc ghi nhật ký, danh sách phiên hôm nay, sửa mục tiêu. Từ trang chủ bắt đầu một bài
+ * Hôm nay `#/` (PRD-000 mục 3.1): lời chào + chuỗi ngày, 4 vòng mục tiêu (Kegel hiệp, thở & thiền phút, vận động
+ * phút — PRD-001, tập trung phút) bấm vào là tới bài, nhắc ghi nhật ký, danh sách phiên hôm nay, sửa mục tiêu. Từ trang chủ bắt đầu một bài
  * trong ≤ 2 chạm (chỉ số thành công PRD-000 mục 2). Tài liệu: docs/features/hom-nay.md.
  */
 import { EditOutlined, FireOutlined, RightOutlined } from '@ant-design/icons'
@@ -97,7 +97,8 @@ function GoalEditor({ open, onClose }: { open: boolean; onClose: () => void }) {
     >
       <div className="fh-fc-sets">
         {row('kegelSets', 'Kegel', 'hiệp')}
-        {row('calmMin', 'Thở & thiền', 'phút')}
+        {row('calmMin', 'Meditation', 'phút')}
+        {row('moveMin', 'Vận động', 'phút')}
         {row('focusMin', 'Tập trung', 'phút')}
       </div>
       <p className="fh-muted fh-small">Đều đặn mỗi ngày quan trọng hơn tập thật nặng — đặt vừa sức.</p>
@@ -110,20 +111,21 @@ export default function HomePage() {
   const [editing, setEditing] = useState(false)
   const t = byDay.get(today) ?? emptyTotals()
   const p = goalProgress(t, goals)
+  const all = Object.keys(p).length
   const met = Object.values(p).filter((v) => v >= 1).length
   const todaySessions = sessions.filter((s) => s.date === today).sort((a, b) => b.startedAt - a.startedAt)
   const name = user?.name.split(' ').slice(-1)[0]
   const lead =
-    met === 3
-      ? 'Đủ cả 3 mục tiêu hôm nay. Tuyệt vời!'
+    met === all
+      ? `Đủ cả ${all} mục tiêu hôm nay. Tuyệt vời!`
       : t.sessions
-        ? `Đã xong ${met}/3 mục tiêu — làm thêm vài phút nữa nhé.`
+        ? `Đã xong ${met}/${all} mục tiêu — làm thêm vài phút nữa nhé.`
         : 'Vài phút mỗi ngày là đủ. Bắt đầu với một bài nhé?'
 
   return (
     <div className="fh-page">
       <section className="fh-hero">
-        <HealthDot size={72} breathe mood={met === 3 ? 'happy' : 'calm'} />
+        <HealthDot size={72} breathe mood={met === all ? 'happy' : 'calm'} />
         <div>
           <h1 className="fh-h1">
             {greeting(new Date().getHours())}
@@ -152,10 +154,17 @@ export default function HomePage() {
         />
         <GoalCard
           to="breath"
-          title="Thở & Thiền"
+          title="Meditation"
           value={p.calmMin}
           text={`${minutesText(t.calmSec)} / ${goals.calmMin} phút`}
           sub="Thở 4-7-8, thở hộp, thiền hẹn giờ"
+        />
+        <GoalCard
+          to="move"
+          title="Vận động"
+          value={p.moveMin}
+          text={`${minutesText(t.moveSec)} / ${goals.moveMin} phút`}
+          sub="Cơ bụng, toàn thân, giãn cơ"
         />
         <GoalCard
           to="focus"

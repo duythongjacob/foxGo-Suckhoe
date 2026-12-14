@@ -24,6 +24,7 @@ export default function HistoryPage() {
       kegel: s.filter((x) => x.kind === 'kegel' && x.done).length,
       calm: s.filter((x) => x.kind === 'breath' || x.kind === 'meditate').reduce((a, x) => a + x.durationSec, 0),
       focus: s.filter((x) => x.kind === 'focus').reduce((a, x) => a + x.durationSec, 0),
+      move: s.filter((x) => x.kind === 'move').reduce((a, x) => a + x.durationSec, 0),
     }
   }, [days, sessions, byDay])
   const grouped = useMemo(() => {
@@ -56,7 +57,7 @@ export default function HistoryPage() {
             )
           })}
         </div>
-        <div className="fh-nums fh-nums-4">
+        <div className="fh-nums fh-nums-5">
           <div>
             <b>{month.active}/30</b>
             <span>ngày có tập</span>
@@ -68,6 +69,10 @@ export default function HistoryPage() {
           <div>
             <b>{minutesText(month.calm)}</b>
             <span>thở & thiền</span>
+          </div>
+          <div>
+            <b>{minutesText(month.move)}</b>
+            <span>vận động</span>
           </div>
           <div>
             <b>{minutesText(month.focus)}</b>

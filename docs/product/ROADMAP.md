@@ -12,7 +12,7 @@
 
 | Mã | Việc | PRD | Ưu tiên |
 |---|---|---|---|
-| FH-001 | Vận động: thể dục, cơ bụng, giãn cơ (~24 động tác có hình động tự vẽ, 4 buổi có sẵn) — gộp "Giãn cơ văn phòng" — **PRD nháp, chờ anh duyệt** | [PRD-001](prd/001-van-dong.md) | 3×3÷2 |
+| FH-001 | Vận động: thể dục, cơ bụng, giãn cơ (~24 động tác có hình động tự vẽ, 4 buổi có sẵn) — gộp "Giãn cơ văn phòng" — **anh duyệt 14/12/2026, đang làm (nhánh `feature/FH-001-van-dong`)** | [PRD-001](prd/001-van-dong.md) | 3×3÷2 |
 | FH-002 | Nút "Bình tĩnh" một chạm — thở hộp 2 phút + câu trấn an | PRD | 3×3÷1 |
 | FH-003 | Nghỉ mắt 20-20-20, gắn vào pha nghỉ của Tập trung | PRD | 2×3÷1 |
 | FH-004 | Nhắc đứng dậy / uống nước (Notification API, giờ yên lặng) | PRD | 3×2÷2 |

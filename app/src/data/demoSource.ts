@@ -37,6 +37,8 @@ function seed(): DemoState {
       add({ kind: 'kegel', exercise: i > 14 ? 'basic' : 'mid', date, startedAt: t0 + k * 600_000, durationSec: 60 + (i > 14 ? 0 : 40), reps: 10, done: true })
     if (i % 2 === 0) add({ kind: 'breath', exercise: 'box', date, startedAt: t0 + 3_600_000, durationSec: 128, reps: 8, done: true })
     if (i % 3 === 1) add({ kind: 'meditate', exercise: 'timer', date, startedAt: t0 + 50_400_000, durationSec: 600, done: true })
+    if (i % 3 !== 2)
+      add({ kind: 'move', exercise: ['abs7', 'full10', 'morning5', 'office5'][i % 4], date, startedAt: t0 + 36_000_000, durationSec: [400, 600, 300, 290][i % 4], reps: [7, 12, 8, 7][i % 4], done: true })
     if (i % 4 !== 0) add({ kind: 'focus', exercise: 'pomodoro', date, startedAt: t0 + 7_200_000, durationSec: 1500 * (1 + (i % 3)), done: true })
     journal[date] = {
       date,

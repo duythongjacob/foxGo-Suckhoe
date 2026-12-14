@@ -13,11 +13,11 @@ service cloud.firestore {
       return !(k in d) || (d[k] is string && d[k].size() <= max);
     }
 
-    // Phiên tập: Kegel / thở / thiền / tập trung. Chỉ thêm hoặc xóa — không sửa (phiên đã xong là sự thật).
+    // Phiên tập: Kegel / thở / thiền / tập trung / vận động (PRD-001). Chỉ thêm hoặc xóa — không sửa (phiên đã xong là sự thật).
     match /users/{uid}/sessions/{id} {
       allow read, delete: if isOwner(uid);
       allow create: if isOwner(uid)
-        && request.resource.data.kind in ['kegel', 'breath', 'meditate', 'focus']
+        && request.resource.data.kind in ['kegel', 'breath', 'meditate', 'focus', 'move']
         && request.resource.data.exercise is string
         && request.resource.data.exercise.size() <= 40
         && request.resource.data.date is string

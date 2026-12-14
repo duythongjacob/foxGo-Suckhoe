@@ -245,7 +245,7 @@ export default function BreathPage() {
   return (
     <div className="fh-page">
       <PageHeader
-        title="Thở & Thiền"
+        title="Meditation"
         lead="Vài phút thở chậm giúp cơ thể bình tĩnh lại. Thêm nhạc thư giãn nếu muốn."
         extra={
           <Segmented<Mode>

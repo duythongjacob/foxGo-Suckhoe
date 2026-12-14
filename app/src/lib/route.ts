@@ -1,9 +1,9 @@
 /**
  * Đọc / dựng hash route (PRD-000 mục 3): `#/` Hôm nay · `#/kegel` · `#/tho` Thở & Thiền · `#/tap-trung` · `#/nhat-ky`
- * · `#/lich-su`. Hash route vì Firebase Hosting tĩnh + PWA mở offline không cần cấu hình máy chủ.
+ * · `#/van-dong` (PRD-001) · `#/lich-su`. Hash route vì Firebase Hosting tĩnh + PWA mở offline không cần cấu hình máy chủ.
  * Tài liệu: docs/features/khung-app.md.
  */
-export type RouteName = 'home' | 'kegel' | 'breath' | 'focus' | 'journal' | 'history'
+export type RouteName = 'home' | 'kegel' | 'breath' | 'move' | 'focus' | 'journal' | 'history'
 
 export interface Route {
   name: RouteName
@@ -14,6 +14,7 @@ export const PATHS: Record<RouteName, string> = {
   home: '',
   kegel: 'kegel',
   breath: 'tho',
+  move: 'van-dong',
   focus: 'tap-trung',
   journal: 'nhat-ky',
   history: 'lich-su',
@@ -32,11 +33,15 @@ export const routeHash = (r: Route) => `#/${PATHS[r.name]}`
 /** Link tới trang theo tên (dùng trong href) */
 export const href = (name: RouteName) => routeHash({ name })
 
-/** Các trang chính, theo thứ tự thanh trên (máy tính) và thanh dưới (điện thoại). Lịch sử nằm trong menu tài khoản. */
-export const NAV: { name: RouteName; label: string }[] = [
+/**
+ * Các trang chính, theo thứ tự thanh trên (máy tính). Lịch sử nằm trong menu tài khoản. Điện thoại: thanh dưới bỏ
+ * Nhật ký (`mobile: false`, vào từ menu tài khoản) để còn 5 ô vừa 375px — PRD-001 câu hỏi 4.
+ */
+export const NAV: { name: RouteName; label: string; mobile?: false }[] = [
   { name: 'home', label: 'Hôm nay' },
   { name: 'kegel', label: 'Kegel' },
-  { name: 'breath', label: 'Thở & Thiền' },
+  { name: 'breath', label: 'Meditation' },
+  { name: 'move', label: 'Vận động' },
   { name: 'focus', label: 'Tập trung' },
-  { name: 'journal', label: 'Nhật ký' },
+  { name: 'journal', label: 'Nhật ký', mobile: false },
 ]

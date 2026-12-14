@@ -5,6 +5,7 @@
  *  - Thở: hộp 4-4-4-4, 4-7-8, thở bụng 4/6. Thiền: hẹn giờ 5–20 phút có chuông.
  * Nguồn khuyến nghị: docs/features/kegel.md, docs/features/tho-thien.md. Không chẩn đoán, không thay tư vấn y khoa.
  */
+import { moveSessionName } from './routines'
 import type { RhythmProgram } from './rhythm'
 
 export interface Exercise extends RhythmProgram {
@@ -187,5 +188,6 @@ export function exerciseName(kind: string, id: string): string {
   if (kind === 'breath') return findBreath(id)?.name ?? 'Bài thở'
   if (kind === 'meditate') return 'Thiền'
   if (kind === 'focus') return 'Tập trung'
+  if (kind === 'move') return moveSessionName(id)
   return id
 }

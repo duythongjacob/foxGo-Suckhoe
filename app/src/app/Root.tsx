@@ -4,7 +4,14 @@
  * thanh trên + trang theo hash (vào trang có hiệu ứng) + thanh dưới (điện thoại) + ngăn Cài đặt + FocusTimer chạy ngầm.
  * Trang ngoài Hôm nay nạp lười. Luồng: docs/LUONG_CODE.md.
  */
-import { BookOutlined, CoffeeOutlined, HeartOutlined, HomeOutlined, ThunderboltOutlined } from '@ant-design/icons'
+import {
+  BookOutlined,
+  CoffeeOutlined,
+  HeartOutlined,
+  HomeOutlined,
+  RocketOutlined,
+  ThunderboltOutlined,
+} from '@ant-design/icons'
 import { App as AntApp, ConfigProvider, theme as antTheme } from 'antd'
 import viVN from 'antd/locale/vi_VN'
 import { m } from 'motion/react'
@@ -24,6 +31,7 @@ import UserProvider from './UserProvider'
 
 const KegelPage = lazy(() => import('@/features/kegel/KegelPage'))
 const BreathPage = lazy(() => import('@/features/breath/BreathPage'))
+const MovePage = lazy(() => import('@/features/move/MovePage'))
 const FocusPage = lazy(() => import('@/features/focus/FocusPage'))
 const JournalPage = lazy(() => import('@/features/journal/JournalPage'))
 const HistoryPage = lazy(() => import('@/features/history/HistoryPage'))
@@ -110,16 +118,23 @@ const NAV_ICON: Record<string, ReactNode> = {
   home: <HomeOutlined />,
   kegel: <HeartOutlined />,
   breath: <CoffeeOutlined />,
+  move: <RocketOutlined />,
   focus: <ThunderboltOutlined />,
   journal: <BookOutlined />,
 }
 
-/** Thanh dưới trên điện thoại: 5 trang chính, ngón cái với tới */
+/** Thanh dưới trên điện thoại: 5 trang chính (Nhật ký vào từ menu tài khoản), ngón cái với tới. ≤ 400px chỉ còn icon (aria-label giữ tên). */
 function BottomNav({ current }: { current: RouteName }) {
   return (
     <nav className="fh-bottom" aria-label="Trang">
-      {NAV.map((n) => (
-        <a key={n.name} href={href(n.name)} aria-current={current === n.name ? 'page' : undefined}>
+      {NAV.filter((n) => n.mobile !== false).map((n) => (
+        <a
+          key={n.name}
+          href={href(n.name)}
+          aria-label={n.label}
+          title={n.label}
+          aria-current={current === n.name ? 'page' : undefined}
+        >
           {NAV_ICON[n.name]}
           <span>{n.label}</span>
         </a>
@@ -134,6 +149,8 @@ function Page({ name }: { name: RouteName }) {
       return <KegelPage />
     case 'breath':
       return <BreathPage />
+    case 'move':
+      return <MovePage />
     case 'focus':
       return <FocusPage />
     case 'journal':
@@ -147,7 +164,8 @@ function Page({ name }: { name: RouteName }) {
 
 function Shell() {
   const route = useRoute()
-  const mobile = useIsMobile()
+  // 6 trang không vừa thanh trên dưới ~860px (chữ chồng lên nút) → từ đó dùng thanh dưới như điện thoại
+  const mobile = useIsMobile(860)
   return (
     <div className={`fh-shell${mobile ? ' has-bottom' : ''}`}>
       <TopBar mobile={mobile} current={route.name} />

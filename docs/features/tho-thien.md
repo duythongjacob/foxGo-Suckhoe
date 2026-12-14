@@ -1,8 +1,9 @@
-# Thở & Thiền
+# Meditation
 
 > Mã: `FH-000` · PRD: [000-khoi-tao](../product/prd/000-khoi-tao.md) · Cập nhật: 14/12/2026 · Trạng thái: Đang làm
 
 ## Mục đích
+Tên trang trên giao diện: **Meditation** (anh đổi từ "Thở & Thiền" 14/12/2026); đường dẫn vẫn `#/tho`.
 Vài phút thở chậm hoặc ngồi thiền có hẹn giờ, kèm nhạc thư giãn nếu muốn.
 
 ## Cách dùng / hành vi

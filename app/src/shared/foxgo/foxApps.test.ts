@@ -1,4 +1,4 @@
-// BẢN CHÉP từ shared/foxgo-apps — sửa ở gốc rồi chạy: node tools/sync-foxgo-shared.mjs · sha256:02f69dd05a415094864d5e50058484eee176ca97a10bfeec69f28097d7b6b6fd
+// BẢN CHÉP từ shared/foxgo-apps — sửa ở gốc rồi chạy: node tools/sync-foxgo-shared.mjs · sha256:6c008b57c440467a8ad78e0d884c76545cc8897d247b75022dcf47f0c5c964ce
 /**
  * Test lõi nút chuyển ứng dụng FoxGo (FD-017, PRD-002): nhận môi trường, tính link, lọc danh sách, mở tab.
  */
@@ -74,8 +74,8 @@ describe('appHref', () => {
     expect(appHref(app('FD'), 'dev')).toBe('http://localhost:5170')
   })
   it('app chưa có (planned) → null ở mọi môi trường', () => {
-    expect(appHref(app('FH'), 'web')).toBeNull()
-    expect(appHref(app('FH'), 'dev')).toBeNull()
+    expect(appHref(app('FL'), 'web')).toBeNull()
+    expect(appHref(app('FL'), 'dev')).toBeNull()
   })
 })
 
@@ -90,14 +90,14 @@ describe('switcherApps', () => {
     expect(list.find((a) => a.code === 'FM')?.href).toBe('http://localhost:5186')
   })
 
-  it('ví dụ bật Fox.SứcKhỏe (planned → building): hiện ở bản dev / test; bản web chỉ hiện khi có url', () => {
-    const on = (patch: Partial<FoxGoApp>) => FOXGO_APPS.map((a) => (a.code === 'FH' ? { ...a, ...patch } : a))
+  it('ví dụ bật Fox.HọcTập (planned → building): hiện ở bản dev / test; bản web chỉ hiện khi có url', () => {
+    const on = (patch: Partial<FoxGoApp>) => FOXGO_APPS.map((a) => (a.code === 'FL' ? { ...a, ...patch } : a))
     const dev = switcherApps(on({ status: 'building' }), 'FM', 'dev')
-    expect(dev.find((a) => a.code === 'FH')?.href).toBe('http://localhost:5177')
-    expect(switcherApps(on({ status: 'building' }), 'FM', 'web').some((a) => a.code === 'FH')).toBe(false)
-    const web = switcherApps(on({ status: 'live', url: 'https://foxgo-health.web.app' }), 'FM', 'web')
-    expect(web.find((a) => a.code === 'FH')?.href).toBe('https://foxgo-health.web.app')
-    expect(validateApps(on({ status: 'live', url: 'https://foxgo-health.web.app' }))).toEqual([])
+    expect(dev.find((a) => a.code === 'FL')?.href).toBe('http://localhost:5179')
+    expect(switcherApps(on({ status: 'building' }), 'FM', 'web').some((a) => a.code === 'FL')).toBe(false)
+    const web = switcherApps(on({ status: 'live', url: 'https://foxgo-hoctap.web.app' }), 'FM', 'web')
+    expect(web.find((a) => a.code === 'FL')?.href).toBe('https://foxgo-hoctap.web.app')
+    expect(validateApps(on({ status: 'live', url: 'https://foxgo-hoctap.web.app' }))).toEqual([])
   })
 })
 

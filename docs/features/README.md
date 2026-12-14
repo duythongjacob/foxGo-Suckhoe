@@ -6,7 +6,8 @@
 | Máy nhịp dùng chung | [may-nhip.md](may-nhip.md) | Đang chạy (test) |
 | Hôm nay — mục tiêu, chuỗi ngày | [hom-nay.md](hom-nay.md) | Đang chạy (test) |
 | Kegel | [kegel.md](kegel.md) | Đang chạy (test) |
-| Thở & Thiền | [tho-thien.md](tho-thien.md) | Đang chạy (test) |
+| Meditation | [tho-thien.md](tho-thien.md) | Đang chạy (test) |
+| Vận động — thể dục, cơ bụng, giãn cơ | [van-dong.md](van-dong.md) | Đang chạy (test) |
 | Tập trung (Pomodoro) | [tap-trung.md](tap-trung.md) | Đang chạy (test) |
 | Nhạc thư giãn + nhạc trên máy | [nhac-thu-gian.md](nhac-thu-gian.md) | Đang chạy (test) |
 | Nhật ký sức khỏe | [nhat-ky.md](nhat-ky.md) | Đang chạy (test) |

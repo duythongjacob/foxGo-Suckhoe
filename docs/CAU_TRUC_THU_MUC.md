@@ -18,7 +18,7 @@ FoxGo_Health/
       components/       thành phần dùng ≥ 2 nơi
       data/             mọi lệnh gọi mạng (Firebase) + nguồn dữ liệu giả
       features/         mỗi trang một thư mục
-        home/  kegel/  breath/  focus/  journal/  history/
+        home/  kegel/  breath/  move/  focus/  journal/  history/
       lib/              hàm thuần + test
       shared/foxgo/     BẢN CHÉP danh sách app + nút chuyển ứng dụng (FD-017)
       styles/           CSS token + bố cục
@@ -42,6 +42,7 @@ FoxGo_Health/
 | `app/src/features/home/` | Hôm nay `#/` | |
 | `app/src/features/kegel/` | Kegel `#/kegel` | nội dung từ artifact "Tập kiểm soát" |
 | `app/src/features/breath/` | Thở & Thiền `#/tho` | |
+| `app/src/features/move/` | Vận động `#/van-dong` (PRD-001) | trang + màn tập buổi; dữ liệu ở `lib/moves.ts`, `lib/routines.ts` |
 | `app/src/features/focus/` | Tập trung `#/tap-trung` | chép FoxGo Mind FM-030 |
 | `app/src/features/journal/` | Nhật ký `#/nhat-ky` | |
 | `app/src/features/history/` | Lịch sử `#/lich-su` | |

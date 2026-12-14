@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã | FH-001 (mở rộng từ "Giãn cơ văn phòng" trong ROADMAP) |
-| Trạng thái | Nháp — chờ anh duyệt |
+| Trạng thái | Đã duyệt (anh, 14/12/2026, giữ mọi mặc định ở Câu hỏi mở) — đang làm |
 | Người duyệt | Anh (Product Owner) |
 | Ngày | 2026-12-14 |
 

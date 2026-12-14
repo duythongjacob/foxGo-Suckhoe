@@ -3,7 +3,14 @@
  * thoại dùng thanh dưới — app/Root.tsx BottomNav) · viên đồng hồ Tập trung khi đang chạy · nút nhạc thư giãn · nút chuyển
  * ứng dụng FoxGo (FD-017) · bánh răng Cài đặt · tài khoản (tên, Lịch sử, Đăng xuất). Tài liệu: docs/features/khung-app.md.
  */
-import { AppstoreOutlined, GoogleOutlined, HistoryOutlined, LogoutOutlined, SettingOutlined } from '@ant-design/icons'
+import {
+  AppstoreOutlined,
+  BookOutlined,
+  GoogleOutlined,
+  HistoryOutlined,
+  LogoutOutlined,
+  SettingOutlined,
+} from '@ant-design/icons'
 import { Avatar, Button, Dropdown, Tag, Tooltip } from 'antd'
 import HealthDot from '@/components/HealthDot'
 import { isTestEnv } from '@/data'
@@ -71,6 +78,16 @@ export default function TopBar({ mobile, current }: { mobile: boolean; current: 
                     ),
                   },
                   { type: 'divider' },
+                  ...(mobile
+                    ? [
+                        {
+                          key: 'journal',
+                          icon: <BookOutlined />,
+                          label: 'Nhật ký',
+                          onClick: () => navigate({ name: 'journal' }),
+                        },
+                      ]
+                    : []),
                   {
                     key: 'history',
                     icon: <HistoryOutlined />,
