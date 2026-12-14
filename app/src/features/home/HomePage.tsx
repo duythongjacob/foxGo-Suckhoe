@@ -4,7 +4,14 @@
  * tĩnh 2 phút (PRD-002) và Nghỉ mắt 20 giây + số lần hôm nay (PRD-004). Từ trang chủ bắt đầu một bài
  * trong ≤ 2 chạm (chỉ số thành công PRD-000 mục 2). Tài liệu: docs/features/hom-nay.md.
  */
-import { EditOutlined, EyeOutlined, FireOutlined, HeartOutlined, RightOutlined } from '@ant-design/icons'
+import {
+  CaretRightFilled,
+  EditOutlined,
+  EyeOutlined,
+  FireOutlined,
+  HeartOutlined,
+  RightOutlined,
+} from '@ant-design/icons'
 import { Button, InputNumber, Modal } from 'antd'
 import { m } from 'motion/react'
 import { useState, type ReactNode } from 'react'
@@ -65,6 +72,38 @@ function GoalCard({
       </div>
       <RightOutlined className="fh-goal-go" aria-hidden />
     </m.a>
+  )
+}
+
+/** Ô "Nghỉ nhanh" — một chạm mở bài phủ toàn màn hình (Bình tĩnh PRD-002, Nghỉ mắt PRD-004) */
+function QuickTile({
+  tone,
+  icon,
+  title,
+  time,
+  sub,
+  onClick,
+}: {
+  tone: 'calm' | 'eyes'
+  icon: ReactNode
+  title: string
+  time: string
+  sub: string
+  onClick: () => void
+}) {
+  return (
+    <button type="button" className={`fh-quick-tile is-${tone}`} onClick={onClick}>
+      <span className="fh-quick-ic" aria-hidden>
+        {icon}
+      </span>
+      <span className="fh-quick-text">
+        <b>{title}</b>
+        <span>{sub}</span>
+      </span>
+      <span className="fh-quick-time">
+        <CaretRightFilled aria-hidden /> {time}
+      </span>
+    </button>
   )
 }
 
@@ -142,29 +181,24 @@ export default function HomePage() {
         </span>
       </section>
 
-      <button type="button" className="fh-calm-card" onClick={openCalm}>
-        <span className="fh-calm-card-ic" aria-hidden>
-          <HeartOutlined />
-        </span>
-        <span>
-          <b>Đang căng thẳng? Bình tĩnh 2 phút</b>
-          <span>Bấm là bắt đầu thở hộp — không cần chọn gì. Phím tắt B.</span>
-        </span>
-        <RightOutlined aria-hidden />
-      </button>
-      <button type="button" className="fh-calm-card fh-eyes-card" onClick={() => openEyes('quick')}>
-        <span className="fh-calm-card-ic" aria-hidden>
-          <EyeOutlined />
-        </span>
-        <span>
-          <b>Nghỉ mắt 20 giây</b>
-          <span>
-            Nhìn xa 6 mét rồi chớp mắt chậm — quy tắc 20-20-20.
-            {eyes > 0 ? ` Hôm nay đã nghỉ ${eyes} lần.` : ''}
-          </span>
-        </span>
-        <RightOutlined aria-hidden />
-      </button>
+      <section className="fh-quick" aria-label="Nghỉ nhanh">
+        <QuickTile
+          tone="calm"
+          icon={<HeartOutlined />}
+          title="Bình tĩnh"
+          time="2 phút"
+          sub="Thở hộp khi căng thẳng · phím B"
+          onClick={openCalm}
+        />
+        <QuickTile
+          tone="eyes"
+          icon={<EyeOutlined />}
+          title="Nghỉ mắt 20-20-20"
+          time="30 giây"
+          sub={eyes > 0 ? `Nhìn xa, chớp chậm · hôm nay ${eyes} lần` : 'Nhìn xa 6 mét, chớp mắt chậm'}
+          onClick={() => openEyes('quick')}
+        />
+      </section>
 
       <div className="fh-card-head">
         <h2 className="fh-h2">Mục tiêu hôm nay</h2>
