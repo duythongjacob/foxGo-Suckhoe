@@ -9,6 +9,10 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer. Mã vi
   4 buổi có sẵn (Cơ bụng 7 phút, Toàn thân 10 phút, Sáng dậy 5 phút, Giãn cơ văn phòng 5 phút) mức Dễ / Vừa, màn tập
   có giờ nghỉ báo động tác kế, tập lẻ từng động tác; mục tiêu phút vận động ở Hôm nay; Lịch sử thêm phút vận động.
   Điện thoại: thanh dưới thay Nhật ký bằng Vận động (Nhật ký vào menu tài khoản).
+- FH-002 Giảm stress (PRD-002): nút **Bình tĩnh** một chạm (trái tim trên thanh trên, thẻ ở Hôm nay, phím B) —
+  thở hộp 2 phút kèm câu trấn an; Meditation thêm chế độ **Thả lỏng**: thả lỏng cơ tiến dần (12 nhóm, hình người sáng
+  đúng vùng), quét cơ thể 5 / 10 phút, 5-4-3-2-1; mức căng thẳng trước / sau (tùy chọn) hiện ở Lịch sử và trung bình
+  theo bài. Firestore rules nhận `stressBefore` / `stressAfter` 1–5.
 - Kegel: sơ đồ cơ sàn chậu chạy theo nhịp (Siết nâng lên, Thả hạ xuống) kèm chữ hướng dẫn.
 - Trang "Thở & Thiền" đổi tên hiển thị thành **Meditation** (đường dẫn `#/tho` giữ nguyên).
 - Màn hẹp nhất (≤ 400px): thanh dưới chỉ còn icon.

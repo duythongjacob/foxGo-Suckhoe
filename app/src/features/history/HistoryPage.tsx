@@ -97,6 +97,7 @@ export default function HistoryPage() {
                     <span className="fh-muted">
                       {new Date(s.startedAt).toTimeString().slice(0, 5)} · {minutesText(s.durationSec)}
                       {!s.done && ' · chưa xong'}
+                      {s.stressBefore && s.stressAfter ? ` · căng thẳng ${s.stressBefore} → ${s.stressAfter}` : ''}
                     </span>
                   </li>
                 ))}

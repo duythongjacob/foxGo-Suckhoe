@@ -40,3 +40,5 @@ Vài phút thở chậm hoặc ngồi thiền có hẹn giờ, kèm nhạc thư 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
 | 14/12/2026 | 0.1.0 | Bản đầu |
+
+> Chế độ thứ 3 "Thả lỏng" (thả lỏng cơ, quét cơ thể, 5-4-3-2-1) và màn Bình tĩnh: xem [giam-stress.md](giam-stress.md).

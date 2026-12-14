@@ -23,6 +23,9 @@ export interface Session {
   reps?: number
   /** Làm đủ cả bài */
   done: boolean
+  /** Mức căng thẳng 1–5 trước / sau bài giảm stress (PRD-002, tùy chọn) */
+  stressBefore?: number
+  stressAfter?: number
 }
 
 /** Nhật ký một ngày — mọi trường đều tùy chọn, ghi bao nhiêu cũng được */

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã | FH-002 (gộp "Nút Bình tĩnh" FH-002 + "Thiền quét cơ thể" FH-007 trong ROADMAP) |
-| Trạng thái | Nháp — chờ anh duyệt |
+| Trạng thái | Đã duyệt 14/12/2026 (mặc định cả 5 câu hỏi mở) — đang làm, nhánh `feature/FH-002-giam-stress` |
 | Người duyệt | Anh (Product Owner) |
 | Ngày | 2026-12-14 |
 

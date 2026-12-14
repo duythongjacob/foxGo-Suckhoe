@@ -3,12 +3,13 @@
  *  - Thở có nhịp: hộp 4-4-4-4, 4-7-8, thở bụng 4/6 — quả cầu phồng khi hít / giữ, xẹp khi thở ra (máy nhịp).
  *  - Thiền hẹn giờ 5/10/15/20 phút: 1 tiếng chuông lúc bắt đầu, 3 tiếng lúc kết thúc, tùy chọn chuông mỗi 1 / 5 phút.
  *    Chuông kêu thì nhạc thư giãn tự nhỏ lại (app/chime.ts → ambient.duck).
+ *  - Thả lỏng (PRD-002): thả lỏng cơ tiến dần, quét cơ thể, 5-4-3-2-1 — RelaxTrainer.tsx (nạp lười).
  * Nút "Bật nhạc" ngay dưới đồng hồ (AmbientInline). Mục tiêu "phút thư giãn" = thở + thiền. Tài liệu:
  * docs/features/tho-thien.md.
  */
 import { CaretRightOutlined, PauseOutlined, ReloadOutlined } from '@ant-design/icons'
 import { Segmented, Tooltip } from 'antd'
-import { useCallback, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
 import { AmbientInline } from '@/app/AmbientButton'
 import { bell, buzz, chime, tick } from '@/app/chime'
 import { useSettings } from '@/app/settingsStore'
@@ -22,13 +23,17 @@ import { mmss } from '@/lib/ambient'
 import { lastNDays } from '@/lib/dates'
 import { BREATHS, MEDITATE_INTERVALS, MEDITATE_MINUTES, type Exercise } from '@/lib/exercises'
 import { PHASE_FULL, phaseText, totalSec, type RhythmProgram } from '@/lib/rhythm'
+import { RELAX_NAMES, STRESS_SAFETY, stressDrops } from '@/lib/relax'
 import { calmSeries, minutesText } from '@/lib/sessions'
 
-type Mode = 'breath' | 'meditate'
+type Mode = 'breath' | 'meditate' | 'relax'
+
+const RelaxTrainer = lazy(() => import('./RelaxTrainer'))
 
 /** Thẻ bên phải: phút thư giãn hôm nay + 7 ngày */
-function CalmStats() {
-  const { today, byDay, goals } = useUser()
+function CalmStats({ relax }: { relax: boolean }) {
+  const { today, byDay, goals, sessions } = useUser()
+  const drops = useMemo(() => stressDrops(sessions), [sessions])
   const days = useMemo(() => lastNDays(today, 7), [today])
   const series = useMemo(() => calmSeries(byDay, days), [byDay, days])
   const sec = byDay.get(today)?.calmSec ?? 0
@@ -44,6 +49,28 @@ function CalmStats() {
         <h3 className="fh-h3">7 ngày gần nhất (phút)</h3>
         <WeekBars days={days} values={series} goal={goals.calmMin} unit="phút" today={today} />
       </div>
+      {relax && (
+        <div className="fh-card">
+          <h3 className="fh-h3">Căng thẳng trước → sau</h3>
+          {drops.size ? (
+            <ul className="fh-drops">
+              {[...drops].map(([id, d]) => (
+                <li key={id}>
+                  <span>{RELAX_NAMES[id] ?? id}</span>
+                  <b>
+                    {d.before} → {d.after}
+                  </b>
+                  <span className="fh-muted fh-small">{d.n} lần</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="fh-muted fh-small">
+              Chọn mức căng thẳng trước và sau bài — đủ 3 lần, trung bình của từng bài hiện ở đây.
+            </p>
+          )}
+        </div>
+      )}
     </aside>
   )
 }
@@ -254,15 +281,30 @@ export default function BreathPage() {
             options={[
               { value: 'breath', label: 'Thở có nhịp' },
               { value: 'meditate', label: 'Thiền hẹn giờ' },
+              { value: 'relax', label: 'Thả lỏng' },
             ]}
           />
         }
       />
       <div className="fh-train-grid">
-        {mode === 'breath' ? <BreathTrainer /> : <MeditateTrainer />}
-        <CalmStats />
+        {mode === 'breath' ? (
+          <BreathTrainer />
+        ) : mode === 'meditate' ? (
+          <MeditateTrainer />
+        ) : (
+          <Suspense fallback={<section className="fh-trainer" aria-busy />}>
+            <RelaxTrainer />
+          </Suspense>
+        )}
+        <CalmStats relax={mode === 'relax'} />
       </div>
-      <MedicalNote text="Thấy chóng mặt, khó thở thì dừng lại, thở tự nhiên." />
+      <MedicalNote
+        text={
+          mode === 'relax'
+            ? `Siết vừa sức, không nín thở; vùng đang đau / chấn thương thì bỏ qua. ${STRESS_SAFETY}`
+            : 'Thấy chóng mặt, khó thở thì dừng lại, thở tự nhiên.'
+        }
+      />
     </div>
   )
 }

@@ -9,6 +9,10 @@ service cloud.firestore {
     function optNum(d, k, lo, hi) {
       return !(k in d) || (d[k] is number && d[k] >= lo && d[k] <= hi);
     }
+    // số nguyên trong khoảng (mức căng thẳng 1–5, PRD-002)
+    function optInt(d, k, lo, hi) {
+      return !(k in d) || (d[k] is int && d[k] >= lo && d[k] <= hi);
+    }
     function optStr(d, k, max) {
       return !(k in d) || (d[k] is string && d[k].size() <= max);
     }
@@ -27,7 +31,9 @@ service cloud.firestore {
         && request.resource.data.durationSec >= 0
         && request.resource.data.durationSec <= 14400
         && request.resource.data.done is bool
-        && optNum(request.resource.data, 'reps', 0, 1000);
+        && optNum(request.resource.data, 'reps', 0, 1000)
+        && optInt(request.resource.data, 'stressBefore', 1, 5)
+        && optInt(request.resource.data, 'stressAfter', 1, 5);
     }
 
     // Nhật ký sức khỏe: một tài liệu mỗi ngày (tên = YYYY-MM-DD).

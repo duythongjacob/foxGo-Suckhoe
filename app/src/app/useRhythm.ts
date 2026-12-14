@@ -29,6 +29,10 @@ export interface RhythmRun {
   pause(): void
   /** Về trạng thái chưa chạy */
   reset(): void
+  /** Nhảy tới mốc `ms` của bài ("Bỏ qua nhóm này" ở Thả lỏng cơ) — chỉ khi đang chạy / tạm dừng */
+  seek(ms: number): void
+  /** Tổng ms đã nhảy qua — trừ khỏi thời lượng khi lưu phiên */
+  skippedMs: number
 }
 
 export function useRhythm(
@@ -43,6 +47,7 @@ export function useRhythm(
   const startedAt = useRef<number | null>(null)
   const prev = useRef<RhythmState>(stateAt(program, 0))
   const lock = useRef<WakeLockSentinelLike | null>(null)
+  const skipped = useRef(0)
   const h = useRef(handlers)
   h.current = handlers
 
@@ -108,6 +113,7 @@ export function useRhythm(
     if (status === 'running') return
     if (status === 'done' || status === 'idle') {
       base.current = 0
+      skipped.current = 0
       startedAt.current = Date.now()
       prev.current = stateAt(program, 0)
       setElapsed(0)
@@ -135,7 +141,22 @@ export function useRhythm(
     releaseLock()
   }, [program, releaseLock])
 
+  const seek = useCallback(
+    (ms: number) => {
+      if (status !== 'running' && status !== 'paused') return
+      const now = status === 'running' ? base.current + performance.now() - t0.current : base.current
+      if (ms <= now) return
+      skipped.current += ms - now
+      base.current = ms
+      t0.current = performance.now()
+      setElapsed(ms)
+    },
+    [status],
+  )
+
   return {
+    seek,
+    skippedMs: skipped.current,
     status,
     st: stateAt(program, elapsedMs),
     elapsedMs,

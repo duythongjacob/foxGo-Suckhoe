@@ -1,11 +1,12 @@
 /**
  * Thanh trên (khung chép từ FoxGo Muse): chấm linh vật + chữ "SứcKhỏe" (anh bỏ "Fox." 14/12/2026) về Hôm nay · thanh trang (máy tính; điện
- * thoại dùng thanh dưới — app/Root.tsx BottomNav) · viên đồng hồ Tập trung khi đang chạy · nút nhạc thư giãn · nút chuyển
+ * thoại dùng thanh dưới — app/Root.tsx BottomNav) · viên đồng hồ Tập trung khi đang chạy · nút Bình tĩnh (PRD-002) · nút nhạc thư giãn · nút chuyển
  * ứng dụng FoxGo (FD-017) · bánh răng Cài đặt · tài khoản (tên, Lịch sử, Đăng xuất). Tài liệu: docs/features/khung-app.md.
  */
 import {
   AppstoreOutlined,
   BookOutlined,
+  HeartOutlined,
   GoogleOutlined,
   HistoryOutlined,
   LogoutOutlined,
@@ -17,6 +18,7 @@ import { isTestEnv } from '@/data'
 import { href, NAV, type RouteName } from '@/lib/route'
 import AppSwitcher from '@/shared/foxgo/AppSwitcher'
 import AmbientButton from './AmbientButton'
+import { openCalm } from './calmStore'
 import FocusClock from './FocusClock'
 import { navigate } from './hooks'
 import { useSettings } from './settingsStore'
@@ -51,6 +53,11 @@ export default function TopBar({ mobile, current }: { mobile: boolean; current: 
 
         <div className="fh-top-actions">
           <FocusClock />
+          <Tooltip title="Bình tĩnh — thở 2 phút (phím B)">
+            <button type="button" className="fh-icon-btn fh-calm-btn" aria-label="Bình tĩnh — thở 2 phút" onClick={openCalm}>
+              <HeartOutlined />
+            </button>
+          </Tooltip>
           <AmbientButton />
           <AppSwitcher self="FH" icon={<AppstoreOutlined />} mobile={mobile} buttonClassName="fh-icon-btn" />
           <Tooltip title="Cài đặt">

@@ -3,10 +3,11 @@
  * phút — PRD-001, tập trung phút) bấm vào là tới bài, nhắc ghi nhật ký, danh sách phiên hôm nay, sửa mục tiêu. Từ trang chủ bắt đầu một bài
  * trong ≤ 2 chạm (chỉ số thành công PRD-000 mục 2). Tài liệu: docs/features/hom-nay.md.
  */
-import { EditOutlined, FireOutlined, RightOutlined } from '@ant-design/icons'
+import { EditOutlined, FireOutlined, HeartOutlined, RightOutlined } from '@ant-design/icons'
 import { Button, InputNumber, Modal } from 'antd'
 import { m } from 'motion/react'
 import { useState, type ReactNode } from 'react'
+import { openCalm } from '@/app/calmStore'
 import { useUser } from '@/app/userContext'
 import HealthDot from '@/components/HealthDot'
 import { itemV, listV } from '@/components/motionPresets'
@@ -138,6 +139,17 @@ export default function HomePage() {
         </span>
       </section>
 
+      <button type="button" className="fh-calm-card" onClick={openCalm}>
+        <span className="fh-calm-card-ic" aria-hidden>
+          <HeartOutlined />
+        </span>
+        <span>
+          <b>Đang căng thẳng? Bình tĩnh 2 phút</b>
+          <span>Bấm là bắt đầu thở hộp — không cần chọn gì. Phím tắt B.</span>
+        </span>
+        <RightOutlined aria-hidden />
+      </button>
+
       <div className="fh-card-head">
         <h2 className="fh-h2">Mục tiêu hôm nay</h2>
         <Button type="text" icon={<EditOutlined />} onClick={() => setEditing(true)}>
@@ -157,7 +169,7 @@ export default function HomePage() {
           title="Meditation"
           value={p.calmMin}
           text={`${minutesText(t.calmSec)} / ${goals.calmMin} phút`}
-          sub="Thở 4-7-8, thở hộp, thiền hẹn giờ"
+          sub="Thở, thiền, thả lỏng cơ, quét cơ thể"
         />
         <GoalCard
           to="move"

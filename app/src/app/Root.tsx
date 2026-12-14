@@ -15,7 +15,7 @@ import {
 import { App as AntApp, ConfigProvider, theme as antTheme } from 'antd'
 import viVN from 'antd/locale/vi_VN'
 import { m } from 'motion/react'
-import { lazy, Suspense, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import MotionRoot from '@/components/MotionRoot'
 import { pageIn } from '@/components/motionPresets'
 import HomePage from '@/features/home/HomePage'
@@ -27,6 +27,7 @@ import SettingsDrawer from './SettingsDrawer'
 import SettingsProvider from './SettingsProvider'
 import { useSettings } from './settingsStore'
 import TopBar from './TopBar'
+import { openCalm, useCalmOpen } from './calmStore'
 import UserProvider from './UserProvider'
 
 const KegelPage = lazy(() => import('@/features/kegel/KegelPage'))
@@ -35,6 +36,28 @@ const MovePage = lazy(() => import('@/features/move/MovePage'))
 const FocusPage = lazy(() => import('@/features/focus/FocusPage'))
 const JournalPage = lazy(() => import('@/features/journal/JournalPage'))
 const HistoryPage = lazy(() => import('@/features/history/HistoryPage'))
+const CalmOverlay = lazy(() => import('@/features/calm/CalmOverlay'))
+
+/** Màn Bình tĩnh + phím tắt `B` (PRD-002) — bỏ qua khi đang gõ chữ hoặc giữ phím bổ trợ */
+function CalmHost() {
+  const open = useCalmOpen()
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      if (e.key !== 'b' && e.key !== 'B') return
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      const t = e.target
+      if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
+      openCalm()
+    }
+    window.addEventListener('keydown', on)
+    return () => window.removeEventListener('keydown', on)
+  }, [])
+  return open ? (
+    <Suspense fallback={null}>
+      <CalmOverlay />
+    </Suspense>
+  ) : null
+}
 
 /** Màu AntD cần mã thật (không đọc biến CSS) — khớp src/styles/global.css. ink = nút chính / link. */
 const COLORS = {
@@ -179,6 +202,7 @@ function Shell() {
       {mobile && <BottomNav current={route.name} />}
       <SettingsDrawer mobile={mobile} />
       <FocusTimer />
+      <CalmHost />
     </div>
   )
 }

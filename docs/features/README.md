@@ -8,6 +8,7 @@
 | Kegel | [kegel.md](kegel.md) | Đang chạy (test) |
 | Meditation | [tho-thien.md](tho-thien.md) | Đang chạy (test) |
 | Vận động — thể dục, cơ bụng, giãn cơ | [van-dong.md](van-dong.md) | Đang chạy (test) |
+| Giảm stress — Bình tĩnh, thả lỏng cơ, quét cơ thể, 5-4-3-2-1 | [giam-stress.md](giam-stress.md) | Đang chạy (test) |
 | Tập trung (Pomodoro) | [tap-trung.md](tap-trung.md) | Đang chạy (test) |
 | Nhạc thư giãn + nhạc trên máy | [nhac-thu-gian.md](nhac-thu-gian.md) | Đang chạy (test) |
 | Nhật ký sức khỏe | [nhat-ky.md](nhat-ky.md) | Đang chạy (test) |
