@@ -1,13 +1,15 @@
 /**
  * Hôm nay `#/` (PRD-000 mục 3.1): lời chào + chuỗi ngày, 4 vòng mục tiêu (Kegel hiệp, thở & thiền phút, vận động
- * phút — PRD-001, tập trung phút) bấm vào là tới bài, nhắc ghi nhật ký, danh sách phiên hôm nay, sửa mục tiêu. Từ trang chủ bắt đầu một bài
+ * phút — PRD-001, tập trung phút) bấm vào là tới bài, nhắc ghi nhật ký, danh sách phiên hôm nay, sửa mục tiêu. Hai thẻ một chạm: Bình
+ * tĩnh 2 phút (PRD-002) và Nghỉ mắt 20 giây + số lần hôm nay (PRD-004). Từ trang chủ bắt đầu một bài
  * trong ≤ 2 chạm (chỉ số thành công PRD-000 mục 2). Tài liệu: docs/features/hom-nay.md.
  */
-import { EditOutlined, FireOutlined, HeartOutlined, RightOutlined } from '@ant-design/icons'
+import { EditOutlined, EyeOutlined, FireOutlined, HeartOutlined, RightOutlined } from '@ant-design/icons'
 import { Button, InputNumber, Modal } from 'antd'
 import { m } from 'motion/react'
 import { useState, type ReactNode } from 'react'
 import { openCalm } from '@/app/calmStore'
+import { openEyes, useEyesLog } from '@/app/eyesStore'
 import { useUser } from '@/app/userContext'
 import HealthDot from '@/components/HealthDot'
 import { itemV, listV } from '@/components/motionPresets'
@@ -110,6 +112,7 @@ function GoalEditor({ open, onClose }: { open: boolean; onClose: () => void }) {
 export default function HomePage() {
   const { user, today, byDay, sessions, streak, goals, journal, ready } = useUser()
   const [editing, setEditing] = useState(false)
+  const eyes = useEyesLog()[today] ?? 0
   const t = byDay.get(today) ?? emptyTotals()
   const p = goalProgress(t, goals)
   const all = Object.keys(p).length
@@ -146,6 +149,19 @@ export default function HomePage() {
         <span>
           <b>Đang căng thẳng? Bình tĩnh 2 phút</b>
           <span>Bấm là bắt đầu thở hộp — không cần chọn gì. Phím tắt B.</span>
+        </span>
+        <RightOutlined aria-hidden />
+      </button>
+      <button type="button" className="fh-calm-card fh-eyes-card" onClick={() => openEyes('quick')}>
+        <span className="fh-calm-card-ic" aria-hidden>
+          <EyeOutlined />
+        </span>
+        <span>
+          <b>Nghỉ mắt 20 giây</b>
+          <span>
+            Nhìn xa 6 mét rồi chớp mắt chậm — quy tắc 20-20-20.
+            {eyes > 0 ? ` Hôm nay đã nghỉ ${eyes} lần.` : ''}
+          </span>
         </span>
         <RightOutlined aria-hidden />
       </button>
@@ -222,7 +238,8 @@ export default function HomePage() {
 
       {!user && ready && (
         <p className="fh-muted fh-small fh-guest">
-          Bạn đang tập khi chưa đăng nhập — phiên tập lưu tạm trên máy này, đăng nhập Google để đồng bộ sang máy khác.
+          Bạn đang tập khi chưa đăng nhập — phiên tập lưu tạm trên máy này, đăng nhập Google để đồng bộ sang
+          máy khác.
         </p>
       )}
       <GoalEditor open={editing} onClose={() => setEditing(false)} />

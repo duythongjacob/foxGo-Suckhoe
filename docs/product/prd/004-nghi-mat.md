@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã | FH-003 |
-| Trạng thái | **Nháp** — chờ anh duyệt, nhánh `feature/FH-003-nghi-mat` |
+| Trạng thái | Đã duyệt 14/12/2026 (mặc định cả 4 câu hỏi mở) — đang làm, nhánh `feature/FH-003-nghi-mat` |
 | Người duyệt | Anh (Product Owner) |
 | Ngày | 2026-12-14 |
 

@@ -2459,3 +2459,152 @@ kbd {
     transition: none !important;
   }
 }
+
+/* ---------- Nghỉ mắt 20-20-20 (PRD-004) — màu dịu --rest, không dùng đỏ nhấn ---------- */
+.fh-eye {
+  display: block;
+  overflow: visible;
+  color: var(--rest);
+}
+.fh-eye .lid,
+.fh-eye .lash {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fh-eye .iris circle {
+  fill: color-mix(in srgb, currentColor 22%, transparent);
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+.fh-eye .iris .pupil {
+  fill: currentColor;
+  stroke: none;
+}
+.fh-eye .iris .glint {
+  fill: #fff;
+  stroke: none;
+}
+.fh-eye .iris {
+  transition: transform 0.6s ease;
+}
+.fh-eye .open {
+  transform-origin: 60px 36px;
+}
+.fh-eye.is-blink .open {
+  animation: fh-blink var(--blink, 1s) ease-in-out infinite;
+}
+@keyframes fh-blink {
+  0%,
+  55%,
+  100% {
+    transform: scaleY(1);
+  }
+  75% {
+    transform: scaleY(0.08);
+  }
+}
+.fh-eyes .fh-eye {
+  color: #5eead4;
+}
+.fh-eyes-tag {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: #98a2b3;
+}
+.fh-eyes-read {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.fh-eyes-read b {
+  font-size: 26px;
+  font-weight: 600;
+}
+.fh-eyes-sec {
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #5eead4;
+}
+.fh-eyes-bar {
+  width: 100%;
+  max-width: 320px;
+  height: 4px;
+  border-radius: 2px;
+  background: #2a3448;
+  overflow: hidden;
+}
+.fh-eyes-bar span {
+  display: block;
+  height: 100%;
+  background: #5eead4;
+  transition: width 0.2s linear;
+}
+/* thẻ trong pha nghỉ của Tập trung */
+.fh-eye-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--rest) 35%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rest) 6%, transparent);
+}
+.fh-eye-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+}
+.fh-eye-card-text > span:not(.fh-muted) {
+  color: var(--muted);
+}
+.fh-eye-card-ctl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fh-fc-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.fh-fc-set-note {
+  display: block;
+  font-size: 12px;
+}
+/* thẻ ở Hôm nay ngay dưới thẻ Bình tĩnh */
+.fh-calm-card:has(+ .fh-eyes-card) {
+  margin-bottom: 10px;
+}
+@media (max-width: 520px) {
+  .fh-eye-card {
+    flex-wrap: wrap;
+  }
+  .fh-eye-card-ctl {
+    flex-direction: row;
+    width: 100%;
+  }
+  .fh-eye-card-ctl .fh-pill {
+    flex: 1;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fh-eye.is-blink .open {
+    animation: none;
+  }
+  .fh-eye .iris {
+    transition: none;
+  }
+}

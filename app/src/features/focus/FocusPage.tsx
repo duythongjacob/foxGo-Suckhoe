@@ -2,18 +2,28 @@
  * Tập trung & nghỉ `#/tap-trung` (PRD-000 mục 3.4) — chép từ FoxGo Mind FM-030 (Pomodoro, trọng tâm là NGHỈ đúng lúc):
  *  - Vòng đếm ngược + 3 pha (tập trung / nghỉ ngắn / nghỉ dài), ô "Đang làm gì…" tùy chọn.
  *  - Pha nghỉ: thẻ gợi ý nghỉ đúng cách (rời màn hình, cử động) — lib/focus.ts BREAK_TIPS.
+ *  - Pha nghỉ: thẻ "Nghỉ mắt 20-20-20" (PRD-004) — 1 chạm mở bài 30 giây / 2 phút (gợi ý 2 phút khi nghỉ dài), số
+ *    lần nghỉ mắt hôm nay; cài đặt có công tắc nhắc nghỉ mắt giữa phiên (app/FocusTimer.tsx).
  *  - Giới hạn lành mạnh mỗi ngày: gần chạm → nhắc nhẹ; vượt → khuyên dừng hẳn.
  *  - 7 ngày gần nhất (phút tập trung, vạch giới hạn) + cài đặt.
  * Khác Mind: phiên đủ giờ còn ghi thành phiên tập `focus` (Hôm nay, chuỗi ngày — app/FocusTimer.tsx); khung trang
  * theo Fox.SứcKhỏe. Đồng hồ chạy ngầm ở app/FocusTimer.tsx; viên đồng hồ trên thanh trên ở app/FocusClock.tsx.
  * Tài liệu: docs/features/tap-trung.md.
  */
-import { CaretRightOutlined, PauseOutlined, ReloadOutlined, StepForwardOutlined } from '@ant-design/icons'
+import {
+  CaretRightOutlined,
+  EyeOutlined,
+  PauseOutlined,
+  ReloadOutlined,
+  StepForwardOutlined,
+} from '@ant-design/icons'
 import { Alert, Input, InputNumber, Segmented, Switch } from 'antd'
 import type { ReactNode } from 'react'
 import { AmbientInline } from '@/app/AmbientButton'
+import { openEyes, useEyesLog } from '@/app/eyesStore'
 import { setFocus, setFocusSettings, useFocus, useFocusLog, useFocusSettings, useNow } from '@/app/focusStore'
 import { useUser } from '@/app/userContext'
+import EyeIcon from '@/components/EyeIcon'
 import PageHeader from '@/components/PageHeader'
 import { fromIso, WEEKDAY } from '@/lib/dates'
 import {
@@ -36,6 +46,32 @@ import {
 } from '@/lib/focus'
 
 const PHASES: Phase[] = ['focus', 'short', 'long']
+
+/** Thẻ nghỉ mắt trong pha nghỉ (PRD-004 mục 3.1) — nghỉ dài thì bài 2 phút là nút chính */
+function EyeCard({ long, count }: { long: boolean; count: number }) {
+  return (
+    <div className="fh-eye-card" role="group" aria-label="Nghỉ mắt 20-20-20">
+      <EyeIcon look="far" size={56} />
+      <div className="fh-eye-card-text">
+        <b>Nghỉ mắt 20-20-20</b>
+        <span>Nhìn xa khoảng 6 mét trong 20 giây rồi chớp mắt chậm.</span>
+        {count > 0 && <span className="fh-muted fh-small">Đã nghỉ mắt {count} lần hôm nay.</span>}
+      </div>
+      <div className="fh-eye-card-ctl">
+        <button
+          type="button"
+          className={`fh-pill${long ? '' : ' primary'}`}
+          onClick={() => openEyes('quick')}
+        >
+          <EyeOutlined /> <span>30 giây</span>
+        </button>
+        <button type="button" className={`fh-pill${long ? ' primary' : ''}`} onClick={() => openEyes('long')}>
+          <span>2 phút</span>
+        </button>
+      </div>
+    </div>
+  )
+}
 
 /** Vòng tiến độ SVG (mảnh, kiểu đồng hồ) */
 function Ring({ value, phase, children }: { value: number; phase: Phase; children: ReactNode }) {
@@ -96,6 +132,7 @@ export default function FocusPage() {
   const p = useFocus()
   const cfg = useFocusSettings()
   const log = useFocusLog()
+  const eyes = useEyesLog()[today] ?? 0
   const running = isRunning(p)
   const now = useNow(running)
   const todayMin = log[today] ?? 0
@@ -116,7 +153,11 @@ export default function FocusPage() {
     <div className="fh-page">
       <PageHeader
         title="Tập trung"
-        lead={todayMin ? `Hôm nay đã tập trung ${hm(todayMin)}.` : 'Tập trung từng phiên, nghỉ cho thật — não cần nhịp nghỉ để giữ sức.'}
+        lead={
+          todayMin
+            ? `Hôm nay đã tập trung ${hm(todayMin)}.`
+            : 'Tập trung từng phiên, nghỉ cho thật — não cần nhịp nghỉ để giữ sức.'
+        }
       />
 
       {level === 'over' && (
@@ -129,7 +170,12 @@ export default function FocusPage() {
         />
       )}
       {level === 'near' && !onBreak && (
-        <Alert type="info" showIcon className="fh-fc-alert" message="Sắp chạm giới hạn trong ngày — phiên này có thể là phiên cuối." />
+        <Alert
+          type="info"
+          showIcon
+          className="fh-fc-alert"
+          message="Sắp chạm giới hạn trong ngày — phiên này có thể là phiên cuối."
+        />
       )}
 
       <div className="fh-train-grid">
@@ -178,11 +224,19 @@ export default function FocusPage() {
               <ReloadOutlined /> <span>Đặt lại</span>
             </button>
             {running ? (
-              <button type="button" className="fh-pill primary" onClick={() => setFocus(pause(p, Date.now()))}>
+              <button
+                type="button"
+                className="fh-pill primary"
+                onClick={() => setFocus(pause(p, Date.now()))}
+              >
                 <PauseOutlined /> <span>Tạm dừng</span>
               </button>
             ) : (
-              <button type="button" className="fh-pill primary" onClick={() => setFocus(start(p, Date.now()))}>
+              <button
+                type="button"
+                className="fh-pill primary"
+                onClick={() => setFocus(start(p, Date.now()))}
+              >
                 <CaretRightOutlined /> <span>{isActive(p) ? 'Tiếp tục' : 'Bắt đầu'}</span>
               </button>
             )}
@@ -197,13 +251,17 @@ export default function FocusPage() {
           </div>
 
           {onBreak ? (
-            <div className="fh-fc-tip" role="note">
-              <b>{tip.title}</b>
-              <span>{tip.text}</span>
-            </div>
+            <>
+              <EyeCard long={p.phase === 'long'} count={eyes} />
+              <div className="fh-fc-tip" role="note">
+                <b>{tip.title}</b>
+                <span>{tip.text}</span>
+              </div>
+            </>
           ) : (
             <div className="fh-fc-hint">
               <AmbientInline />
+              {eyes > 0 && <span className="fh-muted fh-small">Đã nghỉ mắt {eyes} lần hôm nay.</span>}
             </div>
           )}
         </section>
@@ -241,9 +299,27 @@ export default function FocusPage() {
               Cài đặt
             </h3>
             <div className="fh-fc-sets">
-              <Num label="Tập trung (phút)" value={cfg.focus} min={5} max={90} onChange={(v) => setCfg({ focus: v })} />
-              <Num label="Nghỉ ngắn (phút)" value={cfg.short} min={1} max={30} onChange={(v) => setCfg({ short: v })} />
-              <Num label="Nghỉ dài (phút)" value={cfg.long} min={5} max={60} onChange={(v) => setCfg({ long: v })} />
+              <Num
+                label="Tập trung (phút)"
+                value={cfg.focus}
+                min={5}
+                max={90}
+                onChange={(v) => setCfg({ focus: v })}
+              />
+              <Num
+                label="Nghỉ ngắn (phút)"
+                value={cfg.short}
+                min={1}
+                max={30}
+                onChange={(v) => setCfg({ short: v })}
+              />
+              <Num
+                label="Nghỉ dài (phút)"
+                value={cfg.long}
+                min={5}
+                max={60}
+                onChange={(v) => setCfg({ long: v })}
+              />
               <Num
                 label="Số phiên trước nghỉ dài"
                 value={cfg.rounds}
@@ -262,6 +338,15 @@ export default function FocusPage() {
               <label className="fh-fc-set">
                 <span>Âm báo hết giờ</span>
                 <Switch size="small" checked={cfg.sound} onChange={(v) => setCfg({ sound: v })} />
+              </label>
+              <label className="fh-fc-set">
+                <span>
+                  Nhắc nghỉ mắt mỗi 20 phút
+                  <small className="fh-muted fh-fc-set-note">
+                    Khi phiên tập trung từ 30 phút, đồng hồ vẫn chạy
+                  </small>
+                </span>
+                <Switch size="small" checked={cfg.eyeNudge} onChange={(v) => setCfg({ eyeNudge: v })} />
               </label>
             </div>
           </section>

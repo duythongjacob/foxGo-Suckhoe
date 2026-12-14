@@ -9,6 +9,8 @@ Tập trung từng phiên và nghỉ cho thật — chép "Tập trung & nghỉ"
 - 3 pha: Tập trung / Nghỉ ngắn / Nghỉ dài; vòng đếm ngược, chấm phiên trong chu kỳ, ô "Đang làm gì…".
 - Pha nghỉ: thẻ gợi ý nghỉ đúng cách. Hết giờ: âm báo, lời nhắc, sang pha kế nhưng chờ bấm Bắt đầu.
 - Giới hạn mỗi ngày: gần chạm → nhắc; vượt → khuyên dừng hẳn. 7 ngày gần đây + cài đặt thời lượng.
+- Pha nghỉ: thẻ **Nghỉ mắt 20-20-20** (bài 30 giây / 2 phút); cài đặt có công tắc nhắc nghỉ mắt mỗi 20 phút trong
+  phiên ≥ 30 phút (mặc định tắt) — xem [nghi-mat.md](nghi-mat.md).
 - Viên đồng hồ trên thanh trên khi đang chạy; tiêu đề tab "12:34 · Tập trung". Chạy tiếp khi chuyển trang / tải lại.
 
 ## Quy tắc nghiệp vụ
@@ -38,3 +40,4 @@ Tập trung từng phiên và nghỉ cho thật — chép "Tập trung & nghỉ"
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
 | 14/12/2026 | 0.1.0 | Bản đầu |
+| 14/12/2026 | 0.2.0 | Thẻ nghỉ mắt trong pha nghỉ, công tắc nhắc nghỉ mắt (FH-003) |

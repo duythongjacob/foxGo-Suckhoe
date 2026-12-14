@@ -5,18 +5,30 @@
  *    ngày), âm báo nhẹ, lời nhắc, chuyển pha (chưa tự chạy — chờ người dùng bấm, tránh đếm khi đã rời máy).
  *  - Hết phiên mà hôm nay đã chạm giới hạn lành mạnh → lời nhắc dừng hẳn (chống kiệt sức).
  *  - Tiêu đề tab hiện "12:34 · Tập trung" khi đang chạy.
+ *  - Bật "Nhắc nghỉ mắt" (PRD-004): pha tập trung ≥ 30 phút tới mốc 20 / 40… phút → tiếng tít nhẹ + lời nhắc góc
+ *    màn hình có nút mở bài 30 giây. Đồng hồ tập trung KHÔNG dừng. Mốc ghi ở app/eyesStore.ts → nhiều tab không nhắc trùng.
  * Kho trạng thái: app/focusStore.ts. Hàm thời gian: lib/focus.ts. Tài liệu: docs/features/tap-trung.md.
  */
-import { App as AntApp } from 'antd'
+import { App as AntApp, Button } from 'antd'
 import { useEffect, useRef } from 'react'
+import { eyeNudge } from '@/lib/eyes'
 import { capLevel, finishIfDue, hm, isRunning, leftMs, mmss, PHASE_LABEL } from '@/lib/focus'
-import { chime } from './chime'
-import { freshFocus, logMinutes, setFocus, useFocus, useFocusLog, useFocusSettings, useNow } from './focusStore'
+import { chime, tick } from './chime'
+import { nudgeMark, openEyes, setNudgeMark } from './eyesStore'
+import {
+  freshFocus,
+  logMinutes,
+  setFocus,
+  useFocus,
+  useFocusLog,
+  useFocusSettings,
+  useNow,
+} from './focusStore'
 import { useUser } from './userContext'
 
 export default function FocusTimer() {
   const { today, addSession } = useUser()
-  const { message } = AntApp.useApp()
+  const { message, notification } = AntApp.useApp()
   const p = useFocus()
   const cfg = useFocusSettings()
   const log = useFocusLog()
@@ -55,6 +67,35 @@ export default function FocusTimer() {
         6,
       )
   }, [now, p, cfg, today, log, message, addSession])
+
+  // nhắc nghỉ mắt giữa phiên tập trung dài (đồng hồ vẫn chạy)
+  useEffect(() => {
+    if (!cfg.eyeNudge || !isRunning(p) || p.startedAt === null) return
+    const r = eyeNudge(p, now, nudgeMark(p.startedAt))
+    if (r.mark === nudgeMark(p.startedAt)) return
+    setNudgeMark(p.startedAt, r.mark)
+    if (!r.fire) return
+    if (cfg.sound) tick(520)
+    notification.info({
+      key: 'fh-eye-nudge',
+      message: 'Nhìn xa 20 giây nhé',
+      description: 'Mắt đã nhìn màn hình 20 phút. Đồng hồ tập trung vẫn chạy.',
+      placement: 'bottomRight',
+      duration: 20,
+      actions: (
+        <Button
+          type="primary"
+          size="small"
+          onClick={() => {
+            notification.destroy('fh-eye-nudge')
+            openEyes('quick')
+          }}
+        >
+          Bắt đầu
+        </Button>
+      ),
+    })
+  }, [now, p, cfg, notification])
 
   // tiêu đề tab: "12:34 · Tập trung" khi đang chạy, trả lại tên app khi dừng
   useEffect(() => {

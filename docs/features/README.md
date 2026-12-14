@@ -10,6 +10,7 @@
 | Vận động — thể dục, cơ bụng, giãn cơ | [van-dong.md](van-dong.md) | Đang chạy (test) |
 | Giảm stress — Bình tĩnh, thả lỏng cơ, quét cơ thể, 5-4-3-2-1 | [giam-stress.md](giam-stress.md) | Đang chạy (test) |
 | Tập trung (Pomodoro) | [tap-trung.md](tap-trung.md) | Đang chạy (test) |
+| Nghỉ mắt 20-20-20 | [nghi-mat.md](nghi-mat.md) | Đang làm (FH-003) |
 | Nhạc thư giãn + nhạc trên máy | [nhac-thu-gian.md](nhac-thu-gian.md) | Đang chạy (test) |
 | Nhật ký sức khỏe | [nhat-ky.md](nhat-ky.md) | Đang chạy (test) |
 | Lịch sử | [lich-su.md](lich-su.md) | Đang chạy (test) |

@@ -9,6 +9,7 @@ Mở app là thấy hôm nay đã tập gì, còn thiếu gì, và vào bài tro
 - Lời chào theo giờ + tên, chấm "thở" (đạt đủ 4 mục tiêu → quầng rộng), chip chuỗi ngày.
 - 4 thẻ mục tiêu (vòng tiến độ): Kegel x/3 hiệp, Meditation phút, Vận động phút (PRD-001), Tập trung phút — bấm
   vào là tới trang bài. Máy tính 4 cột, ≤ 860px 2 cột, ≤ 640px 1 cột.
+- Thẻ **Nghỉ mắt 20 giây** dưới thẻ Bình tĩnh: 1 chạm mở bài 30 giây, hiện số lần hôm nay ([nghi-mat.md](nghi-mat.md)).
 - "Hôm nay đã tập": danh sách phiên (giờ, thời lượng, "chưa xong"). Thẻ Nhật ký: đã ghi / chưa ghi hôm nay.
 - "Sửa mục tiêu": hộp thoại 4 ô số (giới hạn trong `GOAL_LIMITS`).
 
@@ -39,3 +40,4 @@ Mở app là thấy hôm nay đã tập gì, còn thiếu gì, và vào bài tro
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
 | 14/12/2026 | 0.1.0 | Bản đầu |
+| 14/12/2026 | 0.2.0 | Thẻ Nghỉ mắt 20 giây (FH-003) |
