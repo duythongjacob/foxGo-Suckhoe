@@ -4,6 +4,10 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer. Mã vi
 
 ## [Chưa phát hành]
 
+_(chưa có thay đổi)_
+
+## [0.1.0] - 2026-12-14
+
 ### Thêm
 - FH-001 Vận động (PRD-001): trang `#/van-dong` — 24 động tác có hình động tự vẽ (bụng, chân · mông, giãn cơ),
   4 buổi có sẵn (Cơ bụng 7 phút, Toàn thân 10 phút, Sáng dậy 5 phút, Giãn cơ văn phòng 5 phút) mức Dễ / Vừa, màn tập
