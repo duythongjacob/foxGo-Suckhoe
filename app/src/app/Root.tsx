@@ -23,6 +23,7 @@ import HomePage from '@/features/home/HomePage'
 import { href, NAV, type RouteName } from '@/lib/route'
 import { accentColor } from '@/lib/settings'
 import FocusTimer from './FocusTimer'
+import WaterTimer from './WaterTimer'
 import { useIsMobile, useRoute } from './hooks'
 import SettingsDrawer from './SettingsDrawer'
 import SettingsProvider from './SettingsProvider'
@@ -220,6 +221,7 @@ function Shell() {
       {mobile && <BottomNav current={route.name} />}
       <SettingsDrawer mobile={mobile} />
       <FocusTimer />
+      <WaterTimer />
       <CalmHost />
       <EyesHost />
     </div>

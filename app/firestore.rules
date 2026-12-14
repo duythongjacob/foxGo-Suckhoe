@@ -46,6 +46,8 @@ service cloud.firestore {
         && optStr(request.resource.data, 'sleepFrom', 5)
         && optStr(request.resource.data, 'sleepTo', 5)
         && optNum(request.resource.data, 'waterCups', 0, 30)
+        // giờ từng ly uống (PRD-006): danh sách ≤ 30 mốc
+        && (!('waterAt' in request.resource.data) || (request.resource.data.waterAt is list && request.resource.data.waterAt.size() <= 30))
         && optNum(request.resource.data, 'weightKg', 20, 300)
         && optNum(request.resource.data, 'mood', 1, 5)
         // đánh giá ngày 1–10 (PRD-005)

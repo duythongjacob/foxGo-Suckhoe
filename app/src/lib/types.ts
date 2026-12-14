@@ -36,6 +36,8 @@ export interface JournalEntry {
   /** Giờ dậy 'HH:mm' */
   sleepTo?: string
   waterCups?: number
+  /** Giờ từng ly bấm nút Uống (ms, tăng dần, ≤ 30, không nhiều hơn waterCups) — PRD-006 lib/water.ts */
+  waterAt?: number[]
   weightKg?: number
   /** Tâm trạng 1 (tệ) – 5 (rất tốt) */
   mood?: number

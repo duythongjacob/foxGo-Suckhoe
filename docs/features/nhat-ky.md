@@ -40,3 +40,4 @@ Mỗi tối ghi nhanh (≤ 30 giây) giấc ngủ, nước, cân nặng, tâm tr
 |---|---|---|
 | 14/12/2026 | 0.1.0 | Bản đầu |
 | 14/12/2026 | 0.2.0 | Mục Hôm nay thế nào? 1–10, tâm trạng tự tính từ điểm ngày (FH-011) |
+| 14/12/2026 | 0.2.0 | Ô Nước dùng chung với nút giọt nước trên thanh trên; thêm `waterAt` giờ từng ly (FH-004) |
