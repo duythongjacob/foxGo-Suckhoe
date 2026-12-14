@@ -1,0 +1,39 @@
+# Nhật ký sức khỏe
+
+> Mã: `FH-000` · PRD: [000-khoi-tao](../product/prd/000-khoi-tao.md) · Cập nhật: 14/12/2026 · Trạng thái: Đang làm
+
+## Mục đích
+Mỗi tối ghi nhanh (≤ 30 giây) giấc ngủ, nước, cân nặng, tâm trạng để thấy xu hướng.
+
+## Cách dùng / hành vi
+- Lùi / tới ngày để ghi bù (không tới quá hôm nay). Ô nào cũng tùy chọn: giờ đi ngủ – thức dậy (tự tính số giờ, qua
+  nửa đêm), số ly nước (nút − / +), cân nặng (kg, 1 chữ số thập phân), tâm trạng 1–5 (bấm lại để bỏ chọn), ghi chú.
+- Nút Lưu chỉ sáng khi có thay đổi. Chưa đăng nhập → hỏi đăng nhập (dữ liệu nhạy cảm, không lưu tạm trên máy).
+- Xu hướng 7 / 30 ngày: giấc ngủ, nước, tâm trạng (cột, trung bình các ngày có ghi), cân nặng (đường).
+
+## Quy tắc nghiệp vụ
+- Chỉ hiển thị số anh tự ghi; không chấm điểm, không chẩn đoán. Dòng lưu ý: mất ngủ kéo dài, cân nặng đổi nhanh,
+  buồn chán nhiều ngày → nên gặp bác sĩ.
+- Trước khi lưu: bỏ ô trống / sai, kẹp giá trị khớp `firestore.rules` (`cleanEntry`).
+
+## Dữ liệu
+| Dữ liệu | Lưu ở đâu | Khóa / đường dẫn | Ghi chú |
+|---|---|---|---|
+| Nhật ký | Firestore | `users/{uid}/journal/{yyyy-mm-dd}` | ghi đè cả ngày |
+
+## Mã nguồn
+| File | Vai trò |
+|---|---|
+| `src/features/journal/JournalPage.tsx` | trang |
+| `src/lib/journal.ts` | sleepHours, cleanEntry, series, average |
+
+## Kiểm thử
+- `lib.test.ts` (journal). Tay (14/12/2026, 375px): thêm 2 ly nước, Lưu → "đã ghi".
+
+## Giới hạn & việc còn lại
+- Xuất CSV (v0.3).
+
+## Lịch sử
+| Ngày | Phiên bản | Thay đổi |
+|---|---|---|
+| 14/12/2026 | 0.1.0 | Bản đầu |

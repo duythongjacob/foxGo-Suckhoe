@@ -1,0 +1,51 @@
+# Cấu trúc thư mục — Fox.SứcKhỏe
+
+`npm run check:tree` (trong `npm run check`) kiểm tra bảng dưới khớp thư mục thật: thêm/đổi/xóa thư mục → sửa cây + bảng
+cùng commit. ⚙️ = sinh tự động, không commit.
+
+```
+FoxGo_Health/
+  docs/                 tài liệu app
+    features/           mỗi tính năng một file
+    product/            ROADMAP + PRD
+      prd/
+  app/                  mã nguồn web
+    public/             file tĩnh: favicon, icon, manifest, service worker
+      dot/              linh vật chấm (ảnh tĩnh cho icon cài app)
+    scripts/            lệnh Node: check-tree, guard-deploy, release
+    src/
+      app/              gốc, khung, provider, máy nhịp, nhạc thư giãn, đồng hồ tập trung
+      components/       thành phần dùng ≥ 2 nơi
+      data/             mọi lệnh gọi mạng (Firebase) + nguồn dữ liệu giả
+      features/         mỗi trang một thư mục
+        home/  kegel/  breath/  focus/  journal/  history/
+      lib/              hàm thuần + test
+      shared/foxgo/     BẢN CHÉP danh sách app + nút chuyển ứng dụng (FD-017)
+      styles/           CSS token + bố cục
+```
+
+| Thư mục | Chức năng | Ghi chú |
+|---|---|---|
+| `docs/` | Tài liệu app: LUONG_CODE, BAO_TRI, PHONG_CACH, file này | |
+| `docs/features/` | Tài liệu từng tính năng + mục lục README | viết cùng commit với code |
+| `docs/product/` | ROADMAP của app | |
+| `docs/product/prd/` | PRD (000 khởi tạo…) | |
+| `app/` | Dự án Vite: package.json, cấu hình, firebase.json, firestore.rules, CHANGELOG | |
+| `app/public/` | favicon chấm đỏ hồng, icon.svg, manifest.webmanifest, sw.js | phục vụ nguyên văn |
+| `app/public/dot/` | `dot-health.svg` — chấm có quầng sáng | đổi màu từ `dot-muse.svg`; trong app vẽ bằng CSS — `components/HealthDot.tsx` |
+| `app/scripts/` | check-tree.mjs, guard-deploy.mjs, release.mjs | |
+| `app/src/` | main.tsx, env.d.ts | |
+| `app/src/app/` | Root, TopBar, UserProvider, SettingsProvider/Drawer, useRhythm (máy nhịp), ambient + AmbientButton (nhạc), chime (âm báo), focusStore + FocusTimer + FocusClock | |
+| `app/src/components/` | HealthDot, EmptyState, PageHeader, RhythmStage, WeekBars, MedicalNote, MotionRoot + motionPresets | |
+| `app/src/data/` | firebaseSource.ts, demoSource.ts, source.ts, index.ts | chỉ nơi này gọi mạng |
+| `app/src/features/` | Các trang | |
+| `app/src/features/home/` | Hôm nay `#/` | |
+| `app/src/features/kegel/` | Kegel `#/kegel` | nội dung từ artifact "Tập kiểm soát" |
+| `app/src/features/breath/` | Thở & Thiền `#/tho` | |
+| `app/src/features/focus/` | Tập trung `#/tap-trung` | chép FoxGo Mind FM-030 |
+| `app/src/features/journal/` | Nhật ký `#/nhat-ky` | |
+| `app/src/features/history/` | Lịch sử `#/lich-su` | |
+| `app/src/lib/` | types, dates, rhythm, exercises, sessions, journal, ambient, focus, route, settings, theme… + test | không import React/antd |
+| `app/src/shared/` | Chứa bản chép dùng chung | |
+| `app/src/shared/foxgo/` | foxApps.ts, AppSwitcher.tsx… | sửa ở `../shared/foxgo-apps/` rồi sync |
+| `app/src/styles/` | global.css (token), app.css (bố cục) | |

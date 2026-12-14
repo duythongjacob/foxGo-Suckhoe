@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      // Đặt chế độ sáng/tối TRƯỚC khi vẽ để không nháy. Khóa `fh.theme` khớp src/lib/theme.ts (THEME_KEY) — đổi
+      // tên khóa thì đổi cả ở đây. Chỉ đọc localStorage, không gửi gì ra ngoài.
+      ;(function () {
+        var mode = 'system'
+        try {
+          mode = localStorage.getItem('fh.theme') || 'system'
+        } catch (e) {}
+        var dark =
+          mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+      })()
+    </script>
+    <script>
+      // Nền, cỡ chữ, màu nhấn (khóa 'fh.settings', src/lib/settings.ts) và "Chế độ máy tính" (khóa 'fh.desktopMode',
+      // src/lib/desktopMode.ts) — đặt TRƯỚC khi vẽ để không nháy. Safari iOS chỉ đọc thẻ viewport lúc tải trang nên
+      // viewport phải đặt ở đây. Tên khóa + bảng màu có test kiểm (src/lib/settings.test.ts).
+      ;(function () {
+        var el = document.documentElement
+        try {
+          var s = JSON.parse(localStorage.getItem('fh.settings') || '{}') || {}
+          el.setAttribute('data-bg', ['plain', 'dots', 'grid'].indexOf(s.background) >= 0 ? s.background : 'dots')
+          // màu nhấn [sáng, tối] — khớp ACCENTS trong src/lib/settings.ts (test kiểm); rose = mặc định của CSS
+          var acc = {
+            teal: ['#0d9488', '#2dd4bf'],
+            sky: ['#0284c7', '#38bdf8'],
+            indigo: ['#4f46e5', '#818cf8'],
+            violet: ['#7c3aed', '#a78bfa'],
+            amber: ['#d97706', '#fbbf24'],
+          }[s.accent]
+          if (acc) {
+            var a = acc[el.getAttribute('data-theme') === 'dark' ? 1 : 0]
+            el.style.setProperty('--app-accent', a)
+            el.style.setProperty('--fh-pre-accent', a)
+          }
+          var z = { small: 0.92, large: 1.08 }[s.scale]
+          if (z) el.style.setProperty('--ui-scale', String(z))
+          if (s.reduceMotion === true) el.setAttribute('data-motion', 'reduce')
+        } catch (e) {
+          el.setAttribute('data-bg', 'dots')
+        }
+        try {
+          if (localStorage.getItem('fh.desktopMode') === '1') {
+            var m = document.querySelector('meta[name="viewport"]')
+            if (m) m.setAttribute('content', 'width=1280, viewport-fit=cover')
+            el.classList.add('desktop-mode')
+          }
+        } catch (e) {}
+      })()
+    </script>
+    <meta name="theme-color" content="#e11d48" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Favicon = chấm đỏ hồng của Fox.SứcKhỏe (FD-016); icon.svg = linh vật chấm (dot/dot-health.svg) khi cài app -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <meta
+      name="description"
+      content="Fox.SứcKhỏe — tập vài phút mỗi ngày: Kegel, thở & thiền, tập trung, nhạc thư giãn, nhật ký sức khỏe"
+    />
+    <title>Fox.SứcKhỏe</title>
+    <style>
+      /* Màn tải (như FoxGo Mind / Muse): viết sẵn trong HTML nên hiện NGAY cả khi JS chưa tải xong; app vẽ xong thì
+         mờ dần (src/app/preload.ts). Nền trắng + giấy chấm, chấm đỏ hồng "hít vào" một nhịp như quả cầu bài thở.
+         Mã màu khớp token src/styles/global.css (CSS app chưa tải lúc này). */
+      .fhp {
+        --fhp-bg: #ffffff;
+        --fhp-text: #172033;
+        --fhp-dot: rgba(23, 32, 51, 0.09);
+        --fhp-accent: var(--fh-pre-accent, #e11d48);
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background:
+          radial-gradient(var(--fhp-dot) 1px, transparent 1.2px) 0 0 / 28px 28px,
+          var(--fhp-bg);
+        color: var(--fhp-text);
+        font-family:
+          'Be Vietnam Pro',
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        transition:
+          opacity 0.35s ease,
+          visibility 0.35s ease;
+      }
+      :root[data-theme='dark'] .fhp {
+        --fhp-bg: #0d111a;
+        --fhp-text: #e6eaf2;
+        --fhp-dot: rgba(230, 234, 242, 0.07);
+        --fhp-accent: var(--fh-pre-accent, #fb7185);
+      }
+      .fhp.done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .fhp-mark {
+        position: relative;
+        width: 112px;
+        height: 112px;
+        display: grid;
+        place-items: center;
+      }
+      .fhp-mark::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: radial-gradient(
+          closest-side,
+          color-mix(in srgb, var(--fhp-accent) 30%, transparent),
+          color-mix(in srgb, var(--fhp-accent) 10%, transparent) 55%,
+          transparent
+        );
+        animation: fhp-breathe 1.4s ease-in-out both;
+      }
+      .fhp-mark::after {
+        content: '';
+        position: relative;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 38% 34%,
+          color-mix(in srgb, var(--fhp-accent) 55%, #fff),
+          color-mix(in srgb, var(--fhp-accent) 70%, #000) 75%
+        );
+        box-shadow: 0 0 24px color-mix(in srgb, var(--fhp-accent) 45%, transparent);
+      }
+      .fhp-name {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .fhp-name b {
+        color: var(--fhp-accent);
+      }
+      @keyframes fhp-breathe {
+        from {
+          transform: scale(0.6);
+          opacity: 0.4;
+        }
+        to {
+          transform: scale(1.05);
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fhp-mark::before {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="fh-preload" class="fhp" role="status" aria-label="Đang tải Fox.SứcKhỏe">
+      <div class="fhp-mark" aria-hidden="true"></div>
+      <div class="fhp-name" aria-hidden="true"><b>SứcKhỏe</b></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

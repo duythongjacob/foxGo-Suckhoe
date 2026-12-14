@@ -1,0 +1,43 @@
+# Kegel
+
+> Mã: `FH-000` · PRD: [000-khoi-tao](../product/prd/000-khoi-tao.md) · Cập nhật: 14/12/2026 · Trạng thái: Đang làm
+
+## Mục đích
+Đồng hồ dẫn siết / thả cơ sàn chậu, chuyển nguyên nội dung artifact "Tập kiểm soát" của anh.
+
+## Cách dùng / hành vi
+- 6 bài: Cơ bản 3/3s ×10 · Trung bình 5/5s ×10 · Nâng cao 10/10s ×10 · Nhanh 1/1s ×20 · Thả lỏng hít 5 / thở ra 5 ×8 ·
+  Thở 4/6s ×8. Mô tả từng bài dưới quả cầu.
+- Âm báo: siết 660 Hz + rung, thả 440 Hz; xong "ting ting". Nút loa (phím M) bật / tắt âm.
+- Bên phải: vòng x/3 hiệp hôm nay, ngày liên tiếp, số hiệp 90 ngày, biểu đồ 7 ngày.
+- Dưới: Lộ trình 8 tuần · Kỹ thuật kiểm soát (Dừng – bắt đầu, Ép tay, Tập trung tâm trí) · Tập đúng cách · Khi nào nên
+  gặp bác sĩ.
+- Phím tắt: Space bắt đầu / tạm dừng · R làm lại · M âm báo · 1–6 chọn bài · ← → bài trước / sau · ? bảng phím · Esc
+  đóng. Bỏ qua khi đang gõ chữ hoặc giữ Ctrl / Alt.
+
+## Quy tắc nghiệp vụ
+- Nội dung chữ giữ nguyên artifact (anh chọn 14/12/2026). Mục tiêu mặc định 3 hiệp / ngày như artifact.
+- Khác artifact: lưu theo tài khoản (đồng bộ máy), font từ máy, phiên dở ≥ 30 giây vẫn ghi "chưa xong".
+- Không có dòng chung "App chỉ hỗ trợ tập luyện…" (anh bỏ 14/12/2026); mục "Khi nào nên gặp bác sĩ" vẫn giữ.
+
+## Dữ liệu
+| Dữ liệu | Lưu ở đâu | Khóa / đường dẫn | Ghi chú |
+|---|---|---|---|
+| Phiên | Firestore | `sessions` `kind: 'kegel'`, `exercise`: basic/mid/adv/quick/relax/breath | |
+
+## Mã nguồn
+| File | Vai trò |
+|---|---|
+| `src/features/kegel/KegelPage.tsx` | trang, phím tắt |
+| `src/lib/exercises.ts` | KEGEL, KEGEL_PATH, KEGEL_TECHNIQUES, KEGEL_HOW, KEGEL_DOCTOR |
+
+## Kiểm thử
+- `lib.test.ts` (exercises: đủ 6 bài, thời lượng). Tay: bài Cơ bản chạy đúng nhịp, phím 4 + Space đổi bài và bắt đầu.
+
+## Giới hạn & việc còn lại
+- Không chẩn đoán; dấu hiệu bất thường → mục "Khi nào nên gặp bác sĩ".
+
+## Lịch sử
+| Ngày | Phiên bản | Thay đổi |
+|---|---|---|
+| 14/12/2026 | 0.1.0 | Bản đầu |
