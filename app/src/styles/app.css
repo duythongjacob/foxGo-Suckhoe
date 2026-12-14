@@ -650,22 +650,44 @@ kbd {
   }
 }
 .fh-nav a {
+  position: relative;
   padding: 6px 12px;
-  border-radius: 999px;
   color: var(--muted);
   font-weight: 500;
   white-space: nowrap;
+  transition: color 0.15s;
+}
+/* trang đang mở: vạch mảnh gradient màu nhấn mờ hai đầu dưới chữ (anh chọn 14/12/2026, thay nền viên thuốc xám);
+   rê chuột: vạch nhạt hiện ra */
+.fh-nav a::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--app-accent) 30%, #fb7185 70%, transparent);
+  opacity: 0;
+  transform: scaleX(0.4);
   transition:
-    color 0.15s,
-    background-color 0.15s;
+    opacity 0.2s,
+    transform 0.25s var(--ease-out);
 }
 .fh-nav a:hover {
   color: var(--text);
 }
+.fh-nav a:hover::after {
+  opacity: 0.35;
+  transform: scaleX(0.7);
+}
 .fh-nav a[aria-current='page'] {
   color: var(--text);
-  background: var(--primary-soft);
   font-weight: 600;
+}
+.fh-nav a[aria-current='page']::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 .fh-icon-btn {
   position: relative;
