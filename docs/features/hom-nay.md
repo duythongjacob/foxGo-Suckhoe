@@ -9,9 +9,12 @@ Mở app là thấy hôm nay đã tập gì, còn thiếu gì, và vào bài tro
 - Lời chào theo giờ + tên, chấm "thở" (đạt đủ 4 mục tiêu → quầng rộng), chip chuỗi ngày.
 - 4 thẻ mục tiêu (vòng tiến độ): Kegel x/3 hiệp, Meditation phút, Vận động phút (PRD-001), Tập trung phút — bấm
   vào là tới trang bài. Máy tính 4 cột, ≤ 860px 2 cột, ≤ 640px 1 cột.
-- **Nghỉ nhanh**: 2 ô cạnh nhau (điện thoại ≤ 640px xếp dọc), một chạm mở bài: **Bình tĩnh** 2 phút (PRD-002) và
-  **Nghỉ mắt 20-20-20** 30 giây + số lần hôm nay ([nghi-mat.md](nghi-mat.md)). Mỗi ô một màu dịu (xanh ngọc / xanh trời).
-- Thẻ **Hôm nay thế nào?**: chấm 4 tiêu chí 1–10, lưu ngay vào Nhật ký của ngày, link Báo cáo ([danh-gia-ngay.md](danh-gia-ngay.md)).
+- Thẻ **Hôm nay thế nào?** ngay dưới lời chào (gộp chấm ngày + Nghỉ nhanh cho gọn, anh yêu cầu 14/12/2026):
+  - trái: chấm 4 tiêu chí 1–10 (2×2, ≤ 860px 1 cột), lưu ngay vào Nhật ký của ngày; điểm ngày + mức hiện ngay cạnh tiêu
+    đề, link Báo cáo ([danh-gia-ngay.md](danh-gia-ngay.md));
+  - phải (cột 300px, nền nhạt): **Nghỉ nhanh** 2 ô một chạm — **Bình tĩnh** 2 phút (PRD-002) và **Nghỉ mắt 20-20-20**
+    30 giây + số lần hôm nay ([nghi-mat.md](nghi-mat.md)), thời lượng ở dòng phụ. ≤ 1200px cột này xuống dưới, 2 ô cạnh
+    nhau; ≤ 640px xếp dọc.
 - "Hôm nay đã tập": danh sách phiên (giờ, thời lượng, "chưa xong"). Thẻ Nhật ký: đã ghi / chưa ghi hôm nay.
 - "Sửa mục tiêu": hộp thoại 4 ô số (giới hạn trong `GOAL_LIMITS`).
 
@@ -44,3 +47,4 @@ Mở app là thấy hôm nay đã tập gì, còn thiếu gì, và vào bài tro
 | 14/12/2026 | 0.1.0 | Bản đầu |
 | 14/12/2026 | 0.2.0 | Thẻ Hôm nay thế nào? (FH-011) |
 | 14/12/2026 | 0.2.0 | Ô Nghỉ nhanh: Bình tĩnh + Nghỉ mắt cạnh nhau, thay 2 thẻ to xếp chồng (FH-003) |
+| 14/12/2026 | 0.2.0 | Gộp Nghỉ nhanh vào thẻ Hôm nay thế nào?, điểm ngày lên đầu thẻ (FH-011) |

@@ -37,7 +37,7 @@ Mỗi ngày chấm nhanh 4 tiêu chí, ra một điểm ngày dễ so, và xem x
 | `src/components/DayRating.tsx` | bộ chấm 4 × 10 + dòng kết quả |
 | `src/components/TrendChart.tsx` | biểu đồ xu hướng SVG có tooltip; khung = bề ngang thật của thẻ (ResizeObserver), cao 260px → chữ trục luôn 11px |
 | `src/features/report/ReportPage.tsx` | trang báo cáo |
-| `src/features/home/HomePage.tsx` (`TodayRating`), `src/features/journal/JournalPage.tsx` | lối chấm |
+| `src/features/home/HomePage.tsx` (`TodayCheckin`, dùng `DayResult` gọn trên đầu thẻ), `src/features/journal/JournalPage.tsx` | lối chấm |
 | `firestore.rules`, `src/lib/journal.ts` (`cleanEntry`) | kiểm / dọn trường mới |
 
 ## Kiểm thử
