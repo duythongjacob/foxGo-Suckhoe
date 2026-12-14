@@ -1,7 +1,7 @@
 /**
  * Thanh trên (khung chép từ FoxGo Muse): chấm linh vật + chữ "SứcKhỏe" (anh bỏ "Fox." 14/12/2026) về Hôm nay · thanh trang (máy tính; điện
  * thoại dùng thanh dưới — app/Root.tsx BottomNav) · viên đồng hồ Tập trung khi đang chạy · nút Bình tĩnh (PRD-002) · nút nhạc thư giãn · nút chuyển
- * ứng dụng FoxGo (FD-017) · giọt nước uống nước (PRD-006, app/WaterButton.tsx) · bánh răng Cài đặt · tài khoản (tên, Lịch sử, Đăng xuất). Tài liệu: docs/features/khung-app.md.
+ * ứng dụng FoxGo (FD-017) · kính lúp tìm kiếm (PRD-007) · giọt nước uống nước (PRD-006, app/WaterButton.tsx) · bánh răng Cài đặt · tài khoản (tên, Lịch sử, Đăng xuất). Tài liệu: docs/features/khung-app.md.
  */
 import {
   AppstoreOutlined,
@@ -11,10 +11,12 @@ import {
   HistoryOutlined,
   LineChartOutlined,
   LogoutOutlined,
+  SearchOutlined,
   SettingOutlined,
 } from '@ant-design/icons'
 import { Avatar, Button, Dropdown, Tag, Tooltip } from 'antd'
 import HealthDot from '@/components/HealthDot'
+import { openSearch } from './searchStore'
 import WaterButton from './WaterButton'
 import { isTestEnv } from '@/data'
 import { href, NAV, type RouteName } from '@/lib/route'
@@ -55,6 +57,11 @@ export default function TopBar({ mobile, current }: { mobile: boolean; current: 
 
         <div className="fh-top-actions">
           <FocusClock />
+          <Tooltip title="Tìm kiếm (Ctrl+K hoặc /)">
+            <button type="button" className="fh-icon-btn" aria-label="Tìm kiếm" onClick={openSearch}>
+              <SearchOutlined />
+            </button>
+          </Tooltip>
           <WaterButton compact={mobile} />
           <Tooltip title="Bình tĩnh — thở 2 phút (phím B)">
             <button

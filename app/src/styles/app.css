@@ -3286,3 +3286,92 @@ kbd {
   align-self: flex-start;
   font-size: 13px;
 }
+
+/* thẻ được mở từ tìm kiếm (PRD-007) — nháy viền một lần */
+.fh-card.is-flash {
+  animation: fh-flash 1.6s ease;
+}
+@keyframes fh-flash {
+  0%,
+  60% {
+    box-shadow: 0 0 0 2px var(--rest);
+  }
+  100% {
+    box-shadow: var(--shadow);
+  }
+}
+
+/* ---------- Tìm kiếm Ctrl+K (PRD-007, kiểu bảng lệnh FoxGo Work) ---------- */
+.fh-search .ant-modal-content {
+  padding: 12px;
+}
+.fh-search-list {
+  max-height: min(60vh, 460px);
+  margin: 10px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.fh-search-list li[role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.fh-search-list li.is-sel {
+  background: var(--primary-soft);
+}
+.fh-search-group {
+  padding: 10px 10px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fh-search-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--rest);
+  background: color-mix(in srgb, var(--rest) 10%, transparent);
+}
+.fh-search-label {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fh-search-sub {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+.fh-search-empty {
+  margin: 14px 4px;
+  color: var(--muted);
+}
+.fh-search-foot {
+  margin: 8px 4px 0;
+}
+@media (max-width: 520px) {
+  .fh-search-sub {
+    display: none;
+  }
+  .fh-search-label {
+    max-width: none;
+  }
+}

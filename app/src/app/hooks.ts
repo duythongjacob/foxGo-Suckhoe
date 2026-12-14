@@ -44,3 +44,20 @@ export function useMedia(q: string): boolean {
 export function useIsMobile(max = 640): boolean {
   return useMedia(`(max-width: ${max}px)`)
 }
+
+/** Tham số sau `?` của hash (`#/kegel?bai=mid` → hashParam('bai') = 'mid') — kết quả tìm kiếm mở thẳng bài (PRD-007) */
+export function hashParam(key: string): string | null {
+  const q = location.hash.split('?')[1]
+  return q ? new URLSearchParams(q).get(key) : null
+}
+
+/** Như hashParam nhưng cập nhật khi hash đổi (tìm kiếm khi đang ở chính trang đó) */
+export function useHashParam(key: string): string | null {
+  const [v, setV] = useState(() => hashParam(key))
+  useEffect(() => {
+    const on = () => setV(hashParam(key))
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [key])
+  return v
+}

@@ -18,5 +18,6 @@
 | Lịch sử | [lich-su.md](lich-su.md) | Đang chạy (test) |
 | Đăng nhập & đồng bộ | [dang-nhap.md](dang-nhap.md) | Đã đẩy rules 14/12/2026, chờ anh thử đăng nhập |
 | Cài đặt | [cai-dat.md](cai-dat.md) | Đang chạy (test) |
+| Tìm kiếm Ctrl+K | [tim-kiem.md](tim-kiem.md) | Đang làm (FH-012) |
 
 "(test)" = đã chạy trên môi trường test `dev:test` (:5178), chưa chạy bản thật vì chưa có Firebase.

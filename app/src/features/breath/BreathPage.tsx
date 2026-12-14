@@ -9,9 +9,10 @@
  */
 import { CaretRightOutlined, PauseOutlined, ReloadOutlined } from '@ant-design/icons'
 import { Segmented, Tooltip } from 'antd'
-import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { AmbientInline } from '@/app/AmbientButton'
 import { bell, buzz, chime, tick } from '@/app/chime'
+import { useHashParam } from '@/app/hooks'
 import { useSettings } from '@/app/settingsStore'
 import { useRhythm, useSaveOnLeave } from '@/app/useRhythm'
 import { useUser } from '@/app/userContext'
@@ -21,7 +22,7 @@ import RhythmStage from '@/components/RhythmStage'
 import WeekBars from '@/components/WeekBars'
 import { mmss } from '@/lib/ambient'
 import { lastNDays } from '@/lib/dates'
-import { BREATHS, MEDITATE_INTERVALS, MEDITATE_MINUTES, type Exercise } from '@/lib/exercises'
+import { BREATHS, findBreath, MEDITATE_INTERVALS, MEDITATE_MINUTES, type Exercise } from '@/lib/exercises'
 import { PHASE_FULL, phaseText, totalSec, type RhythmProgram } from '@/lib/rhythm'
 import { RELAX_NAMES, STRESS_SAFETY, stressDrops } from '@/lib/relax'
 import { calmSeries, minutesText } from '@/lib/sessions'
@@ -103,7 +104,9 @@ function Controls({
 function BreathTrainer() {
   const { settings } = useSettings()
   const { addSession } = useUser()
-  const [cur, setCur] = useState<Exercise>(BREATHS[0])
+  // `#/tho?bai=box` (tìm kiếm PRD-007) → mở thẳng bài thở
+  const bai = useHashParam('bai')
+  const [cur, setCur] = useState<Exercise>(() => (bai && findBreath(bai)) || BREATHS[0])
   const run = useRhythm(cur, {
     onPhase: (st) => {
       if (settings.sound) tick(PHASE_FULL[st.phase.kind] ? 560 : 420)
@@ -138,6 +141,13 @@ function BreathTrainer() {
   const st = run.st
   const idle = run.status === 'idle'
   const done = run.status === 'done'
+  // tìm kiếm khi đang ở trang → đổi bài (chỉ khi chưa tập dở)
+  useEffect(() => {
+    const b = bai ? findBreath(bai) : undefined
+    if (b && run.status === 'idle') setCur(b)
+    // chỉ khi tham số đổi
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bai])
   return (
     <section className="fh-trainer" aria-label="Bài thở">
       <div className="fh-chips" role="group" aria-label="Chọn bài thở">
@@ -169,7 +179,11 @@ function BreathTrainer() {
         }
       />
       <p className="fh-trainer-desc">{cur.desc}</p>
-      <Controls status={run.status} onToggle={() => (run.status === 'running' ? run.pause() : run.start())} onReset={stop} />
+      <Controls
+        status={run.status}
+        onToggle={() => (run.status === 'running' ? run.pause() : run.start())}
+        onReset={stop}
+      />
       <div className="fh-trainer-meta">
         <AmbientInline />
       </div>
@@ -243,7 +257,15 @@ function MeditateTrainer() {
         full={run.status === 'running' ? 1 : 0}
         transitionSec={4}
         title={done ? 'Xong' : mmss(left)}
-        sub={idle ? 'Ngồi thẳng, thở tự nhiên' : done ? `${minutes} phút thiền` : run.status === 'paused' ? 'Tạm dừng' : 'Thả lỏng, quay về hơi thở'}
+        sub={
+          idle
+            ? 'Ngồi thẳng, thở tự nhiên'
+            : done
+              ? `${minutes} phút thiền`
+              : run.status === 'paused'
+                ? 'Tạm dừng'
+                : 'Thả lỏng, quay về hơi thở'
+        }
       />
       <div className="fh-trainer-opts">
         <span>Chuông giữa chừng</span>
@@ -256,10 +278,14 @@ function MeditateTrainer() {
         />
       </div>
       <p className="fh-trainer-desc">
-        Tâm trí đi lang thang là bình thường — nhận ra rồi nhẹ nhàng đưa chú ý về hơi thở. Chuông kêu 1 tiếng lúc bắt
-        đầu, 3 tiếng lúc kết thúc.
+        Tâm trí đi lang thang là bình thường — nhận ra rồi nhẹ nhàng đưa chú ý về hơi thở. Chuông kêu 1 tiếng
+        lúc bắt đầu, 3 tiếng lúc kết thúc.
       </p>
-      <Controls status={run.status} onToggle={() => (run.status === 'running' ? run.pause() : run.start())} onReset={stop} />
+      <Controls
+        status={run.status}
+        onToggle={() => (run.status === 'running' ? run.pause() : run.start())}
+        onReset={stop}
+      />
       <div className="fh-trainer-meta">
         <AmbientInline />
       </div>
@@ -267,8 +293,22 @@ function MeditateTrainer() {
   )
 }
 
+/** Chế độ theo tham số tìm kiếm: bài thở → Thở có nhịp, bài thả lỏng → Thả lỏng, `che-do=thien` → Thiền hẹn giờ */
+function modeOf(bai: string | null, cheDo: string | null): Mode | null {
+  if (cheDo === 'thien') return 'meditate'
+  if (bai && findBreath(bai)) return 'breath'
+  if (bai && bai in RELAX_NAMES) return 'relax'
+  return null
+}
+
 export default function BreathPage() {
-  const [mode, setMode] = useState<Mode>('breath')
+  const bai = useHashParam('bai')
+  const cheDo = useHashParam('che-do')
+  const [mode, setMode] = useState<Mode>(() => modeOf(bai, cheDo) ?? 'breath')
+  useEffect(() => {
+    const m = modeOf(bai, cheDo)
+    if (m) setMode(m)
+  }, [bai, cheDo])
   return (
     <div className="fh-page">
       <PageHeader

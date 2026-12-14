@@ -17,6 +17,7 @@
 | FH-003 | Nghỉ mắt 20-20-20, gắn vào pha nghỉ của Tập trung (bài 30 giây / 2 phút, nhắc giữa phiên tùy chọn, đếm số lần) — **anh duyệt 14/12/2026, đã code (chờ nghiệm thu)** | [PRD-004](prd/004-nghi-mat.md) | 2×3÷1 |
 | FH-010 | Check-in cảm xúc: chấm nhanh bất cứ lúc nào (mặt cáo 1–5 + lý do), gợi ý Bình tĩnh khi buồn, đánh giá hôm nay tự điền Nhật ký, trang thống kê theo giờ / thứ / lý do — tách khỏi FH-009 — **anh duyệt 14/12/2026, để sau (chưa code)** | [PRD-003](prd/003-cam-xuc.md) | 3×3÷2 |
 | FH-011 | Đánh giá ngày: 4 tiêu chí 1–10 (tâm trạng, năng lượng, giấc ngủ, căng thẳng) → điểm ngày → 5 mức; báo cáo xu hướng 7/30/90 ngày `#/danh-gia` — **anh duyệt 14/12/2026, đã code (chờ nghiệm thu)** | [PRD-005](prd/005-danh-gia-ngay.md) | 3×3÷2 |
+| FH-012 | Tìm kiếm toàn cục Ctrl+K / `/`: bài tập, động tác, trang, làm ngay, ghi chú Nhật ký — mở thẳng bài — **anh yêu cầu 14/12/2026, đã code (chờ nghiệm thu)** | [PRD-007](prd/007-tim-kiem.md) | 3×2÷1 |
 | FH-004 | Uống nước như FoxGo Work: nút giọt nước + popup, nhắc theo chu kỳ trong giờ thức, lịch gợi ý — **anh yêu cầu 14/12/2026, đã code (chờ nghiệm thu)**; nhắc đứng dậy để sau | [PRD-006](prd/006-uong-nuoc.md) | 3×2÷2 |
 
 ## Later — để sau

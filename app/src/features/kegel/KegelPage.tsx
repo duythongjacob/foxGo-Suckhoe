@@ -22,6 +22,7 @@ import {
 import { App, Button, Collapse, Modal, Tooltip } from 'antd'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { buzz, chime, tick } from '@/app/chime'
+import { useHashParam } from '@/app/hooks'
 import { useSettings } from '@/app/settingsStore'
 import { useRhythm, useSaveOnLeave } from '@/app/useRhythm'
 import { useUser } from '@/app/userContext'
@@ -37,6 +38,7 @@ import {
   KEGEL_PATH,
   KEGEL_TECHNIQUES,
   type Exercise,
+  findKegel,
 } from '@/lib/exercises'
 import { PHASE_FULL, phaseText, totalSec } from '@/lib/rhythm'
 import { countDone, kegelSeries } from '@/lib/sessions'
@@ -67,7 +69,9 @@ export default function KegelPage() {
   const { message } = App.useApp()
   const { settings, update } = useSettings()
   const { today, byDay, sessions, streak, goals, addSession } = useUser()
-  const [cur, setCur] = useState<Exercise>(KEGEL[0])
+  // `#/kegel?bai=…` (tìm kiếm PRD-007) → mở thẳng bài đó
+  const bai = useHashParam('bai')
+  const [cur, setCur] = useState<Exercise>(() => (bai && findKegel(bai)) || KEGEL[0])
   const [help, setHelp] = useState(false)
 
   const todaySets = byDay.get(today)?.kegelSets ?? 0
@@ -123,6 +127,13 @@ export default function KegelPage() {
   )
 
   const toggle = useCallback(() => (run.status === 'running' ? run.pause() : run.start()), [run])
+  // tìm kiếm khi đang ở trang Kegel → đổi bài (chỉ khi chưa tập dở)
+  useEffect(() => {
+    const k = bai ? findKegel(bai) : undefined
+    if (k && run.status === 'idle') setCur(k)
+    // chỉ khi tham số đổi — không chạy lại khi trạng thái bài đổi
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bai])
 
   // phím tắt như artifact — bỏ qua khi đang gõ trong ô nhập / có phím bổ trợ
   useEffect(() => {
@@ -207,7 +218,9 @@ export default function KegelPage() {
             </Tooltip>
             <button type="button" className="fh-go" onClick={toggle}>
               {run.status === 'running' ? <PauseOutlined /> : <CaretRightOutlined />}
-              <span>{run.status === 'running' ? 'Tạm dừng' : run.status === 'paused' ? 'Tiếp tục' : 'Bắt đầu'}</span>
+              <span>
+                {run.status === 'running' ? 'Tạm dừng' : run.status === 'paused' ? 'Tiếp tục' : 'Bắt đầu'}
+              </span>
             </button>
             <Tooltip title="Âm báo (M)">
               <button
@@ -228,7 +241,9 @@ export default function KegelPage() {
             </button>
           </div>
           {run.wakeLock === false && run.status === 'running' && (
-            <p className="fh-trainer-warn">Trình duyệt này không giữ được màn hình sáng — đừng tắt màn hình khi đang tập.</p>
+            <p className="fh-trainer-warn">
+              Trình duyệt này không giữ được màn hình sáng — đừng tắt màn hình khi đang tập.
+            </p>
           )}
         </section>
 
@@ -248,7 +263,10 @@ export default function KegelPage() {
           </div>
           <div className="fh-card fh-pelvis-card">
             <h3 className="fh-h3">Cơ đang làm gì</h3>
-            <PelvicDiagram lift={!idle && !done && st.phase.kind === 'squeeze'} transitionSec={Math.min(st.phase.sec, 1.2)} />
+            <PelvicDiagram
+              lift={!idle && !done && st.phase.kind === 'squeeze'}
+              transitionSec={Math.min(st.phase.sec, 1.2)}
+            />
             <p className="fh-muted fh-small">
               {!idle && !done && st.phase.kind === 'squeeze'
                 ? 'Siết: kéo cơ sàn chậu lên và vào trong, như nhịn tiểu — bụng, mông, đùi vẫn thả lỏng.'
@@ -332,7 +350,6 @@ export default function KegelPage() {
           </ul>
         </div>
       </section>
-
 
       <Modal open={help} onCancel={() => setHelp(false)} footer={null} title="Phím tắt" width={420}>
         <dl className="fh-keys">

@@ -6,7 +6,8 @@
  */
 import { CaretRightOutlined, CheckOutlined, FireOutlined, SafetyOutlined } from '@ant-design/icons'
 import { Segmented } from 'antd'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useHashParam } from '@/app/hooks'
 import { useUser } from '@/app/userContext'
 import MoveFigure from '@/components/MoveFigure'
 import PageHeader from '@/components/PageHeader'
@@ -81,6 +82,24 @@ export default function MovePage() {
   const [group, setGroup] = useState<MoveGroup | 'all'>('all')
   const [playing, setPlaying] = useState<Playing | null>(null)
 
+  // `#/van-dong?dong=plank` / `?buoi=abs7` (tìm kiếm PRD-007) → hiện đủ động tác, cuộn tới thẻ và nháy viền
+  const dong = useHashParam('dong')
+  const buoi = useHashParam('buoi')
+  useEffect(() => {
+    const id = dong ? `dong-tac-${dong}` : buoi ? `buoi-${buoi}` : null
+    if (!id) return
+    if (dong) setGroup('all')
+    // đợi một nhịp vẽ (đổi nhóm, useRoute cuộn về đầu trang) rồi mới cuộn tới thẻ
+    const t = setTimeout(() => {
+      const el = document.getElementById(id)
+      if (!el) return
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      el.classList.add('is-flash')
+      setTimeout(() => el.classList.remove('is-flash'), 1600)
+    }, 120)
+    return () => clearTimeout(t)
+  }, [dong, buoi])
+
   const setLevel = (l: Level) => {
     setLevelState(l)
     try {
@@ -136,7 +155,7 @@ export default function MovePage() {
               const steps = routineSteps(r, level)
               const first = findMove(r.moves[0])
               return (
-                <div key={r.id} className="fh-card fh-routine">
+                <div key={r.id} className="fh-card fh-routine" id={`buoi-${r.id}`}>
                   {first && (
                     <div className="fh-routine-fig">
                       <MoveFigure move={first} still size="sm" />
@@ -170,7 +189,10 @@ export default function MovePage() {
               <b>
                 {todayMin}/{goals.moveMin}
               </b>
-              <p>phút vận động hôm nay. {todayMin >= goals.moveMin ? 'Đã đạt mục tiêu!' : 'Một buổi ngắn là đủ.'}</p>
+              <p>
+                phút vận động hôm nay.{' '}
+                {todayMin >= goals.moveMin ? 'Đã đạt mục tiêu!' : 'Một buổi ngắn là đủ.'}
+              </p>
             </div>
             {todayMin >= goals.moveMin && <CheckOutlined className="fh-goal-ok" aria-label="Đạt mục tiêu" />}
           </div>
@@ -215,8 +237,8 @@ export default function MovePage() {
           ))}
         </div>
         <p className="fh-muted fh-small">
-          Hình minh họa tự vẽ, không thay hướng dẫn của huấn luyện viên. Khuyến nghị chung (WHO 2020): người lớn vận động
-          vừa ≥ 150 phút mỗi tuần và tập sức cơ ≥ 2 ngày mỗi tuần.
+          Hình minh họa tự vẽ, không thay hướng dẫn của huấn luyện viên. Khuyến nghị chung (WHO 2020): người
+          lớn vận động vừa ≥ 150 phút mỗi tuần và tập sức cơ ≥ 2 ngày mỗi tuần.
         </p>
       </section>
     </div>

@@ -16,9 +16,10 @@ import {
   RightOutlined,
 } from '@ant-design/icons'
 import { Input, Progress, Tooltip } from 'antd'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AmbientInline } from '@/app/AmbientButton'
 import { bell, buzz, chime, tick } from '@/app/chime'
+import { useHashParam } from '@/app/hooks'
 import { useSettings } from '@/app/settingsStore'
 import { useRhythm, useSaveOnLeave } from '@/app/useRhythm'
 import { useUser, type NewSession } from '@/app/userContext'
@@ -38,10 +39,19 @@ import {
 type RelaxId = 'pmr' | 'scan5' | 'scan10' | 'ground'
 
 const LIST: { id: RelaxId; desc: string }[] = [
-  { id: 'pmr', desc: 'Siết 5 giây rồi thả 15 giây từng nhóm cơ, từ bàn chân lên trán — nhận ra chỗ mình đang gồng. ~6 phút.' },
-  { id: 'scan5', desc: 'Chú ý lần lượt từng vùng từ đỉnh đầu xuống bàn chân, chỉ quan sát, không cần thay đổi gì.' },
+  {
+    id: 'pmr',
+    desc: 'Siết 5 giây rồi thả 15 giây từng nhóm cơ, từ bàn chân lên trán — nhận ra chỗ mình đang gồng. ~6 phút.',
+  },
+  {
+    id: 'scan5',
+    desc: 'Chú ý lần lượt từng vùng từ đỉnh đầu xuống bàn chân, chỉ quan sát, không cần thay đổi gì.',
+  },
   { id: 'scan10', desc: 'Như bản 5 phút nhưng chậm hơn — hợp để nằm trước khi ngủ, bật thêm tiếng mưa.' },
-  { id: 'ground', desc: 'Kéo chú ý về hiện tại khi lo âu, bồn chồn: 5 thứ thấy, 4 chạm, 3 nghe, 2 ngửi, 1 nếm.' },
+  {
+    id: 'ground',
+    desc: 'Kéo chú ý về hiện tại khi lo âu, bồn chồn: 5 thứ thấy, 4 chạm, 3 nghe, 2 ngửi, 1 nếm.',
+  },
 ]
 
 /** Hàng 5 nút mức căng thẳng + Bỏ qua */
@@ -90,8 +100,17 @@ function SenseIcon({ sense }: { sense: Sense }) {
     mouth: 'M5 12c2 4 12 4 14 0 M5 12c3-2 5-2 7-1 2-1 4-1 7 1',
   }
   return (
-    <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.8"
-      strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
       <path d={paths[sense]} />
     </svg>
   )
@@ -172,16 +191,27 @@ function TimedRelax({
           <span className="fh-muted fh-small">còn {mmss(left)}</span>
         </div>
       </div>
-      <Progress percent={Math.round(st.progress * 100)} showInfo={false} size="small" className="fh-player-bar" />
+      <Progress
+        percent={Math.round(st.progress * 100)}
+        showInfo={false}
+        size="small"
+        className="fh-player-bar"
+      />
       <div className="fh-trainer-ctl">
         <Tooltip title="Làm lại">
           <button type="button" className="fh-round" aria-label="Làm lại" onClick={stop}>
             <ReloadOutlined />
           </button>
         </Tooltip>
-        <button type="button" className="fh-go" onClick={() => (run.status === 'running' ? run.pause() : run.start())}>
+        <button
+          type="button"
+          className="fh-go"
+          onClick={() => (run.status === 'running' ? run.pause() : run.start())}
+        >
           {run.status === 'running' ? <PauseOutlined /> : <CaretRightOutlined />}
-          <span>{run.status === 'running' ? 'Tạm dừng' : run.status === 'paused' ? 'Tiếp tục' : 'Bắt đầu'}</span>
+          <span>
+            {run.status === 'running' ? 'Tạm dừng' : run.status === 'paused' ? 'Tiếp tục' : 'Bắt đầu'}
+          </span>
         </button>
         {id === 'pmr' && !idle ? (
           <Tooltip title="Bỏ qua nhóm này">
@@ -287,7 +317,13 @@ function Grounding({ before, onFinish }: { before?: number; onFinish: (s: NewSes
       </div>
       <div className="fh-trainer-ctl">
         {g ? (
-          <button type="button" className="fh-round" aria-label="Quay lại" onClick={() => go(step - 1)} disabled={step === 0}>
+          <button
+            type="button"
+            className="fh-round"
+            aria-label="Quay lại"
+            onClick={() => go(step - 1)}
+            disabled={step === 0}
+          >
             <LeftOutlined />
           </button>
         ) : (
@@ -305,7 +341,10 @@ function Grounding({ before, onFinish }: { before?: number; onFinish: (s: NewSes
 
 export default function RelaxTrainer() {
   const { addSession } = useUser()
-  const [cur, setCur] = useState<RelaxId>('pmr')
+  // `#/tho?bai=scan10` (tìm kiếm PRD-007) → mở thẳng bài thả lỏng
+  const bai = useHashParam('bai')
+  const isRelax = (x: string | null): x is RelaxId => !!x && LIST.some((l) => l.id === x)
+  const [cur, setCur] = useState<RelaxId>(() => (isRelax(bai) ? bai : 'pmr'))
   const [before, setBefore] = useState<number | undefined>()
   /** Phiên vừa xong, chờ câu "sau" */
   const [pending, setPending] = useState<NewSession | null>(null)
@@ -332,6 +371,11 @@ export default function RelaxTrainer() {
     setResult(null)
     setCur(id)
   }
+  useEffect(() => {
+    if (isRelax(bai) && bai !== cur) pick(bai)
+    // chỉ khi tham số đổi
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bai])
   const onFinish = (s: NewSession) => {
     setResult(null)
     setPending(s)
@@ -368,7 +412,11 @@ export default function RelaxTrainer() {
                 : ''}
             </p>
           ) : (
-            <StressCheck title="Lúc này bạn căng thẳng thế nào? (tùy chọn)" value={before} onPick={setBefore} />
+            <StressCheck
+              title="Lúc này bạn căng thẳng thế nào? (tùy chọn)"
+              value={before}
+              onPick={setBefore}
+            />
           )}
           <p className="fh-trainer-desc">{LIST.find((l) => l.id === cur)?.desc}</p>
         </>
