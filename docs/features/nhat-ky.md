@@ -8,7 +8,7 @@ Mỗi tối ghi nhanh (≤ 30 giây) giấc ngủ, nước, cân nặng, tâm tr
 ## Cách dùng / hành vi
 - Lùi / tới ngày để ghi bù (không tới quá hôm nay). Ô nào cũng tùy chọn: giờ đi ngủ – thức dậy (tự tính số giờ, qua
   nửa đêm), số ly nước (nút − / +), cân nặng (kg, 1 chữ số thập phân), tâm trạng 1–5 (bấm lại để bỏ chọn), ghi chú.
-- **Hôm nay thế nào? (1–10)**: 4 tiêu chí của đánh giá ngày ([danh-gia-ngay.md](danh-gia-ngay.md)), lưu cùng nút Lưu.
+- **Hôm nay thế nào?**: 4 thanh kéo 5 nấc chữ của đánh giá ngày ([danh-gia-ngay.md](danh-gia-ngay.md)), lưu cùng nút Lưu.
   Tâm trạng 1–5 chưa chọn tay → hiện mức quy đổi từ điểm ngày (viền đứt); biểu đồ Tâm trạng dùng số tay, thiếu thì số này.
 - Nút Lưu chỉ sáng khi có thay đổi. Chưa đăng nhập → hỏi đăng nhập (dữ liệu nhạy cảm, không lưu tạm trên máy).
 - Xu hướng 7 / 30 ngày: giấc ngủ, nước, tâm trạng (cột, trung bình các ngày có ghi), cân nặng (đường).
@@ -40,3 +40,4 @@ Mỗi tối ghi nhanh (≤ 30 giây) giấc ngủ, nước, cân nặng, tâm tr
 |---|---|---|
 | 14/12/2026 | 0.1.0 | Bản đầu |
 | 14/12/2026 | 0.2.0 | Mục Hôm nay thế nào? 1–10, tâm trạng tự tính từ điểm ngày (FH-011) |
+| 14/12/2026 | 0.2.0 | Ô Nước dùng chung với nút giọt nước trên thanh trên; thêm `waterAt` giờ từng ly (FH-004) |

@@ -5,21 +5,15 @@
  * lưu ngay vào Nhật ký của ngày (PRD-005, components/DayRating.tsx) + link báo cáo. Từ trang chủ bắt đầu một bài
  * trong ≤ 2 chạm (chỉ số thành công PRD-000 mục 2). Tài liệu: docs/features/hom-nay.md.
  */
-import {
-  CaretRightFilled,
-  EditOutlined,
-  EyeOutlined,
-  FireOutlined,
-  HeartOutlined,
-  RightOutlined,
-} from '@ant-design/icons'
+import { EditOutlined, EyeOutlined, FireOutlined, HeartOutlined, RightOutlined } from '@ant-design/icons'
 import { Button, InputNumber, Modal } from 'antd'
 import { m } from 'motion/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { openCalm } from '@/app/calmStore'
 import { openEyes, useEyesLog } from '@/app/eyesStore'
 import { useUser } from '@/app/userContext'
-import DayRating from '@/components/DayRating'
+import DayRating, { DayResult } from '@/components/DayRating'
+import { WaterTips, WaterToday, WaterWeek } from './WaterCards'
 import HealthDot from '@/components/HealthDot'
 import { itemV, listV } from '@/components/motionPresets'
 import { withRating, type CriterionKey } from '@/lib/dayRating'
@@ -83,14 +77,12 @@ function QuickTile({
   tone,
   icon,
   title,
-  time,
   sub,
   onClick,
 }: {
   tone: 'calm' | 'eyes'
   icon: ReactNode
   title: string
-  time: string
   sub: string
   onClick: () => void
 }) {
@@ -103,18 +95,17 @@ function QuickTile({
         <b>{title}</b>
         <span>{sub}</span>
       </span>
-      <span className="fh-quick-time">
-        <CaretRightFilled aria-hidden /> {time}
-      </span>
+      <RightOutlined className="fh-quick-go" aria-hidden />
     </button>
   )
 }
 
 /**
- * Thẻ "Hôm nay thế nào?" — mỗi chạm lưu ngay (gộp vào Nhật ký của ngày, giữ các ô khác). Hiện số mới ngay trên máy
- * (lạc quan) trong lúc chờ Firestore báo về; lưu lỗi / chưa đăng nhập → trả lại số đã lưu.
+ * Thẻ "Hôm nay thế nào?" — gộp chấm ngày (PRD-005) và "Nghỉ nhanh" (Bình tĩnh, Nghỉ mắt) cho gọn (anh yêu cầu
+ * 14/12/2026). Mỗi chạm số lưu ngay (gộp vào Nhật ký của ngày, giữ các ô khác); hiện số mới ngay trên máy (lạc quan)
+ * trong lúc chờ Firestore báo về; lưu lỗi / chưa đăng nhập → trả lại số đã lưu.
  */
-function TodayRating() {
+function TodayCheckin({ eyes }: { eyes: number }) {
   const { today, journal, saveJournal } = useUser()
   const saved = journal.get(today)
   const [local, setLocal] = useState<Partial<JournalEntry> | null>(null)
@@ -134,17 +125,38 @@ function TodayRating() {
       setLocal(null)
     }
   }
+  const value = local ?? saved
   return (
-    <section className="fh-card fh-today-rate" aria-labelledby="today-rate">
-      <div className="fh-card-head">
-        <h3 id="today-rate" className="fh-h3">
-          Hôm nay thế nào?
-        </h3>
-        <a className="fh-link" href={href('report')}>
-          Báo cáo <RightOutlined />
-        </a>
+    <section className="fh-card fh-checkin" aria-labelledby="today-rate">
+      <div className="fh-checkin-rate">
+        <div className="fh-checkin-head">
+          <h3 id="today-rate" className="fh-h3">
+            Hôm nay thế nào?
+          </h3>
+          <DayResult value={value} inline />
+          <a className="fh-link" href={href('report')}>
+            Báo cáo <RightOutlined />
+          </a>
+        </div>
+        <DayRating value={value} onChange={(p) => void rate(p)} compact result={false} />
       </div>
-      <DayRating value={local ?? saved} onChange={(p) => void rate(p)} compact />
+      <aside className="fh-checkin-quick" aria-label="Nghỉ nhanh">
+        <span className="fh-eyebrow">Nghỉ nhanh</span>
+        <QuickTile
+          tone="calm"
+          icon={<HeartOutlined />}
+          title="Bình tĩnh"
+          sub="2 phút · thở hộp · phím B"
+          onClick={openCalm}
+        />
+        <QuickTile
+          tone="eyes"
+          icon={<EyeOutlined />}
+          title="Nghỉ mắt"
+          sub={eyes > 0 ? `30 giây · hôm nay ${eyes} lần` : '30 giây · nhìn xa, chớp chậm'}
+          onClick={() => openEyes('quick')}
+        />
+      </aside>
     </section>
   )
 }
@@ -223,24 +235,7 @@ export default function HomePage() {
         </span>
       </section>
 
-      <section className="fh-quick" aria-label="Nghỉ nhanh">
-        <QuickTile
-          tone="calm"
-          icon={<HeartOutlined />}
-          title="Bình tĩnh"
-          time="2 phút"
-          sub="Thở hộp khi căng thẳng · phím B"
-          onClick={openCalm}
-        />
-        <QuickTile
-          tone="eyes"
-          icon={<EyeOutlined />}
-          title="Nghỉ mắt 20-20-20"
-          time="30 giây"
-          sub={eyes > 0 ? `Nhìn xa, chớp chậm · hôm nay ${eyes} lần` : 'Nhìn xa 6 mét, chớp mắt chậm'}
-          onClick={() => openEyes('quick')}
-        />
-      </section>
+      <TodayCheckin eyes={eyes} />
 
       <div className="fh-card-head">
         <h2 className="fh-h2">Mục tiêu hôm nay</h2>
@@ -279,7 +274,11 @@ export default function HomePage() {
         />
       </m.div>
 
-      <TodayRating />
+      <div className="fh-home-water">
+        <WaterToday />
+        <WaterWeek />
+        <WaterTips />
+      </div>
 
       <div className="fh-home-cols">
         <section className="fh-card">

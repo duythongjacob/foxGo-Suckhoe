@@ -56,10 +56,16 @@ html body {
 .fh-main {
   padding-bottom: 32px;
 }
+:root {
+  /* lề hai bên trang + thanh trên — cùng một biến để logo thẳng hàng nội dung */
+  --page-pad: clamp(16px, 3vw, 56px);
+}
 .fh-page {
-  max-width: 1080px;
+  /* như .fw-page FoxGo Mind / .app-content Fox.TàiChính (FF-050): rộng tới 1680px, màn lớn hơn mới căn giữa;
+     lề trên 24px, hai bên 16–56px theo bề rộng màn (Mind 16–32px; anh muốn thêm lề 14/12/2026) */
+  max-width: 1680px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 24px var(--page-pad);
 }
 
 .fh-top {
@@ -73,10 +79,10 @@ html body {
   border-bottom: 1px solid var(--border);
 }
 .fh-top-in {
-  max-width: 1080px;
+  max-width: 1680px;
   height: 100%;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 var(--page-pad);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -644,22 +650,44 @@ kbd {
   }
 }
 .fh-nav a {
+  position: relative;
   padding: 6px 12px;
-  border-radius: 999px;
   color: var(--muted);
   font-weight: 500;
   white-space: nowrap;
+  transition: color 0.15s;
+}
+/* trang đang mở: vạch mảnh gradient màu nhấn mờ hai đầu dưới chữ (anh chọn 14/12/2026, thay nền viên thuốc xám);
+   rê chuột: vạch nhạt hiện ra */
+.fh-nav a::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--app-accent) 30%, #fb7185 70%, transparent);
+  opacity: 0;
+  transform: scaleX(0.4);
   transition:
-    color 0.15s,
-    background-color 0.15s;
+    opacity 0.2s,
+    transform 0.25s var(--ease-out);
 }
 .fh-nav a:hover {
   color: var(--text);
 }
+.fh-nav a:hover::after {
+  opacity: 0.35;
+  transform: scaleX(0.7);
+}
 .fh-nav a[aria-current='page'] {
   color: var(--text);
-  background: var(--primary-soft);
   font-weight: 600;
+}
+.fh-nav a[aria-current='page']::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 .fh-icon-btn {
   position: relative;
@@ -2569,13 +2597,102 @@ kbd {
     transition: none;
   }
 }
-/* ---------- Hôm nay: "Nghỉ nhanh" — 2 ô một chạm (Bình tĩnh, Nghỉ mắt) ---------- */
-.fh-quick {
+/* ---------- Hôm nay: thẻ "Hôm nay thế nào?" = chấm ngày (trái) + "Nghỉ nhanh" 2 ô một chạm (phải) ---------- */
+.fh-page .fh-checkin {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  /* phần chấm rộng vừa nút (≤ 36px/nút, anh muốn thu hẹp 14/12/2026), Nghỉ nhanh lấy phần còn lại */
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0;
   margin: 0 0 24px;
+  padding: 0;
+  overflow: hidden;
 }
+.fh-checkin-rate {
+  min-width: 0;
+  padding: 14px 18px 16px;
+}
+.fh-checkin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 8px;
+}
+.fh-checkin-head .fh-h3 {
+  margin: 0;
+}
+.fh-checkin-head .fh-link {
+  margin-left: auto;
+}
+/* bản gọn trong thẻ Hôm nay (anh muốn nhỏ hơn 14/12/2026) — Nhật ký giữ cỡ thường */
+.fh-checkin .fh-rate-rows {
+  row-gap: 8px;
+  column-gap: 24px;
+}
+/* cột chấm rộng theo nội dung (max-content) → thanh cần bề ngang cố định */
+.fh-checkin .fh-slide {
+  width: 400px;
+}
+@media (max-width: 1200px) {
+  .fh-checkin .fh-slide {
+    width: auto;
+  }
+}
+.fh-checkin-quick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px;
+  border-left: 1px solid var(--border);
+  background: color-mix(in srgb, var(--rest) 3%, transparent);
+}
+.fh-checkin-quick .fh-eyebrow {
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+}
+.fh-checkin .fh-quick-tile {
+  flex: 1;
+  gap: 10px;
+  padding: 8px 12px;
+  box-shadow: none;
+}
+.fh-checkin .fh-quick-ic {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.fh-checkin .fh-quick-text b {
+  font-size: 13.5px;
+}
+.fh-checkin .fh-quick-text span {
+  font-size: 12px;
+}
+.fh-rate-result.is-inline {
+  gap: 8px;
+  padding: 0;
+  border: 0;
+}
+.fh-rate-result.is-inline .fh-rate-score b {
+  font-size: 18px;
+}
+@media (max-width: 1200px) {
+  .fh-page .fh-checkin {
+    grid-template-columns: 1fr;
+  }
+  .fh-checkin-quick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .fh-checkin-quick .fh-eyebrow {
+    grid-column: 1 / -1;
+  }
+}
+/* ô "Nghỉ nhanh" — một chạm mở bài phủ toàn màn hình; thời lượng nằm trong dòng phụ, cuối ô là mũi tên */
 .fh-quick-tile {
   --tone: var(--rest);
   display: flex;
@@ -2586,7 +2703,6 @@ kbd {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow);
   color: var(--text);
   font: inherit;
   text-align: left;
@@ -2638,33 +2754,25 @@ kbd {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.fh-quick-time {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+.fh-quick-go {
   flex: none;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 10%, transparent);
-}
-.fh-quick-time .anticon {
-  font-size: 10px;
+  font-size: 12px;
+  color: var(--muted);
 }
 @media (max-width: 640px) {
-  .fh-quick {
+  .fh-slide-labels button {
+    font-size: 10.5px;
+  }
+  .fh-checkin-rate {
+    padding: 14px 14px 16px;
+  }
+  .fh-checkin-quick {
     grid-template-columns: 1fr;
-    gap: 8px;
+    padding: 12px 14px;
   }
 }
 
 /* ---------- Đánh giá ngày (PRD-005) — một sắc --rest; 5 mức là dải nhạt → đậm (thứ bậc, không phải trạng thái) ---------- */
-.fh-today-rate {
-  margin: 16px 0 24px;
-}
 .fh-rate {
   display: flex;
   flex-direction: column;
@@ -2679,63 +2787,191 @@ kbd {
   column-gap: 28px;
 }
 .fh-rate-row {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
   min-width: 0;
 }
-.fh-rate-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-.fh-rate-head b {
-  font-size: 14px;
+.fh-rate-label {
+  font-size: 13.5px;
   font-weight: 600;
 }
-.fh-rate-scale {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 4px;
+/* thanh kéo 5 nấc chữ: núm 20px → tâm nấc đầu / cuối cách mép 10px; nấc, chữ, đoạn tô dùng cùng --pos / --i (0–1) */
+.fh-slide {
+  --thumb: 20px;
+  --pos: 0;
+  position: relative;
+  min-width: 0;
+  padding-right: 26px;
 }
-.fh-rate-n {
-  height: 34px;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+.fh-slide-track {
+  position: relative;
+  height: var(--thumb);
+}
+.fh-slide-track::before,
+.fh-slide-fill {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--thumb) / 2);
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.fh-slide-track::before {
+  right: calc(var(--thumb) / 2);
+  background: var(--border);
+}
+.fh-slide-fill {
+  width: calc((100% - var(--thumb)) * var(--pos));
+  background: var(--rest);
+  transition: width 0.15s var(--ease-out);
+}
+.fh-slide.is-empty .fh-slide-fill {
+  width: 0;
+}
+.fh-slide-stop {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
   background: var(--surface);
-  color: var(--muted);
-  font: inherit;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    border-color 0.15s,
-    color 0.15s;
+  border: 2px solid var(--border-strong);
+  pointer-events: none;
 }
-.fh-rate-n:hover {
-  border-color: color-mix(in srgb, var(--rest) 50%, var(--border));
-  color: var(--text);
+.fh-slide-stop:nth-child(2) {
+  left: calc(var(--thumb) / 2);
 }
-.fh-rate-n:focus-visible {
-  outline: 2px solid var(--rest);
-  outline-offset: 1px;
+.fh-slide-stop:nth-child(3) {
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * 0.25);
 }
-.fh-rate-n.is-fill {
-  border-color: transparent;
-  background: color-mix(in srgb, var(--rest) 12%, transparent);
-  color: var(--text);
+.fh-slide-stop:nth-child(4) {
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * 0.5);
 }
-.fh-rate-n.is-on {
+.fh-slide-stop:nth-child(5) {
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * 0.75);
+}
+.fh-slide-stop:nth-child(6) {
+  left: calc(100% - var(--thumb) / 2);
+}
+.fh-slide-stop.on {
   border-color: var(--rest);
   background: var(--rest);
-  color: #fff;
-  font-weight: 600;
 }
-:root[data-theme='dark'] .fh-rate-n.is-on {
-  color: #0b1120;
+.fh-slide input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.fh-slide input:focus {
+  outline: none;
+}
+.fh-slide input::-webkit-slider-runnable-track {
+  height: var(--thumb);
+  background: none;
+}
+.fh-slide input::-moz-range-track {
+  height: var(--thumb);
+  background: none;
+}
+.fh-slide input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--rest);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 18%);
+  transition: transform 0.15s var(--ease-out);
+}
+.fh-slide input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  box-sizing: border-box;
+  border: 3px solid var(--rest);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 18%);
+}
+.fh-slide input:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.fh-slide input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rest) 30%, transparent);
+}
+.fh-slide input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rest) 30%, transparent);
+}
+/* chưa chấm: ẩn núm, chạm đâu chấm đó */
+.fh-slide.is-empty input::-webkit-slider-thumb {
+  opacity: 0;
+}
+.fh-slide.is-empty input::-moz-range-thumb {
+  opacity: 0;
+}
+.fh-slide-labels {
+  position: relative;
+  height: 18px;
+  margin-top: 4px;
+}
+.fh-slide-labels button {
+  position: absolute;
+  top: 0;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--i));
+  transform: translateX(-50%);
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* chữ hai đầu canh theo mép để không tràn */
+.fh-slide-labels button:first-child {
+  transform: translateX(calc(var(--thumb) / -2));
+}
+.fh-slide-labels button:last-child {
+  transform: translateX(calc(-100% + var(--thumb) / 2));
+}
+.fh-slide-labels button:hover {
+  color: var(--text);
+}
+.fh-slide-labels button.on {
+  color: var(--text);
+  font-weight: 700;
+}
+.fh-slide-clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 10px;
+  cursor: pointer;
+}
+.fh-slide-clear:hover {
+  color: var(--text);
+  background: var(--surface-2);
 }
 .fh-rate-result {
   display: flex;
@@ -3063,8 +3299,647 @@ kbd {
   .fh-kpi-value {
     font-size: 24px;
   }
-  .fh-rate-n {
-    height: 32px;
-    font-size: 12px;
+  .fh-rate-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* ---------- Uống nước (PRD-006, chép FoxGo Work FW-021) — xanh nước riêng, không dùng đỏ nhấn ---------- */
+:root {
+  --water: #0284c7;
+}
+:root[data-theme='dark'] {
+  --water: #38bdf8;
+}
+.fh-water-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 5px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.fh-water-btn.is-compact {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+}
+.fh-water-btn:hover,
+.fh-water-btn.on {
+  border-color: color-mix(in srgb, var(--water) 40%, var(--border));
+  background: color-mix(in srgb, var(--water) 6%, var(--surface));
+}
+.fh-water-btn:focus-visible {
+  outline: 2px solid var(--water);
+  outline-offset: 2px;
+}
+/* vòng tiến độ quanh giọt nước = % mục tiêu ly hôm nay */
+.fh-water-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: conic-gradient(var(--water) var(--pct), color-mix(in srgb, var(--water) 16%, var(--border)) 0);
+  font-size: 11px;
+  color: var(--water);
+}
+.fh-water-ring::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.fh-water-ring svg {
+  position: relative;
+}
+.fh-water-num {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.fh-water-num small {
+  font-weight: 500;
+  color: var(--muted);
+}
+/* popup */
+.fh-water {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+}
+.fh-water-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.fh-water-head > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.fh-water-head small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.fh-water-pct {
+  font-family: var(--heading-font);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--water);
+  font-variant-numeric: tabular-nums;
+}
+.fh-water-row,
+.fh-water-remind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fh-water-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--water);
+  font-size: 16px;
+  background: color-mix(in srgb, var(--water) 12%, transparent);
+}
+.fh-water-txt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fh-water-txt small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.fh-water-bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--water) 14%, var(--border));
+  overflow: hidden;
+}
+.fh-water-bar i {
+  display: block;
+  height: 100%;
+  background: var(--water);
+  transition: width 0.3s var(--ease-out);
+}
+.fh-cups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 5px;
+}
+.fh-cups i {
+  width: 14px;
+  height: 18px;
+  border: 2px solid color-mix(in srgb, var(--water) 45%, var(--border));
+  border-top-width: 0;
+  border-radius: 1px 1px 5px 5px;
+}
+.fh-cups i.on {
+  border-color: var(--water);
+  background: linear-gradient(to top, var(--water), color-mix(in srgb, var(--water) 55%, var(--surface)));
+}
+.fh-cups b {
+  font-size: 12px;
+  color: var(--water);
+}
+.fh-water-plan {
+  margin: 0;
+  font-size: 13px;
+}
+.fh-water-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.fh-water-times span {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  background: var(--primary-soft);
+}
+.fh-water-remind {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.fh-water-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+}
+.fh-water-setup label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+.fh-water-setup .ant-input-number {
+  width: 84px;
+}
+.fh-water-setup p {
+  margin: 0;
+}
+.fh-water-hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.fh-water-hours input {
+  padding: 2px 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+}
+.fh-water-link {
+  align-self: flex-start;
+  font-size: 13px;
+}
+
+/* thẻ được mở từ tìm kiếm (PRD-007) — nháy viền một lần */
+.fh-card.is-flash {
+  animation: fh-flash 1.6s ease;
+}
+@keyframes fh-flash {
+  0%,
+  60% {
+    box-shadow: 0 0 0 2px var(--rest);
+  }
+  100% {
+    box-shadow: var(--shadow);
+  }
+}
+
+/* ---------- Tìm kiếm Ctrl+K (PRD-007, kiểu bảng lệnh FoxGo Work) ---------- */
+.fh-search .ant-modal-content {
+  padding: 12px;
+}
+.fh-search-list {
+  max-height: min(60vh, 460px);
+  margin: 10px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.fh-search-list li[role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.fh-search-list li.is-sel {
+  background: var(--primary-soft);
+}
+.fh-search-group {
+  padding: 10px 10px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fh-search-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--rest);
+  background: color-mix(in srgb, var(--rest) 10%, transparent);
+}
+.fh-search-label {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fh-search-sub {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+.fh-search-empty {
+  margin: 14px 4px;
+  color: var(--muted);
+}
+.fh-search-foot {
+  margin: 8px 4px 0;
+}
+@media (max-width: 520px) {
+  .fh-search-sub {
+    display: none;
+  }
+  .fh-search-label {
+    max-width: none;
+  }
+}
+
+/* ---------- Hôm nay: Nước hôm nay + Nước 7 ngày qua (chép FoxGo Work FW-021) — một sắc --water ---------- */
+.fh-home-water {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.fh-wcard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fh-wcard .fh-card-head {
+  margin-bottom: 0;
+}
+.fh-wcard-pct {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--water);
+  font-variant-numeric: tabular-nums;
+}
+.fh-wcard-sum {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.fh-wcard-ic {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 16px;
+  color: var(--water);
+  background: color-mix(in srgb, var(--water) 12%, transparent);
+}
+.fh-wcard-sum b {
+  font-family: var(--heading-font);
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.fh-wcard-sum b small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+/* hàng ly: khuôn nét đứt = trong mục tiêu, tô đặc = đã uống, xanh lá = vượt mục tiêu */
+.fh-wcups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fh-wcups i {
+  width: 18px;
+  height: 24px;
+  border: 1.5px dashed color-mix(in srgb, var(--water) 55%, var(--border));
+  border-top-style: solid;
+  border-radius: 2px 2px 6px 6px;
+  transition: background 0.2s;
+}
+.fh-wcups i.on {
+  border-style: solid;
+  border-color: var(--water);
+  background: var(--water);
+}
+.fh-wcups i.extra {
+  border-color: color-mix(in srgb, var(--good, #16a34a) 55%, var(--border));
+}
+.fh-wcups i.extra.on {
+  border-color: var(--good, #16a34a);
+  background: var(--good, #16a34a);
+}
+.fh-wcard-plan {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.fh-wcard-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+}
+.fh-wcard-drink.ant-btn-primary {
+  background: var(--water);
+}
+.fh-wcard-drink.ant-btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--water) 85%, #fff);
+}
+/* lịch sử */
+.fh-whist {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.fh-whist > p,
+.fh-whist h4 {
+  margin: 0;
+}
+.fh-whist > .fh-water-bar {
+  align-self: stretch;
+}
+.fh-whist h4 {
+  margin-top: 6px;
+}
+.fh-whist-times,
+.fh-whist-plan {
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 6px;
+}
+.fh-whist-times li,
+.fh-whist-plan li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.fh-whist-times li.fh-muted {
+  grid-column: 1 / -1;
+  border-style: dashed;
+}
+.fh-whist-times li span,
+.fh-whist-plan li span + span {
+  color: var(--muted);
+}
+.fh-whist-plan li small {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.fh-whist-plan li.is-done {
+  border-color: color-mix(in srgb, var(--water) 40%, var(--border));
+  background: color-mix(in srgb, var(--water) 8%, transparent);
+}
+.fh-whist-plan li.is-due {
+  border-color: #d97706;
+}
+.fh-whist-plan li.is-due small {
+  color: #b45309;
+}
+.fh-whist-plan li.is-next small {
+  color: var(--water);
+  font-weight: 600;
+}
+/* 7 ngày */
+.fh-wweek {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+  height: 150px;
+  padding-bottom: 20px;
+}
+.fh-wweek-goal {
+  /* cùng thang với cột: vùng cột = chiều cao trừ 20px nhãn thứ */
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(20px + (100% - 20px) * var(--g, 1));
+  border-top: 1px dashed var(--border-strong);
+  pointer-events: none;
+}
+.fh-wweek-goal span {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.fh-wweek-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: default;
+}
+.fh-wweek-col:focus-visible {
+  outline: 2px solid var(--water);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.fh-wweek-bar {
+  width: min(100%, 36px);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: color-mix(in srgb, var(--water) 45%, var(--surface));
+  transition: height 0.3s var(--ease-out);
+}
+.fh-wweek-col.is-today .fh-wweek-bar {
+  background: var(--water);
+}
+.fh-wweek-col.is-on .fh-wweek-bar {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px color-mix(in srgb, var(--water) 60%, transparent);
+}
+.fh-wweek-col small {
+  position: absolute;
+  bottom: -20px;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.fh-wweek-col.is-today small {
+  color: var(--text);
+  font-weight: 600;
+}
+.fh-wweek-tip {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow);
+  font-size: 12.5px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+.fh-wweek-tip[data-side='right'] {
+  transform: translateX(16px);
+}
+.fh-wweek-tip[data-side='left'] {
+  transform: translateX(calc(-100% - 16px));
+}
+@media (max-width: 860px) {
+  .fh-home-water {
+    grid-template-columns: 1fr;
+  }
+}
+/* Uống nước đúng cách — khuyến nghị có nguồn + mẹo, rộng hết hàng */
+.fh-wtips {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.fh-wtips .fh-card-head {
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+.fh-wtips-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.fh-wtips-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--water) 7%, transparent);
+}
+.fh-wtips-fact b {
+  font-family: var(--heading-font);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.fh-wtips-fact span {
+  font-size: 13px;
+}
+.fh-wtips-fact small {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.fh-wtips-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fh-wtips-list li {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+}
+.fh-wtips-list li > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.fh-wtips-list li b {
+  font-weight: 600;
+}
+.fh-wtips-list li > span:last-child > span {
+  color: var(--muted);
+}
+.fh-wtips-dot {
+  flex: none;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--water);
+}
+.fh-wtips-warn {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+@media (max-width: 860px) {
+  .fh-wtips-facts,
+  .fh-wtips-list {
+    grid-template-columns: 1fr;
   }
 }

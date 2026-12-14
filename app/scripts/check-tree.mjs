@@ -23,6 +23,8 @@ const IGNORE = new Set([
   '.vite',
   '.vscode',
   '.claude',
+  // extension VS Code (VD GitHub Copilot Modernize) tự sinh .github/modernize/.runtime — tự gitignore, không phải code app
+  '.github',
 ])
 
 if (!existsSync(DOC)) {

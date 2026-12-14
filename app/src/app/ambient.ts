@@ -289,7 +289,7 @@ function mediaSession() {
   const title =
     state.sound === 'file' ? (state.tracks[state.current] ?? 'Nhạc của bạn') : 'Nhạc thư giãn — âm tự tạo'
   try {
-    ms.metadata = new MediaMetadata({ title, artist: 'Fox.SứcKhỏe', artwork: [{ src: '/icon.svg', sizes: 'any' }] })
+    ms.metadata = new MediaMetadata({ title, artist: 'Sức khỏe', artwork: [{ src: '/icon.svg', sizes: 'any' }] })
     ms.playbackState = state.playing ? 'playing' : 'paused'
     ms.setActionHandler('play', () => ambient.play())
     ms.setActionHandler('pause', () => ambient.stop())

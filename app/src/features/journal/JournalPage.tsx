@@ -8,6 +8,7 @@
 import { LeftOutlined, MinusOutlined, PlusOutlined, RightOutlined, SaveOutlined } from '@ant-design/icons'
 import { App, Button, Input, InputNumber, Segmented, Tooltip } from 'antd'
 import { useEffect, useMemo, useState } from 'react'
+import { useHashParam } from '@/app/hooks'
 import { useUser } from '@/app/userContext'
 import DayRating from '@/components/DayRating'
 import MedicalNote from '@/components/MedicalNote'
@@ -83,7 +84,15 @@ function WeightLine({ values }: { values: (number | null)[] }) {
 export default function JournalPage() {
   const { message } = App.useApp()
   const { today, journal, saveJournal, user } = useUser()
-  const [date, setDate] = useState(today)
+  // `#/nhat-ky?ngay=2026-12-10` (tìm kiếm ghi chú PRD-007) → mở thẳng ngày đó (không quá hôm nay)
+  const ngay = useHashParam('ngay')
+  const okDay = (d: string | null): d is string => !!d && /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= today
+  const [date, setDate] = useState(() => (okDay(ngay) ? ngay : today))
+  useEffect(() => {
+    if (okDay(ngay)) setDate(ngay)
+    // chỉ khi tham số đổi
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ngay])
   const [draft, setDraft] = useState<Draft>({ date: today })
   const [saving, setSaving] = useState(false)
   const [range, setRange] = useState<7 | 30>(7)
@@ -208,7 +217,7 @@ export default function JournalPage() {
           </div>
 
           <div className="fh-field">
-            <span>Hôm nay thế nào? (1–10)</span>
+            <span>Hôm nay thế nào?</span>
             <DayRating value={draft} onChange={(p) => setDraft((d) => withRating(d, d.date, p))} />
           </div>
 

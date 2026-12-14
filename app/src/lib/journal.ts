@@ -34,6 +34,14 @@ export function cleanEntry(e: Partial<JournalEntry> & { date: IsoDate }, now: nu
     typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi ? Math.round(v * 10 ** dp) / 10 ** dp : undefined
   const w = num(e.waterCups, 0, 30)
   if (w !== undefined) out.waterCups = w
+  // giờ từng ly (PRD-006): số dương, tăng dần, giữ các ly gần nhất, không nhiều hơn số ly
+  if (Array.isArray(e.waterAt) && w) {
+    const at = e.waterAt
+      .filter((x): x is number => typeof x === 'number' && Number.isFinite(x) && x > 0)
+      .sort((a, b) => a - b)
+      .slice(-Math.min(30, w))
+    if (at.length) out.waterAt = at
+  }
   const kg = num(e.weightKg, 20, 300, 1)
   if (kg !== undefined) out.weightKg = kg
   const mood = num(e.mood, 1, 5)

@@ -16,13 +16,14 @@ import {
 import { App as AntApp, ConfigProvider, theme as antTheme } from 'antd'
 import viVN from 'antd/locale/vi_VN'
 import { m } from 'motion/react'
-import { lazy, Suspense, useEffect, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import MotionRoot from '@/components/MotionRoot'
 import { pageIn } from '@/components/motionPresets'
 import HomePage from '@/features/home/HomePage'
 import { href, NAV, type RouteName } from '@/lib/route'
 import { accentColor } from '@/lib/settings'
 import FocusTimer from './FocusTimer'
+import WaterTimer from './WaterTimer'
 import { useIsMobile, useRoute } from './hooks'
 import SettingsDrawer from './SettingsDrawer'
 import SettingsProvider from './SettingsProvider'
@@ -30,6 +31,7 @@ import { useSettings } from './settingsStore'
 import TopBar from './TopBar'
 import { openCalm, useCalmOpen } from './calmStore'
 import { useEyesOpen } from './eyesStore'
+import { useSearchHotkeys, useSearchOpen } from './searchStore'
 import UserProvider from './UserProvider'
 
 const KegelPage = lazy(() => import('@/features/kegel/KegelPage'))
@@ -41,6 +43,22 @@ const HistoryPage = lazy(() => import('@/features/history/HistoryPage'))
 const ReportPage = lazy(() => import('@/features/report/ReportPage'))
 const CalmOverlay = lazy(() => import('@/features/calm/CalmOverlay'))
 const EyeBreakOverlay = lazy(() => import('@/features/eyes/EyeBreakOverlay'))
+const SearchPalette = lazy(() => import('./SearchPalette'))
+
+/** Tìm kiếm Ctrl+K / `/` (PRD-007): nạp lười lần đầu mở, sau đó giữ để có hiệu ứng đóng */
+function SearchHost() {
+  useSearchHotkeys()
+  const open = useSearchOpen()
+  const [ever, setEver] = useState(false)
+  useEffect(() => {
+    if (open) setEver(true)
+  }, [open])
+  return open || ever ? (
+    <Suspense fallback={null}>
+      <SearchPalette />
+    </Suspense>
+  ) : null
+}
 
 /** Màn nghỉ mắt 20-20-20 (PRD-004) — mở bằng app/eyesStore.ts openEyes() */
 function EyesHost() {
@@ -220,8 +238,10 @@ function Shell() {
       {mobile && <BottomNav current={route.name} />}
       <SettingsDrawer mobile={mobile} />
       <FocusTimer />
+      <WaterTimer />
       <CalmHost />
       <EyesHost />
+      <SearchHost />
     </div>
   )
 }
