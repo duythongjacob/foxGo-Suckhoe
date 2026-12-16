@@ -42,7 +42,7 @@ Nghỉ mắt: `openEyes()` (thẻ Hôm nay, thẻ pha nghỉ Tập trung, lời 
 ## Một phiên tập (Kegel / thở / thiền)
 1. Trang gọi `useRhythm(program, { onPhase, onDone })` (`src/app/useRhythm.ts`): đếm `performance.now()`, trạng thái
    tính bằng `stateAt()` (`src/lib/rhythm.ts`) → không trôi khi tab chạy nền. Wake Lock giữ màn hình sáng.
-2. Đổi pha → `onPhase`: tít (`app/chime.ts`), rung, chuông thiền (nhạc tự nhỏ lại — `ambient.duck`).
+2. Đổi pha → `onPhase`: tít (`app/chime.ts`) hoặc giọng đọc ở Kegel (`app/voice.ts`), rung, chuông thiền (nhạc tự nhỏ lại — `ambient.duck`).
 3. Xong → `addSession({ done: true })`; làm lại / đổi bài / rời trang giữa chừng → `addSession({ done: false })`.
    `UserProvider.addSession` bỏ phiên < 30 giây, gán `id` + `date`, ghi Firestore (hoặc `fh.pending`).
 4. `totalsByDay` / `streak` (`src/lib/sessions.ts`) tính lại từ danh sách phiên → Hôm nay, biểu đồ cập nhật ngay.

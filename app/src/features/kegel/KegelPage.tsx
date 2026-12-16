@@ -1,7 +1,7 @@
 /**
  * Trang Kegel `#/kegel` (PRD-000 mục 3.2) — chuyển GIỮ NGUYÊN nội dung artifact "Tập kiểm soát" của anh sang phong
  * cách Fox: 6 bài, đồng hồ siết / thả có vòng tiến độ + quả cầu, âm báo (siết 660 Hz + rung, thả 440 Hz, xong 880 /
- * 990 Hz), mục tiêu 3 hiệp / ngày (đổi được ở Hôm nay), chuỗi ngày, biểu đồ 7 ngày, lộ trình 8 tuần, kỹ thuật kiểm
+ * 990 Hz) hoặc giọng đọc tiếng Việt (FH-013, app/voice.ts), mục tiêu 3 hiệp / ngày (đổi được ở Hôm nay), chuỗi ngày, biểu đồ 7 ngày, lộ trình 8 tuần, kỹ thuật kiểm
  * soát, tập đúng cách, khi nào gặp bác sĩ, sơ đồ cơ sàn chậu chạy theo nhịp (components/PelvicDiagram.tsx), phím tắt (Space, R, M, 1–6, ←→, ?, Esc).
  * Khác artifact: dữ liệu lưu theo tài khoản (đồng bộ máy), font từ máy (không Google Fonts), dừng giữa chừng ≥ 30
  * giây vẫn ghi phiên "chưa xong". Bài + nội dung: lib/exercises.ts. Tài liệu: docs/features/kegel.md.
@@ -26,6 +26,7 @@ import { useHashParam } from '@/app/hooks'
 import { useSettings } from '@/app/settingsStore'
 import { useRhythm, useSaveOnLeave } from '@/app/useRhythm'
 import { useUser } from '@/app/userContext'
+import { preloadVoice, speak, stopVoice } from '@/app/voice'
 import PageHeader from '@/components/PageHeader'
 import PelvicDiagram from '@/components/PelvicDiagram'
 import RhythmStage from '@/components/RhythmStage'
@@ -42,6 +43,7 @@ import {
 } from '@/lib/exercises'
 import { PHASE_FULL, phaseText, totalSec } from '@/lib/rhythm'
 import { countDone, kegelSeries } from '@/lib/sessions'
+import { clipForPhase } from '@/lib/voice'
 
 const TECH_ICON = { stop: <StopOutlined />, hand: <PauseCircleOutlined />, mind: <AimOutlined /> }
 
@@ -80,15 +82,24 @@ export default function KegelPage() {
   const series = useMemo(() => kegelSeries(byDay, days), [byDay, days])
   const total = useMemo(() => countDone(sessions, 'kegel'), [sessions])
 
+  useEffect(preloadVoice, [])
+
   const run = useRhythm(cur, {
     onPhase: (st) => {
       if (!settings.sound && !settings.vibrate) return
       const squeeze = PHASE_FULL[st.phase.kind] === 1
-      if (settings.sound) tick(squeeze ? 660 : 440)
+      if (settings.sound) {
+        const beep = () => tick(squeeze ? 660 : 440)
+        const clip = settings.voice ? clipForPhase(st.phase) : null
+        if (clip) void speak(clip, beep)
+        else beep()
+      }
       if (squeeze && settings.vibrate) buzz()
     },
     onDone: (ms) => {
       if (settings.sound) chime()
+      // đọc sau khi "ting ting" dứt
+      if (settings.sound && settings.voice) void speak('xong', undefined, 0.8)
       addSession({
         kind: 'kegel',
         exercise: cur.id,
@@ -102,6 +113,7 @@ export default function KegelPage() {
 
   /** Dừng hẳn: tập dở ≥ 30 giây thì vẫn ghi phiên "chưa xong" (UserProvider tự bỏ phiên ngắn) */
   const stopRun = useCallback(() => {
+    stopVoice()
     if ((run.status === 'running' || run.status === 'paused') && run.startedAt)
       addSession({
         kind: 'kegel',
@@ -126,7 +138,15 @@ export default function KegelPage() {
     [stopRun, message],
   )
 
-  const toggle = useCallback(() => (run.status === 'running' ? run.pause() : run.start()), [run])
+  const toggle = useCallback(() => {
+    if (run.status !== 'running') return run.start()
+    stopVoice()
+    run.pause()
+  }, [run])
+  // tắt âm giữa câu → im ngay
+  useEffect(() => {
+    if (!settings.sound || !settings.voice) stopVoice()
+  }, [settings.sound, settings.voice])
   // tìm kiếm khi đang ở trang Kegel → đổi bài (chỉ khi chưa tập dở)
   useEffect(() => {
     const k = bai ? findKegel(bai) : undefined

@@ -23,6 +23,8 @@ export interface AppSettings {
   reduceMotion: boolean
   /** Âm báo đổi pha / xong bài (Kegel, thở, thiền) */
   sound: boolean
+  /** Giọng đọc tiếng Việt thay tiếng tít ở Kegel — chỉ kêu khi `sound` bật */
+  voice: boolean
   /** Rung khi đổi pha (điện thoại hỗ trợ Vibration API) */
   vibrate: boolean
 }
@@ -33,6 +35,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   accent: 'rose',
   reduceMotion: false,
   sound: true,
+  voice: true,
   vibrate: true,
 }
 
@@ -79,6 +82,7 @@ export function normalizeSettings(raw: unknown): AppSettings {
     accent: isKey(ACCENTS, r.accent) ? r.accent : d.accent,
     reduceMotion: bool(r.reduceMotion, d.reduceMotion),
     sound: bool(r.sound, d.sound),
+    voice: bool(r.voice, d.voice),
     vibrate: bool(r.vibrate, d.vibrate),
   }
 }

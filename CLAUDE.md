@@ -60,7 +60,7 @@ npm run deploy       # chốt chặn (main + tag) → build → Hosting + Firest
   analytics, không log nội dung, không đưa vào bundle, không commit `.env*.local` hay dữ liệu thật.
 - **Nhạc từ máy**: file chỉ đọc trong trình duyệt — không tải lên Firebase, không lưu tên bài lên Firestore.
 - **Dịch vụ ngoài:** Firebase project **`foxgo-suckhoe`** — Auth (Google), Firestore, Hosting — anh tạo và gửi config
-  14/12/2026 (config ở `app/.env.firebase.local`, không commit). Không `getAnalytics`. Không CDN font/âm thanh (âm tự tạo bằng Web Audio).
+  14/12/2026 (config ở `app/.env.firebase.local`, không commit). Không `getAnalytics`. Không CDN font/âm thanh (âm tự tạo bằng Web Audio; giọng đọc Kegel là mp3 tạo sẵn trên máy, FH-013).
 - GitHub `origin` = https://github.com/duythongjacob/foxGo-Suckhoe (anh duyệt 14/12/2026) — không đẩy `.env*.local`,
   dữ liệu thật. Thêm dịch vụ khác → hỏi anh trước, ghi ngày duyệt ở đây.
 

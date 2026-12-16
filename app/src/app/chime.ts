@@ -10,7 +10,8 @@ import { ambient } from './ambient'
 
 let ctx: AudioContext | null = null
 
-function ac(): AudioContext | null {
+/** AudioContext dùng chung (giọng đọc app/voice.ts cũng dùng) — null khi trình duyệt không hỗ trợ */
+export function audioContext(): AudioContext | null {
   try {
     const Ctx =
       window.AudioContext ??
@@ -38,20 +39,20 @@ function note(c: AudioContext, freq: number, at: number, peak: number, len: numb
 
 /** Tiếng "tít" rất ngắn khi đổi pha */
 export function tick(freq = 660): void {
-  const c = ac()
+  const c = audioContext()
   if (c) note(c, freq, c.currentTime, 0.12, 0.15)
 }
 
 /** "Ting ting" khi xong bài */
 export function chime(): void {
-  const c = ac()
+  const c = audioContext()
   if (!c) return
   ;[880, 1320].forEach((f, i) => note(c, f, c.currentTime + i * 0.18, 0.18, 0.6))
 }
 
 /** Chuông thiền: nốt trầm + bội âm lệch nhẹ, ngân ~4 giây. `times` = số tiếng (bắt đầu 1, kết thúc 3). */
 export function bell(times = 1): void {
-  const c = ac()
+  const c = audioContext()
   if (!c) return
   ambient.duck(times * 2.2 + 2)
   for (let i = 0; i < times; i++) {

@@ -12,8 +12,9 @@ FoxGo_Health/
   app/                  mã nguồn web
     public/             file tĩnh: favicon, icon, manifest, service worker
       dot/              linh vật chấm (ảnh tĩnh cho icon cài app)
-    scripts/            lệnh Node: check-tree, guard-deploy, release
+    scripts/            lệnh Node: check-tree, guard-deploy, release; gen-voice.py (tạo giọng đọc)
     src/
+      assets/voice/     câu đọc tiếng Việt (mp3 tạo sẵn)
       app/              gốc, khung, provider, máy nhịp, nhạc thư giãn, đồng hồ tập trung
       components/       thành phần dùng ≥ 2 nơi
       data/             mọi lệnh gọi mạng (Firebase) + nguồn dữ liệu giả
@@ -33,9 +34,11 @@ FoxGo_Health/
 | `app/` | Dự án Vite: package.json, cấu hình, firebase.json, firestore.rules, CHANGELOG | |
 | `app/public/` | favicon chấm đỏ hồng, icon.svg, manifest.webmanifest, sw.js | phục vụ nguyên văn |
 | `app/public/dot/` | `dot-health.svg` — chấm có quầng sáng | đổi màu từ `dot-muse.svg`; trong app vẽ bằng CSS — `components/HealthDot.tsx` |
-| `app/scripts/` | check-tree.mjs, guard-deploy.mjs, release.mjs | |
+| `app/scripts/` | check-tree.mjs, guard-deploy.mjs, release.mjs, gen-voice.py | gen-voice chỉ chạy khi sửa câu đọc |
 | `app/src/` | main.tsx, env.d.ts | |
-| `app/src/app/` | Root, TopBar, UserProvider, SettingsProvider/Drawer, useRhythm (máy nhịp), ambient + AmbientButton (nhạc), chime (âm báo), focusStore + FocusTimer + FocusClock | |
+| `app/src/assets/` | File được Vite đóng gói | |
+| `app/src/assets/voice/` | Câu đọc tiếng Việt của Kegel (mp3) | sinh bằng `scripts/gen-voice.py`, có commit |
+| `app/src/app/` | Root, TopBar, UserProvider, SettingsProvider/Drawer, useRhythm (máy nhịp), ambient + AmbientButton (nhạc), chime (âm báo), voice (giọng đọc), focusStore + FocusTimer + FocusClock | |
 | `app/src/components/` | HealthDot, EmptyState, PageHeader, RhythmStage, WeekBars, MedicalNote, MotionRoot + motionPresets | |
 | `app/src/data/` | firebaseSource.ts, demoSource.ts, source.ts, index.ts | chỉ nơi này gọi mạng |
 | `app/src/features/` | Các trang | |

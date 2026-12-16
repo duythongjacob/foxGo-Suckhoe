@@ -1,6 +1,6 @@
 # Cài đặt
 
-> Mã: `FH-000` · PRD: [000-khoi-tao](../product/prd/000-khoi-tao.md) · Cập nhật: 14/12/2026 · Trạng thái: Đang làm
+> Mã: `FH-000` · PRD: [000-khoi-tao](../product/prd/000-khoi-tao.md) · Cập nhật: 16/12/2026 · Trạng thái: Đang làm
 
 ## Mục đích
 Chỉnh giao diện và cách báo khi tập, lưu trên máy này.
@@ -8,7 +8,7 @@ Chỉnh giao diện và cách báo khi tập, lưu trên máy này.
 ## Cách dùng / hành vi
 - Bánh răng trên thanh trên → ngăn Cài đặt (máy tính: bên phải; điện thoại: trượt từ dưới).
 - Giao diện: Sáng / Tối / Theo máy, màu nhấn (6 màu), bố cục máy tính trên điện thoại · Chữ: cỡ chữ · Nền: Trơn /
-  Giấy chấm / Caro · Khi tập: Âm báo, Rung · Hiệu ứng: Giảm chuyển động. "Khôi phục mặc định".
+  Giấy chấm / Caro · Khi tập: Âm báo, Giọng đọc tiếng Việt (Kegel), Rung · Hiệu ứng: Giảm chuyển động. "Khôi phục mặc định".
 
 ## Quy tắc nghiệp vụ
 - Áp ngay; script đầu `index.html` đặt lại trước khi vẽ để không chớp. Mục tiêu hằng ngày sửa ở Hôm nay.
@@ -36,3 +36,4 @@ Chỉnh giao diện và cách báo khi tập, lưu trên máy này.
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
 | 14/12/2026 | 0.1.0 | Bản đầu |
+| 16/12/2026 | 0.3.0 | Thêm Giọng đọc tiếng Việt |

@@ -31,6 +31,7 @@ describe('settings', () => {
       accent: 'violet',
       reduceMotion: true,
       sound: false,
+      voice: false,
       vibrate: false,
     } as const
     expect(normalizeSettings(s)).toEqual(s)

@@ -1,7 +1,7 @@
 /**
  * Ngăn "Cài đặt" (chép FoxGo Muse PRD-009, nút bánh răng trên thanh trên) — bố cục như ngăn của FoxGo Mind
  * (SettingsDrawer): Giao diện (chế độ, màu nhấn, điện thoại / máy tính) · Chữ (cỡ chữ) · Nền trang (trơn / chấm /
- * lưới) · Khi tập (âm báo, rung) · Hiệu ứng (giảm chuyển động). Áp dụng ngay, lưu trên máy này (SettingsProvider). Máy tính: ngăn bên phải; điện
+ * lưới) · Khi tập (âm báo, giọng đọc, rung) · Hiệu ứng (giảm chuyển động). Áp dụng ngay, lưu trên máy này (SettingsProvider). Máy tính: ngăn bên phải; điện
  * thoại: trượt từ dưới lên. Tài liệu: docs/features/cai-dat.md.
  */
 import {
@@ -188,6 +188,17 @@ export default function SettingsDrawer({ mobile }: { mobile: boolean }) {
         <h4>Khi tập</h4>
         <Row title="Âm báo" hint="Tiếng tít khi đổi pha, chuông thiền (phím M ở trang Kegel)">
           <Switch checked={s.sound} onChange={(sound) => update({ sound })} aria-label="Âm báo" />
+        </Row>
+        <Row
+          title="Giọng đọc tiếng Việt"
+          hint="Kegel: đọc “Siết lại”, “Thả lỏng”… thay tiếng tít (cần bật Âm báo)"
+        >
+          <Switch
+            checked={s.voice}
+            disabled={!s.sound}
+            onChange={(voice) => update({ voice })}
+            aria-label="Giọng đọc tiếng Việt"
+          />
         </Row>
         <Row title="Rung" hint="Rung nhẹ khi siết / hít vào (điện thoại có hỗ trợ)">
           <Switch checked={s.vibrate} onChange={(vibrate) => update({ vibrate })} aria-label="Rung" />
