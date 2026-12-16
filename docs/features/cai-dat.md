@@ -36,4 +36,4 @@ Chỉnh giao diện và cách báo khi tập, lưu trên máy này.
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
 | 14/12/2026 | 0.1.0 | Bản đầu |
-| 16/12/2026 | Chưa phát hành | Thêm Giọng đọc tiếng Việt |
+| 16/12/2026 | 0.3.0 | Thêm Giọng đọc tiếng Việt |
