@@ -4,6 +4,10 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer. Mã vi
 
 ## [Chưa phát hành]
 
+_(chưa có thay đổi)_
+
+## [0.3.0] - 2026-12-16
+
 ### Thêm
 - FH-013 Giọng đọc tiếng Việt khi tập Kegel: "Siết lại", "Thả lỏng", "Hít vào"… thay tiếng tít, báo khi xong hiệp; bật / tắt
   ở Cài đặt → Khi tập. File giọng nằm trong app, không gọi dịch vụ ngoài.
